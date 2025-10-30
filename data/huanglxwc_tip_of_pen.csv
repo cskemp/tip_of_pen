@@ -1,4 +1,4 @@
-subject,block,character,response,top,amnesia,ptop,gender,age,c_gender,handwriting,m_art,digital,freq_count,ao_a,zw_familiarity,n_meaning,z_imageability,z_concreteness,phonogram,sro,z_regularity,log_homo_den,n_stroke,n_radical,comp_lr,comp_td
+subject,block,character,response,top,amnesia,ptop,gender,age,c_gender,handwriting,m_art,digital,log_freq,aoa,z_wfamiliarity,n_meaning,z_imageability,z_concreteness,phonogram,sro,z_regularity,log_homo_den,n_stroke,n_radical,comp_lr,comp_td
 1,11,劫,CW,FALSE,N,NA,F,20,0.5,0.5,0.383333333,2.5,3.5103,12.5,0.446380667,3,0.397716667,0.023916667,1,1,-0.705495625,1.278753601,7,3,1,0
 1,12,吝,PTOP,TRUE,Y,PTOP,F,20,0.5,0.5,0.383333333,2.5,2.0569,12.5,0.192297667,1,-0.55239875,-0.808606471,1,1,-0.877027143,0.698970004,7,2,0,1
 1,13,殃,InCW,NA,Y,NA,F,20,0.5,0.5,0.383333333,2.5,2.0569,10.5,-0.059282667,2,-0.770156087,-0.975636154,1,0,1.62162,0.698970004,9,2,1,0

@@ -13,6 +13,7 @@ characters <- read_excel( huang_file_path, sheet_name_characters, na = "NA" ) %>
   clean_names()
 
 huang_data <- read_excel( huang_file_path, sheet_name_data, na = "NA" ) %>%
+  rename("log_freq" = FreqCount, "aoa" = AoA, "z_wfamiliarity" = zwFamiliarity) %>%
   clean_names() %>%
   mutate( top= recode(top, "Y" = TRUE, "N" = FALSE) ) %>%
   left_join(characters, by = "item") %>%
