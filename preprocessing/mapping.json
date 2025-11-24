@@ -1,0 +1,1402 @@
+[
+    {
+        "index": 0,
+        "item": 1,
+        "character": "熬",
+        "word": "熬夜",
+        "wav_file": "10ao2"
+    },
+    {
+        "index": 1,
+        "item": 2,
+        "character": "绊",
+        "word": "绊倒",
+        "wav_file": "28ban4"
+    },
+    {
+        "index": 2,
+        "item": 3,
+        "character": "鄙",
+        "word": "卑鄙",
+        "wav_file": "58bi3"
+    },
+    {
+        "index": 3,
+        "item": 4,
+        "character": "庇",
+        "word": "包庇",
+        "wav_file": "61bi4"
+    },
+    {
+        "index": 4,
+        "item": 5,
+        "character": "毙",
+        "word": "击毙",
+        "wav_file": "62bi4"
+    },
+    {
+        "index": 5,
+        "item": 6,
+        "character": "镖",
+        "word": "保镖",
+        "wav_file": "73biao1"
+    },
+    {
+        "index": 6,
+        "item": 7,
+        "character": "瘪",
+        "word": "干瘪",
+        "wav_file": "75bie3"
+    },
+    {
+        "index": 7,
+        "item": 8,
+        "character": "驳",
+        "word": "反驳",
+        "wav_file": "85bo2"
+    },
+    {
+        "index": 8,
+        "item": 9,
+        "character": "博",
+        "word": "赌博",
+        "wav_file": "87bo2"
+    },
+    {
+        "index": 9,
+        "item": 10,
+        "character": "搏",
+        "word": "脉搏",
+        "wav_file": "88bo2"
+    },
+    {
+        "index": 10,
+        "item": 11,
+        "character": "诧",
+        "word": "惊诧",
+        "wav_file": "117cha4"
+    },
+    {
+        "index": 11,
+        "item": 12,
+        "character": "馋",
+        "word": "解馋",
+        "wav_file": "119chan2"
+    },
+    {
+        "index": 12,
+        "item": 13,
+        "character": "颤",
+        "word": "颤抖",
+        "wav_file": "123chan4"
+    },
+    {
+        "index": 13,
+        "item": 14,
+        "character": "娼",
+        "word": "嫖娼",
+        "wav_file": "124chang1"
+    },
+    {
+        "index": 14,
+        "item": 15,
+        "character": "敞",
+        "word": "宽敞",
+        "wav_file": "128chang3"
+    },
+    {
+        "index": 15,
+        "item": 16,
+        "character": "畅",
+        "word": "畅销",
+        "wav_file": "129chang4"
+    },
+    {
+        "index": 16,
+        "item": 17,
+        "character": "撤",
+        "word": "撤退",
+        "wav_file": "139che4"
+    },
+    {
+        "index": 17,
+        "item": 18,
+        "character": "逞",
+        "word": "逞强",
+        "wav_file": "155cheng3"
+    },
+    {
+        "index": 18,
+        "item": 19,
+        "character": "崇",
+        "word": "崇拜",
+        "wav_file": "167chong2"
+    },
+    {
+        "index": 19,
+        "item": 20,
+        "character": "稠",
+        "word": "粘稠",
+        "wav_file": "170chou2"
+    },
+    {
+        "index": 20,
+        "item": 21,
+        "character": "雏",
+        "word": "雏菊",
+        "wav_file": "175chu2"
+    },
+    {
+        "index": 21,
+        "item": 22,
+        "character": "橱",
+        "word": "衣橱",
+        "wav_file": "176chu2"
+    },
+    {
+        "index": 22,
+        "item": 23,
+        "character": "戳",
+        "word": "戳穿",
+        "wav_file": "192chuo1"
+    },
+    {
+        "index": 23,
+        "item": 24,
+        "character": "赐",
+        "word": "赐予",
+        "wav_file": "196ci4"
+    },
+    {
+        "index": 24,
+        "item": 25,
+        "character": "搓",
+        "word": "搓洗",
+        "wav_file": "206cuo1"
+    },
+    {
+        "index": 25,
+        "item": 26,
+        "character": "挫",
+        "word": "挫折",
+        "wav_file": "207cuo4"
+    },
+    {
+        "index": 26,
+        "item": 27,
+        "character": "殆",
+        "word": "殆尽",
+        "wav_file": "212dai4"
+    },
+    {
+        "index": 27,
+        "item": 28,
+        "character": "怠",
+        "word": "怠慢",
+        "wav_file": "214dai4"
+    },
+    {
+        "index": 28,
+        "item": 29,
+        "character": "档",
+        "word": "搭档",
+        "wav_file": "225dang4"
+    },
+    {
+        "index": 29,
+        "item": 30,
+        "character": "悼",
+        "word": "哀悼",
+        "wav_file": "232dao4"
+    },
+    {
+        "index": 30,
+        "item": 31,
+        "character": "凳",
+        "word": "凳子",
+        "wav_file": "234deng4"
+    },
+    {
+        "index": 31,
+        "item": 32,
+        "character": "缔",
+        "word": "缔造",
+        "wav_file": "244di4"
+    },
+    {
+        "index": 32,
+        "item": 33,
+        "character": "癫",
+        "word": "疯癫",
+        "wav_file": "247dian1"
+    },
+    {
+        "index": 33,
+        "item": 34,
+        "character": "貂",
+        "word": "貂皮",
+        "wav_file": "253diao1"
+    },
+    {
+        "index": 34,
+        "item": 35,
+        "character": "雕",
+        "word": "雕像",
+        "wav_file": "254diao1"
+    },
+    {
+        "index": 35,
+        "item": 36,
+        "character": "兜",
+        "word": "兜风",
+        "wav_file": "270dou1"
+    },
+    {
+        "index": 36,
+        "item": 37,
+        "character": "舵",
+        "word": "掌舵",
+        "wav_file": "291duo4"
+    },
+    {
+        "index": 37,
+        "item": 38,
+        "character": "阀",
+        "word": "军阀",
+        "wav_file": "301fa2"
+    },
+    {
+        "index": 38,
+        "item": 39,
+        "character": "贩",
+        "word": "贩毒",
+        "wav_file": "312fan4"
+    },
+    {
+        "index": 39,
+        "item": 40,
+        "character": "妨",
+        "word": "妨碍",
+        "wav_file": "315fang2"
+    },
+    {
+        "index": 40,
+        "item": 41,
+        "character": "扉",
+        "word": "心扉",
+        "wav_file": "323fei1"
+    },
+    {
+        "index": 41,
+        "item": 42,
+        "character": "匪",
+        "word": "劫匪",
+        "wav_file": "325fei3"
+    },
+    {
+        "index": 42,
+        "item": 43,
+        "character": "坟",
+        "word": "坟墓",
+        "wav_file": "329fen2"
+    },
+    {
+        "index": 43,
+        "item": 44,
+        "character": "焚",
+        "word": "焚烧",
+        "wav_file": "330fen2"
+    },
+    {
+        "index": 44,
+        "item": 45,
+        "character": "粪",
+        "word": "粪便",
+        "wav_file": "334fen4"
+    },
+    {
+        "index": 45,
+        "item": 46,
+        "character": "敷",
+        "word": "敷衍",
+        "wav_file": "345fu1"
+    },
+    {
+        "index": 46,
+        "item": 47,
+        "character": "拂",
+        "word": "拂晓",
+        "wav_file": "348fu2"
+    },
+    {
+        "index": 47,
+        "item": 48,
+        "character": "俘",
+        "word": "俘虏",
+        "wav_file": "350fu2"
+    },
+    {
+        "index": 48,
+        "item": 49,
+        "character": "缸",
+        "word": "浴缸",
+        "wav_file": "373gang1"
+    },
+    {
+        "index": 49,
+        "item": 50,
+        "character": "膏",
+        "word": "唇膏",
+        "wav_file": "378gao1"
+    },
+    {
+        "index": 50,
+        "item": 51,
+        "character": "雇",
+        "word": "解雇",
+        "wav_file": "409gu4"
+    },
+    {
+        "index": 51,
+        "item": 52,
+        "character": "寡",
+        "word": "寡妇",
+        "wav_file": "411gua3"
+    },
+    {
+        "index": 52,
+        "item": 53,
+        "character": "罐",
+        "word": "罐子",
+        "wav_file": "422guan4"
+    },
+    {
+        "index": 53,
+        "item": 54,
+        "character": "瑰",
+        "word": "玫瑰",
+        "wav_file": "427gui1"
+    },
+    {
+        "index": 54,
+        "item": 55,
+        "character": "骸",
+        "word": "残骸",
+        "wav_file": "438hai2"
+    },
+    {
+        "index": 55,
+        "item": 56,
+        "character": "鼾",
+        "word": "打鼾",
+        "wav_file": "441han1"
+    },
+    {
+        "index": 56,
+        "item": 57,
+        "character": "踝",
+        "word": "脚踝",
+        "wav_file": "488huai2"
+    },
+    {
+        "index": 57,
+        "item": 58,
+        "character": "幌",
+        "word": "幌子",
+        "wav_file": "500huang3"
+    },
+    {
+        "index": 58,
+        "item": 59,
+        "character": "徽",
+        "word": "徽章",
+        "wav_file": "504hui1"
+    },
+    {
+        "index": 59,
+        "item": 60,
+        "character": "贿",
+        "word": "贿赂",
+        "wav_file": "510hui4"
+    },
+    {
+        "index": 60,
+        "item": 61,
+        "character": "晦",
+        "word": "隐晦",
+        "wav_file": "511hui4"
+    },
+    {
+        "index": 61,
+        "item": 62,
+        "character": "秽",
+        "word": "污秽",
+        "wav_file": "512hui4"
+    },
+    {
+        "index": 62,
+        "item": 63,
+        "character": "缉",
+        "word": "通缉",
+        "wav_file": "528ji1"
+    },
+    {
+        "index": 63,
+        "item": 64,
+        "character": "稽",
+        "word": "滑稽",
+        "wav_file": "529ji1"
+    },
+    {
+        "index": 64,
+        "item": 65,
+        "character": "棘",
+        "word": "棘手",
+        "wav_file": "534ji2"
+    },
+    {
+        "index": 65,
+        "item": 66,
+        "character": "挟",
+        "word": "要挟",
+        "wav_file": "552xie2"
+    },
+    {
+        "index": 66,
+        "item": 67,
+        "character": "枷",
+        "word": "枷锁",
+        "wav_file": "553jia1"
+    },
+    {
+        "index": 67,
+        "item": 68,
+        "character": "歼",
+        "word": "歼灭",
+        "wav_file": "562jian1"
+    },
+    {
+        "index": 68,
+        "item": 69,
+        "character": "俭",
+        "word": "节俭",
+        "wav_file": "568jian3"
+    },
+    {
+        "index": 69,
+        "item": 70,
+        "character": "酱",
+        "word": "酱油",
+        "wav_file": "586jiang4"
+    },
+    {
+        "index": 70,
+        "item": 71,
+        "character": "椒",
+        "word": "辣椒",
+        "wav_file": "592jiao1"
+    },
+    {
+        "index": 71,
+        "item": 72,
+        "character": "嚼",
+        "word": "咀嚼",
+        "wav_file": "595jue2"
+    },
+    {
+        "index": 72,
+        "item": 73,
+        "character": "窖",
+        "word": "地窖",
+        "wav_file": "602jiao4"
+    },
+    {
+        "index": 73,
+        "item": 74,
+        "character": "揭",
+        "word": "揭晓",
+        "wav_file": "606jie1"
+    },
+    {
+        "index": 74,
+        "item": 75,
+        "character": "劫",
+        "word": "抢劫",
+        "wav_file": "608jie2"
+    },
+    {
+        "index": 75,
+        "item": 76,
+        "character": "芥",
+        "word": "芥末",
+        "wav_file": "613jie4"
+    },
+    {
+        "index": 76,
+        "item": 77,
+        "character": "谨",
+        "word": "谨慎",
+        "wav_file": "620jin3"
+    },
+    {
+        "index": 77,
+        "item": 78,
+        "character": "窘",
+        "word": "窘境",
+        "wav_file": "639jiong3"
+    },
+    {
+        "index": 78,
+        "item": 79,
+        "character": "矩",
+        "word": "规矩",
+        "wav_file": "644ju3"
+    },
+    {
+        "index": 79,
+        "item": 80,
+        "character": "锯",
+        "word": "电锯",
+        "wav_file": "652ju4"
+    },
+    {
+        "index": 80,
+        "item": 81,
+        "character": "眷",
+        "word": "眷顾",
+        "wav_file": "656juan4"
+    },
+    {
+        "index": 81,
+        "item": 82,
+        "character": "诀",
+        "word": "秘诀",
+        "wav_file": "658jue2"
+    },
+    {
+        "index": 82,
+        "item": 83,
+        "character": "爵",
+        "word": "爵士",
+        "wav_file": "660jue2"
+    },
+    {
+        "index": 83,
+        "item": 84,
+        "character": "恳",
+        "word": "诚恳",
+        "wav_file": "678ken3"
+    },
+    {
+        "index": 84,
+        "item": 85,
+        "character": "窟",
+        "word": "窟窿",
+        "wav_file": "685ku1"
+    },
+    {
+        "index": 85,
+        "item": 86,
+        "character": "垮",
+        "word": "垮台",
+        "wav_file": "689kua3"
+    },
+    {
+        "index": 86,
+        "item": 87,
+        "character": "盔",
+        "word": "头盔",
+        "wav_file": "697kui1"
+    },
+    {
+        "index": 87,
+        "item": 88,
+        "character": "馈",
+        "word": "反馈",
+        "wav_file": "699kui4"
+    },
+    {
+        "index": 88,
+        "item": 89,
+        "character": "缆",
+        "word": "缆车",
+        "wav_file": "710lan3"
+    },
+    {
+        "index": 89,
+        "item": 90,
+        "character": "愣",
+        "word": "发愣",
+        "wav_file": "722leng4"
+    },
+    {
+        "index": 90,
+        "item": 91,
+        "character": "砾",
+        "word": "瓦砾",
+        "wav_file": "736li4"
+    },
+    {
+        "index": 91,
+        "item": 92,
+        "character": "吝",
+        "word": "吝啬",
+        "wav_file": "765lin4"
+    },
+    {
+        "index": 92,
+        "item": 93,
+        "character": "篓",
+        "word": "纸篓",
+        "wav_file": "778lou3"
+    },
+    {
+        "index": 93,
+        "item": 94,
+        "character": "颅",
+        "word": "头颅",
+        "wav_file": "781lu2"
+    },
+    {
+        "index": 94,
+        "item": 95,
+        "character": "掠",
+        "word": "掠夺",
+        "wav_file": "786lue4"
+    },
+    {
+        "index": 95,
+        "item": 96,
+        "character": "螺",
+        "word": "螺丝",
+        "wav_file": "791luo2"
+    },
+    {
+        "index": 96,
+        "item": 97,
+        "character": "莽",
+        "word": "鲁莽",
+        "wav_file": "813mang3"
+    },
+    {
+        "index": 97,
+        "item": 98,
+        "character": "蟒",
+        "word": "蟒蛇",
+        "wav_file": "814mang3"
+    },
+    {
+        "index": 98,
+        "item": 99,
+        "character": "贸",
+        "word": "贸易",
+        "wav_file": "817mao4"
+    },
+    {
+        "index": 99,
+        "item": 100,
+        "character": "谜",
+        "word": "谜团",
+        "wav_file": "830mi2"
+    },
+    {
+        "index": 100,
+        "item": 101,
+        "character": "谬",
+        "word": "荒谬",
+        "wav_file": "848miu4"
+    },
+    {
+        "index": 101,
+        "item": 102,
+        "character": "募",
+        "word": "募捐",
+        "wav_file": "858mu4"
+    },
+    {
+        "index": 102,
+        "item": 103,
+        "character": "挠",
+        "word": "阻挠",
+        "wav_file": "863nao2"
+    },
+    {
+        "index": 103,
+        "item": 104,
+        "character": "匿",
+        "word": "匿名",
+        "wav_file": "870ni4"
+    },
+    {
+        "index": 104,
+        "item": 105,
+        "character": "酿",
+        "word": "酝酿",
+        "wav_file": "874niang4"
+    },
+    {
+        "index": 105,
+        "item": 106,
+        "character": "孽",
+        "word": "罪孽",
+        "wav_file": "876nie4"
+    },
+    {
+        "index": 106,
+        "item": 107,
+        "character": "钮",
+        "word": "钮扣",
+        "wav_file": "881niu3"
+    },
+    {
+        "index": 107,
+        "item": 108,
+        "character": "脓",
+        "word": "化脓",
+        "wav_file": "882nong2"
+    },
+    {
+        "index": 108,
+        "item": 109,
+        "character": "懦",
+        "word": "懦夫",
+        "wav_file": "889nuo4"
+    },
+    {
+        "index": 109,
+        "item": 110,
+        "character": "殴",
+        "word": "斗殴",
+        "wav_file": "891ou1"
+    },
+    {
+        "index": 110,
+        "item": 111,
+        "character": "棚",
+        "word": "顶棚",
+        "wav_file": "912peng2"
+    },
+    {
+        "index": 111,
+        "item": 112,
+        "character": "癖",
+        "word": "癖好",
+        "wav_file": "917pi3"
+    },
+    {
+        "index": 112,
+        "item": 113,
+        "character": "聘",
+        "word": "招聘",
+        "wav_file": "924pin4"
+    },
+    {
+        "index": 113,
+        "item": 114,
+        "character": "泼",
+        "word": "活泼",
+        "wav_file": "930po1"
+    },
+    {
+        "index": 114,
+        "item": 115,
+        "character": "歧",
+        "word": "歧视",
+        "wav_file": "941qi2"
+    },
+    {
+        "index": 115,
+        "item": 116,
+        "character": "脐",
+        "word": "肚脐",
+        "wav_file": "942qi2"
+    },
+    {
+        "index": 116,
+        "item": 117,
+        "character": "契",
+        "word": "默契",
+        "wav_file": "948qi4"
+    },
+    {
+        "index": 117,
+        "item": 118,
+        "character": "洽",
+        "word": "融洽",
+        "wav_file": "950qia4"
+    },
+    {
+        "index": 118,
+        "item": 119,
+        "character": "钳",
+        "word": "钳子",
+        "wav_file": "957qian2"
+    },
+    {
+        "index": 119,
+        "item": 120,
+        "character": "遣",
+        "word": "消遣",
+        "wav_file": "959qian3"
+    },
+    {
+        "index": 120,
+        "item": 121,
+        "character": "嵌",
+        "word": "嵌入",
+        "wav_file": "960qian4"
+    },
+    {
+        "index": 121,
+        "item": 122,
+        "character": "峭",
+        "word": "陡峭",
+        "wav_file": "964qiao4"
+    },
+    {
+        "index": 122,
+        "item": 123,
+        "character": "寝",
+        "word": "寝室",
+        "wav_file": "973qin3"
+    },
+    {
+        "index": 123,
+        "item": 124,
+        "character": "趋",
+        "word": "趋势",
+        "wav_file": "986qu1"
+    },
+    {
+        "index": 124,
+        "item": 125,
+        "character": "鹊",
+        "word": "喜鹊",
+        "wav_file": "999que4"
+    },
+    {
+        "index": 125,
+        "item": 126,
+        "character": "饶",
+        "word": "饶恕",
+        "wav_file": "1003rao2"
+    },
+    {
+        "index": 126,
+        "item": 127,
+        "character": "韧",
+        "word": "韧带",
+        "wav_file": "1009ren4"
+    },
+    {
+        "index": 127,
+        "item": 128,
+        "character": "嫂",
+        "word": "嫂子",
+        "wav_file": "1025sao3"
+    },
+    {
+        "index": 128,
+        "item": 129,
+        "character": "讪",
+        "word": "搭讪",
+        "wav_file": "1032shan4"
+    },
+    {
+        "index": 129,
+        "item": 130,
+        "character": "膳",
+        "word": "膳食",
+        "wav_file": "1035shan4"
+    },
+    {
+        "index": 130,
+        "item": 131,
+        "character": "涉",
+        "word": "涉及",
+        "wav_file": "1046she4"
+    },
+    {
+        "index": 131,
+        "item": 132,
+        "character": "赦",
+        "word": "赦免",
+        "wav_file": "1047she4"
+    },
+    {
+        "index": 132,
+        "item": 133,
+        "character": "慑",
+        "word": "震慑",
+        "wav_file": "1048she4"
+    },
+    {
+        "index": 133,
+        "item": 134,
+        "character": "蚀",
+        "word": "腐蚀",
+        "wav_file": "1069shi2"
+    },
+    {
+        "index": 134,
+        "item": 135,
+        "character": "誓",
+        "word": "发誓",
+        "wav_file": "1082shi4"
+    },
+    {
+        "index": 135,
+        "item": 136,
+        "character": "颂",
+        "word": "歌颂",
+        "wav_file": "1118song4"
+    },
+    {
+        "index": 136,
+        "item": 137,
+        "character": "粟",
+        "word": "罂粟",
+        "wav_file": "1123su4"
+    },
+    {
+        "index": 137,
+        "item": 138,
+        "character": "溯",
+        "word": "追溯",
+        "wav_file": "1125su4"
+    },
+    {
+        "index": 138,
+        "item": 139,
+        "character": "蒜",
+        "word": "蒜头",
+        "wav_file": "1127suan4"
+    },
+    {
+        "index": 139,
+        "item": 140,
+        "character": "唆",
+        "word": "教唆",
+        "wav_file": "1134suo1"
+    },
+    {
+        "index": 140,
+        "item": 141,
+        "character": "梭",
+        "word": "穿梭",
+        "wav_file": "1135suo1"
+    },
+    {
+        "index": 141,
+        "item": 142,
+        "character": "琐",
+        "word": "猥琐",
+        "wav_file": "1138suo3"
+    },
+    {
+        "index": 142,
+        "item": 143,
+        "character": "潭",
+        "word": "泥潭",
+        "wav_file": "1146tan2"
+    },
+    {
+        "index": 143,
+        "item": 144,
+        "character": "袒",
+        "word": "袒护",
+        "wav_file": "1147tan3"
+    },
+    {
+        "index": 144,
+        "item": 145,
+        "character": "毯",
+        "word": "地毯",
+        "wav_file": "1148tan3"
+    },
+    {
+        "index": 145,
+        "item": 146,
+        "character": "剔",
+        "word": "挑剔",
+        "wav_file": "1164ti4"
+    },
+    {
+        "index": 146,
+        "item": 147,
+        "character": "题",
+        "word": "问题",
+        "wav_file": "1167ti2"
+    },
+    {
+        "index": 147,
+        "item": 148,
+        "character": "陀",
+        "word": "陀螺",
+        "wav_file": "1199tuo2"
+    },
+    {
+        "index": 148,
+        "item": 149,
+        "character": "驼",
+        "word": "骆驼",
+        "wav_file": "1200tuo2"
+    },
+    {
+        "index": 149,
+        "item": 150,
+        "character": "烷",
+        "word": "甲烷",
+        "wav_file": "1209wan2"
+    },
+    {
+        "index": 150,
+        "item": 151,
+        "character": "侮",
+        "word": "侮辱",
+        "wav_file": "1239wu3"
+    },
+    {
+        "index": 151,
+        "item": 152,
+        "character": "瑕",
+        "word": "瑕疵",
+        "wav_file": "1261xia2"
+    },
+    {
+        "index": 152,
+        "item": 153,
+        "character": "辖",
+        "word": "管辖",
+        "wav_file": "1262xia2"
+    },
+    {
+        "index": 153,
+        "item": 154,
+        "character": "衔",
+        "word": "头衔",
+        "wav_file": "1268xian2"
+    },
+    {
+        "index": 154,
+        "item": 155,
+        "character": "馅",
+        "word": "馅饼",
+        "wav_file": "1274xian4"
+    },
+    {
+        "index": 155,
+        "item": 156,
+        "character": "嚣",
+        "word": "嚣张",
+        "wav_file": "1284xiao1"
+    },
+    {
+        "index": 156,
+        "item": 157,
+        "character": "哮",
+        "word": "咆哮",
+        "wav_file": "1287xiao4"
+    },
+    {
+        "index": 157,
+        "item": 158,
+        "character": "胁",
+        "word": "威胁",
+        "wav_file": "1292xie2"
+    },
+    {
+        "index": 158,
+        "item": 159,
+        "character": "灶",
+        "word": "灶台",
+        "wav_file": "1293zao4"
+    },
+    {
+        "index": 159,
+        "item": 160,
+        "character": "泻",
+        "word": "腹泻",
+        "wav_file": "1299xie4"
+    },
+    {
+        "index": 160,
+        "item": 161,
+        "character": "卸",
+        "word": "推卸",
+        "wav_file": "1300xie4"
+    },
+    {
+        "index": 161,
+        "item": 162,
+        "character": "亵",
+        "word": "猥亵",
+        "wav_file": "1301xie4"
+    },
+    {
+        "index": 162,
+        "item": 163,
+        "character": "朽",
+        "word": "腐朽",
+        "wav_file": "1322xiu3"
+    },
+    {
+        "index": 163,
+        "item": 164,
+        "character": "嘘",
+        "word": "吹嘘",
+        "wav_file": "1329xu1"
+    },
+    {
+        "index": 164,
+        "item": 165,
+        "character": "絮",
+        "word": "花絮",
+        "wav_file": "1334xu4"
+    },
+    {
+        "index": 165,
+        "item": 166,
+        "character": "蓄",
+        "word": "积蓄",
+        "wav_file": "1335xu4"
+    },
+    {
+        "index": 166,
+        "item": 167,
+        "character": "靴",
+        "word": "靴子",
+        "wav_file": "1339xue1"
+    },
+    {
+        "index": 167,
+        "item": 168,
+        "character": "驯",
+        "word": "驯服",
+        "wav_file": "1347xun4"
+    },
+    {
+        "index": 168,
+        "item": 169,
+        "character": "逊",
+        "word": "逊色",
+        "wav_file": "1348xun4"
+    },
+    {
+        "index": 169,
+        "item": 170,
+        "character": "押",
+        "word": "押韵",
+        "wav_file": "1350ya1"
+    },
+    {
+        "index": 170,
+        "item": 171,
+        "character": "衍",
+        "word": "敷衍",
+        "wav_file": "1364yan3"
+    },
+    {
+        "index": 171,
+        "item": 172,
+        "character": "殃",
+        "word": "遭殃",
+        "wav_file": "1371yang1"
+    },
+    {
+        "index": 172,
+        "item": 173,
+        "character": "疫",
+        "word": "疫苗",
+        "wav_file": "1399yi4"
+    },
+    {
+        "index": 173,
+        "item": 174,
+        "character": "臆",
+        "word": "臆想",
+        "wav_file": "1402yi4"
+    },
+    {
+        "index": 174,
+        "item": 175,
+        "character": "吟",
+        "word": "呻吟",
+        "wav_file": "1406yin2"
+    },
+    {
+        "index": 175,
+        "item": 176,
+        "character": "淫",
+        "word": "淫荡",
+        "wav_file": "1408yin2"
+    },
+    {
+        "index": 176,
+        "item": 177,
+        "character": "庸",
+        "word": "庸俗",
+        "wav_file": "1421yong1"
+    },
+    {
+        "index": 177,
+        "item": 178,
+        "character": "愚",
+        "word": "愚蠢",
+        "wav_file": "1437yu2"
+    },
+    {
+        "index": 178,
+        "item": 179,
+        "character": "芋",
+        "word": "芋头",
+        "wav_file": "1440yu4"
+    },
+    {
+        "index": 179,
+        "item": 180,
+        "character": "冤",
+        "word": "冤枉",
+        "wav_file": "1450yuan1"
+    },
+    {
+        "index": 180,
+        "item": 181,
+        "character": "渊",
+        "word": "深渊",
+        "wav_file": "1451yuan1"
+    },
+    {
+        "index": 181,
+        "item": 182,
+        "character": "蕴",
+        "word": "蕴含",
+        "wav_file": "1470yun4"
+    },
+    {
+        "index": 182,
+        "item": 183,
+        "character": "宰",
+        "word": "主宰",
+        "wav_file": "1475zai3"
+    },
+    {
+        "index": 183,
+        "item": 184,
+        "character": "赃",
+        "word": "赃物",
+        "wav_file": "1478zang1"
+    },
+    {
+        "index": 184,
+        "item": 185,
+        "character": "葬",
+        "word": "葬礼",
+        "wav_file": "1479zang4"
+    },
+    {
+        "index": 185,
+        "item": 186,
+        "character": "贼",
+        "word": "贼船",
+        "wav_file": "1489ze2"
+    },
+    {
+        "index": 186,
+        "item": 187,
+        "character": "绽",
+        "word": "破绽",
+        "wav_file": "1504zhan4"
+    },
+    {
+        "index": 187,
+        "item": 188,
+        "character": "湛",
+        "word": "湛蓝",
+        "wav_file": "1505zhan4"
+    },
+    {
+        "index": 188,
+        "item": 189,
+        "character": "帐",
+        "word": "蚊帐",
+        "wav_file": "1511zhang4"
+    },
+    {
+        "index": 189,
+        "item": 190,
+        "character": "褶",
+        "word": "皱褶",
+        "wav_file": "1521zhe3"
+    },
+    {
+        "index": 190,
+        "item": 191,
+        "character": "蔗",
+        "word": "甘蔗",
+        "wav_file": "1522zhe4"
+    },
+    {
+        "index": 191,
+        "item": 192,
+        "character": "滞",
+        "word": "停滞",
+        "wav_file": "1555zhi4"
+    },
+    {
+        "index": 192,
+        "item": 193,
+        "character": "嘱",
+        "word": "嘱咐",
+        "wav_file": "1574zhu3"
+    },
+    {
+        "index": 193,
+        "item": 194,
+        "character": "铸",
+        "word": "铸造",
+        "wav_file": "1582zhu4"
+    },
+    {
+        "index": 194,
+        "item": 195,
+        "character": "撰",
+        "word": "撰写",
+        "wav_file": "1587zhuan4"
+    },
+    {
+        "index": 195,
+        "item": 196,
+        "character": "椎",
+        "word": "脊椎",
+        "wav_file": "1592zhui1"
+    },
+    {
+        "index": 196,
+        "item": 197,
+        "character": "拙",
+        "word": "笨拙",
+        "wav_file": "1595zhuo1"
+    },
+    {
+        "index": 197,
+        "item": 198,
+        "character": "灼",
+        "word": "灼伤",
+        "wav_file": "1598zhuo2"
+    },
+    {
+        "index": 198,
+        "item": 199,
+        "character": "酌",
+        "word": "酌情",
+        "wav_file": "1599zhuo2"
+    },
+    {
+        "index": 199,
+        "item": 200,
+        "character": "镯",
+        "word": "手镯",
+        "wav_file": "1601zhuo2"
+    }
+]

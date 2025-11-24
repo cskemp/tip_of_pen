@@ -3,37 +3,37 @@
 ## Day 1: Setup & First Steps (2-3 hours)
 
 ### ✅ Install Python & VSCode
-- [ ] Download and install **Python 3.10 or 3.11** from python.org
+- [x] Download and install **Python 3.10 or 3.11** from python.org
   - ⚠️ On Windows: Check "Add Python to PATH" during installation!
-- [ ] Download and install **VSCode** from code.visualstudio.com
-- [ ] Open VSCode and install the **Python extension** (by Microsoft)
+- [x] Download and install **VSCode** from code.visualstudio.com
+- [x] Open VSCode and install the **Python extension** (by Microsoft)
   - Click Extensions icon (left sidebar) → search "Python" → Install
 
 ### ✅ Verify Everything Works
-- [ ] Open VSCode
-- [ ] Create a new folder for your project (File → Open Folder)
-- [ ] Create a new file called `test.py`
-- [ ] Type this code:
+- [x] Open VSCode
+- [x] Create a new folder for your project (File → Open Folder)
+- [x] Create a new file called `test.py`
+- [x] Type this code:
 ```python
 print("Hello, Python!")
 x = 5 + 3
 print(f"5 + 3 = {x}")
 ```
-- [ ] Run it: Right-click in the editor → "Run Python File in Terminal"
-- [ ] You should see output in the terminal at the bottom
+- [x] Run it: Right-click in the editor → "Run Python File in Terminal"
+- [x] You should see output in the terminal at the bottom
 
 ### ✅ Learn Basic VSCode Features (30 min)
 Follow Microsoft's tutorial: https://code.visualstudio.com/docs/python/python-tutorial
-- [ ] How to create and run Python files
-- [ ] How to use the integrated terminal
-- [ ] How to select a Python interpreter (bottom right of VSCode)
+- [x] How to create and run Python files
+- [x] How to use the integrated terminal
+- [x] How to select a Python interpreter (bottom right of VSCode)
 
 ### ✅ Install PyTorch (10 min)
-- [ ] Open terminal in VSCode (Terminal → New Terminal)
-- [ ] Go to https://pytorch.org/get-started/locally/
-- [ ] Copy the installation command for your system (probably: `pip install torch`)
-- [ ] Paste and run it in your VSCode terminal
-- [ ] Test it works:
+- [x] Open terminal in VSCode (Terminal → New Terminal)
+- [x] Go to https://pytorch.org/get-started/locally/
+- [x] Copy the installation command for your system (probably: `pip install torch`)
+- [x] Paste and run it in your VSCode terminal
+- [x] Test it works:
 ```python
 import torch
 print(torch.__version__)
@@ -156,43 +156,50 @@ print(f"Shape: {random_data.shape}")
 ```
 
 ### ✅ Copy the Simple Model (15 min)
-- [ ] Create a new file called `character_model.py`
-- [ ] Copy the simplified model code I provided earlier
-- [ ] Run it to make sure it works
-- [ ] Read through the comments to understand each part
+- [x] Create a new file called `character_model.py`
+- [x] Copy the simplified model code I provided earlier
+- [x] Run it to make sure it works
+- [x] Read through the comments to understand each part
 
 ### ✅ Experiment with the Model (2 hours)
 **Make these modifications one at a time and run after each change:**
 
 1. **Change the dimensions:**
-   - [ ] Try `hidden_dim=256` instead of 512
-   - [ ] Try `hidden_dim=1024`
-   - [ ] What happens to the number of parameters?
+   - [x] Try `hidden_dim=256` instead of 512
+   - [x] Try `hidden_dim=1024`
+   - [x] What happens to the number of parameters?
 
 2. **Add a third hidden layer:**
-   - [ ] Add `self.layer3 = nn.Linear(hidden_dim, hidden_dim)` in `__init__`
-   - [ ] Add the layer in `forward()` with ReLU activation
-   - [ ] Does the model still work?
+   - [x] Add `self.layer3 = nn.Linear(hidden_dim, hidden_dim)` in `__init__`
+   - [x] Add the layer in `forward()` with ReLU activation
+   - [x] Does the model still work?
 
 3. **Train for more epochs:**
-   - [ ] Change the training loop to 10 epochs instead of 3
-   - [ ] Watch the loss decrease
+   - [x] Change the training loop to 10 epochs instead of 3
+   - [x] Watch the loss decrease
 
 4. **Change the learning rate:**
-   - [ ] Try `lr=0.01` (higher)
-   - [ ] Try `lr=0.0001` (lower)
-   - [ ] Which works better?
+   - [x] Try `lr=0.01` (higher)
+   - [x] Try `lr=0.0001` (lower)
+   - [x] Which works better?
 
 5. **Print shapes to understand data flow:**
-   - [ ] Add `print(f"After concat: {x.shape}")` after concatenation
-   - [ ] Add prints after each layer to see how shapes change
+   - [x] Add `print(f"After concat: {x.shape}")` after concatenation
+   - [x] Add prints after each layer to see how shapes change
+<!-- 
+After concat: torch.Size([32, 384])
+After layer 1: torch.Size([32, 256])
+After layer 2: torch.Size([32, 256])
+After layer 3: torch.Size([32, 256])
+After output layer: torch.Size([32, 5000])  -->
+
 
 ### ✅ Common Errors to Expect (and how to fix them)
-- [ ] **"RuntimeError: mat1 and mat2 shapes cannot be multiplied"**
+- [x] **"RuntimeError: mat1 and mat2 shapes cannot be multiplied"**
   - Fix: Check your dimensions - input/output sizes must match between layers
-- [ ] **"NameError: name 'torch' is not defined"**
+- [x] **"NameError: name 'torch' is not defined"**
   - Fix: Add `import torch` at the top
-- [ ] **Indentation errors**
+- [x] **Indentation errors**
   - Fix: Python uses spaces/tabs for structure - make sure everything lines up
 
 ---
@@ -200,23 +207,23 @@ print(f"Shape: {random_data.shape}")
 ## Day 4+: Work on Your Actual Project
 
 ### ✅ Prepare Your Real Data
-- [ ] Figure out how to load your sound embeddings (from what file format?)
-- [ ] Figure out how to load your meaning embeddings
-- [ ] Figure out how to load your character labels
-- [ ] Make sure they're in PyTorch tensor format
+- [x] Figure out how to load your sound embeddings (from what file format?)
+- [x] Figure out how to load your meaning embeddings
+- [x] Figure out how to load your character labels
+- [x] Make sure they're in PyTorch tensor format
 
 ### ✅ Adapt the Model
-- [ ] Change `sound_dim` and `meaning_dim` to match your actual data
-- [ ] Change `num_characters` to match your dataset
-- [ ] Adjust `hidden_dim` based on your problem size
+- [x] Change `sound_dim` and `meaning_dim` to match your actual data
+- [x] Change `num_characters` to match your dataset
+- [x] Adjust `hidden_dim` based on your problem size
 
 ### ✅ Create a Training Script
 You'll need to:
-- [ ] Load your data
-- [ ] Split into training and validation sets
-- [ ] Create a training loop that goes through your whole dataset
-- [ ] Save the model after training
-- [ ] Evaluate on validation data
+- [x] Load your data
+- [x] Split into training and validation sets
+- [x] Create a training loop that goes through your whole dataset
+- [x] Save the model after training
+- [x] Evaluate on validation data
 
 ### ✅ Key PyTorch Concepts to Learn as You Go
 - **DataLoader** - for batching your data efficiently
@@ -261,11 +268,11 @@ You'll need to:
 
 ## You're Ready When...
 
-- [ ] You can run the simple model without errors
-- [ ] You understand what each layer does (roughly)
-- [ ] You can modify dimensions and add layers
-- [ ] You can load your own data into tensors
-- [ ] You can train a model and see the loss decreasing
+- [x] You can run the simple model without errors
+- [x] You understand what each layer does (roughly)
+- [x] You can modify dimensions and add layers
+- [x] You can load your own data into tensors
+- [x] You can train a model and see the loss decreasing
 
 **You DON'T need to be a Python expert!** Many researchers use PyTorch with basic Python knowledge. You'll learn more as you go.
 
