@@ -1,0 +1,237 @@
+﻿word,tokens,has_unk,has_hashtag,len_mismatch
+澪,['[UNK]'],True,False,False
+镬,['[UNK]'],True,False,False
+绉纱,"['[UNK]', '纱']",True,False,False
+糨糊,"['[UNK]', '糊']",True,False,False
+掮客,"['[UNK]', '客']",True,False,False
+驽,['[UNK]'],True,False,False
+蚍蜉,"['[UNK]', '[UNK]']",True,False,False
+沉湎,"['沉', '[UNK]']",True,False,False
+嗙,['[UNK]'],True,False,False
+嗄,['[UNK]'],True,False,False
+擤,['[UNK]'],True,False,False
+噘,['[UNK]'],True,False,False
+颀长,"['[UNK]', '长']",True,False,False
+馊,['[UNK]'],True,False,False
+胼胝,"['[UNK]', '胝']",True,False,False
+蝮蛇,"['[UNK]', '蛇']",True,False,False
+樘,['[UNK]'],True,False,False
+舢板,"['[UNK]', '板']",True,False,False
+昏聩,"['昏', '[UNK]']",True,False,False
+马镫,"['马', '[UNK]']",True,False,False
+澪,['[UNK]'],True,False,False
+镬,['[UNK]'],True,False,False
+绉纱,"['[UNK]', '纱']",True,False,False
+糨糊,"['[UNK]', '糊']",True,False,False
+掮客,"['[UNK]', '客']",True,False,False
+驽,['[UNK]'],True,False,False
+蚍蜉,"['[UNK]', '[UNK]']",True,False,False
+沉湎,"['沉', '[UNK]']",True,False,False
+嗙,['[UNK]'],True,False,False
+嗄,['[UNK]'],True,False,False
+擤,['[UNK]'],True,False,False
+噘,['[UNK]'],True,False,False
+颀长,"['[UNK]', '长']",True,False,False
+馊,['[UNK]'],True,False,False
+胼胝,"['[UNK]', '胝']",True,False,False
+蝮蛇,"['[UNK]', '蛇']",True,False,False
+樘,['[UNK]'],True,False,False
+舢板,"['[UNK]', '板']",True,False,False
+昏聩,"['昏', '[UNK]']",True,False,False
+马镫,"['马', '[UNK]']",True,False,False
+禁脔,"['禁', '[UNK]']",True,False,False
+尺蠖,"['尺', '[UNK]']",True,False,False
+鹭鸶,"['鹭', '[UNK]']",True,False,False
+辎重,"['[UNK]', '重']",True,False,False
+抻,['[UNK]'],True,False,False
+鳗鲡,"['鳗', '[UNK]']",True,False,False
+缶,['[UNK]'],True,False,False
+傧,['[UNK]'],True,False,False
+鬼蜮,"['鬼', '[UNK]']",True,False,False
+矬子,"['[UNK]', '子']",True,False,False
+痦子,"['[UNK]', '子']",True,False,False
+戆,['[UNK]'],True,False,False
+轮辋,"['轮', '[UNK]']",True,False,False
+踟蹰,"['踟', '[UNK]']",True,False,False
+辘轳,"['辘', '[UNK]']",True,False,False
+姘头,"['[UNK]', '头']",True,False,False
+绨,['[UNK]'],True,False,False
+蝰蛇,"['[UNK]', '蛇']",True,False,False
+寒碜,"['寒', '[UNK]']",True,False,False
+笤帚,"['[UNK]', '帚']",True,False,False
+畚箕,"['[UNK]', '箕']",True,False,False
+怄气,"['[UNK]', '气']",True,False,False
+凖,['[UNK]'],True,False,False
+诓骗,"['[UNK]', '骗']",True,False,False
+瑭,['[UNK]'],True,False,False
+柺,['[UNK]'],True,False,False
+闩,['[UNK]'],True,False,False
+痩,['[UNK]'],True,False,False
+猪猡,"['猪', '[UNK]']",True,False,False
+哞,['[UNK]'],True,False,False
+渊薮,"['渊', '[UNK]']",True,False,False
+搧,['[UNK]'],True,False,False
+倔犟,"['倔', '[UNK]']",True,False,False
+沤,['[UNK]'],True,False,False
+髌骨,"['[UNK]', '骨']",True,False,False
+苺,['[UNK]'],True,False,False
+尓,['[UNK]'],True,False,False
+妯娌,"['[UNK]', '[UNK]']",True,False,False
+市侩,"['市', '[UNK]']",True,False,False
+囫囵,"['囫', '[UNK]']",True,False,False
+龃龉,"['[UNK]', '[UNK]']",True,False,False
+掼,['[UNK]'],True,False,False
+蝾螈,"['[UNK]', '[UNK]']",True,False,False
+趔趄,"['[UNK]', '[UNK]']",True,False,False
+水螅,"['水', '[UNK]']",True,False,False
+愠色,"['[UNK]', '色']",True,False,False
+唢呐,"['[UNK]', '呐']",True,False,False
+鸬鹚,"['[UNK]', '[UNK]']",True,False,False
+铁锨,"['铁', '[UNK]']",True,False,False
+圪塔,"['[UNK]', '塔']",True,False,False
+呯,['[UNK]'],True,False,False
+踯躅,"['[UNK]', '[UNK]']",True,False,False
+搋子,"['[UNK]', '子']",True,False,False
+檫,['[UNK]'],True,False,False
+诹,['[UNK]'],True,False,False
+锃亮,"['[UNK]', '亮']",True,False,False
+疤瘌,"['疤', '[UNK]']",True,False,False
+兕,['[UNK]'],True,False,False
+龇,['[UNK]'],True,False,False
+眛,['[UNK]'],True,False,False
+杪,['[UNK]'],True,False,False
+悃,['[UNK]'],True,False,False
+猢狲,"['[UNK]', '[UNK]']",True,False,False
+胡诌,"['胡', '[UNK]']",True,False,False
+泅,['[UNK]'],True,False,False
+褡裢,"['[UNK]', '[UNK]']",True,False,False
+嘟哝,"['嘟', '[UNK]']",True,False,False
+癔病,"['[UNK]', '病']",True,False,False
+镊子,"['[UNK]', '子']",True,False,False
+罅隙,"['[UNK]', '隙']",True,False,False
+蜉蝣,"['[UNK]', '[UNK]']",True,False,False
+打诨,"['打', '[UNK]']",True,False,False
+鲭,['[UNK]'],True,False,False
+谵妄,"['[UNK]', '妄']",True,False,False
+掟,['[UNK]'],True,False,False
+鸣啭,"['鸣', '[UNK]']",True,False,False
+刚愎,"['刚', '[UNK]']",True,False,False
+皲裂,"['[UNK]', '裂']",True,False,False
+噫,['[UNK]'],True,False,False
+嚄,['[UNK]'],True,False,False
+鼯鼠,"['[UNK]', '鼠']",True,False,False
+够戗,"['够', '[UNK]']",True,False,False
+蚂蟥,"['蚂', '[UNK]']",True,False,False
+诓,['[UNK]'],True,False,False
+鲣鸟,"['[UNK]', '鸟']",True,False,False
+忾,['[UNK]'],True,False,False
+轱辘,"['[UNK]', '辘']",True,False,False
+黄栌,"['黄', '[UNK]']",True,False,False
+撺掇,"['[UNK]', '掇']",True,False,False
+讣告,"['[UNK]', '告']",True,False,False
+坩埚,"['[UNK]', '[UNK]']",True,False,False
+莨菪,"['[UNK]', '[UNK]']",True,False,False
+褴褛,"['[UNK]', '[UNK]']",True,False,False
+咕哝,"['咕', '[UNK]']",True,False,False
+忸怩,"['[UNK]', '[UNK]']",True,False,False
+誊写,"['[UNK]', '写']",True,False,False
+泔水,"['[UNK]', '水']",True,False,False
+讣闻,"['[UNK]', '闻']",True,False,False
+阿訇,"['阿', '[UNK]']",True,False,False
+鸸鹋,"['[UNK]', '[UNK]']",True,False,False
+坟茔,"['坟', '[UNK]']",True,False,False
+矬,['[UNK]'],True,False,False
+钚,['[UNK]'],True,False,False
+嚯,['[UNK]'],True,False,False
+鳟鱼,"['[UNK]', '鱼']",True,False,False
+唛,['[UNK]'],True,False,False
+旮旯,"['旮', '[UNK]']",True,False,False
+晙,['[UNK]'],True,False,False
+吔,['[UNK]'],True,False,False
+噘嘴,"['[UNK]', '嘴']",True,False,False
+嘁,['[UNK]'],True,False,False
+犟,['[UNK]'],True,False,False
+鲮鱼,"['[UNK]', '鱼']",True,False,False
+呔,['[UNK]'],True,False,False
+呒,['[UNK]'],True,False,False
+鲥鱼,"['[UNK]', '鱼']",True,False,False
+揾,['[UNK]'],True,False,False
+锶,['[UNK]'],True,False,False
+啐,['[UNK]'],True,False,False
+铪,['[UNK]'],True,False,False
+冧,['[UNK]'],True,False,False
+抓阄,"['抓', '[UNK]']",True,False,False
+氽,['[UNK]'],True,False,False
+哞哞,"['[UNK]', '[UNK]']",True,False,False
+嘬,['[UNK]'],True,False,False
+鲇鱼,"['[UNK]', '鱼']",True,False,False
+硌,['[UNK]'],True,False,False
+氚,['[UNK]'],True,False,False
+桖,['[UNK]'],True,False,False
+榎,['[UNK]'],True,False,False
+鸫,['[UNK]'],True,False,False
+冚,['[UNK]'],True,False,False
+清洌,"['清', '[UNK]']",True,False,False
+铥,['[UNK]'],True,False,False
+铜钹,"['铜', '[UNK]']",True,False,False
+髑髅,"['[UNK]', '髅']",True,False,False
+嗌,['[UNK]'],True,False,False
+铱,['[UNK]'],True,False,False
+锗,['[UNK]'],True,False,False
+朲,['[UNK]'],True,False,False
+蝻,['[UNK]'],True,False,False
+锕,['[UNK]'],True,False,False
+腚,['[UNK]'],True,False,False
+唻,['[UNK]'],True,False,False
+鞋楦,"['鞋', '[UNK]']",True,False,False
+蚶,['[UNK]'],True,False,False
+裇,['[UNK]'],True,False,False
+钕,['[UNK]'],True,False,False
+呡,['[UNK]'],True,False,False
+炆,['[UNK]'],True,False,False
+鹾,['[UNK]'],True,False,False
+唵,['[UNK]'],True,False,False
+呶,['[UNK]'],True,False,False
+抺,['[UNK]'],True,False,False
+铯,['[UNK]'],True,False,False
+愠怒,"['[UNK]', '怒']",True,False,False
+镚,['[UNK]'],True,False,False
+砹,['[UNK]'],True,False,False
+黩武,"['[UNK]', '武']",True,False,False
+彽,['[UNK]'],True,False,False
+掾,['[UNK]'],True,False,False
+椴树,"['[UNK]', '树']",True,False,False
+骝,['[UNK]'],True,False,False
+嗐,['[UNK]'],True,False,False
+佷,['[UNK]'],True,False,False
+哬,['[UNK]'],True,False,False
+钌,['[UNK]'],True,False,False
+薮,['[UNK]'],True,False,False
+廾,['[UNK]'],True,False,False
+糁,['[UNK]'],True,False,False
+馊主意,"['[UNK]', '主', '意']",True,False,False
+病恹恹,"['病', '[UNK]', '[UNK]']",True,False,False
+文绉绉,"['文', '[UNK]', '[UNK]']",True,False,False
+黑黢黢,"['黑', '[UNK]', '[UNK]']",True,False,False
+水俣病,"['水', '[UNK]', '病']",True,False,False
+车轱辘,"['车', '[UNK]', '辘']",True,False,False
+繁文缛节,"['繁', '文', '[UNK]', '节']",True,False,False
+锒铛入狱,"['[UNK]', '铛', '入', '狱']",True,False,False
+蓬荜生辉,"['蓬', '[UNK]', '生', '辉']",True,False,False
+相形见绌,"['相', '形', '见', '[UNK]']",True,False,False
+沆瀣一气,"['[UNK]', '[UNK]', '一', '气']",True,False,False
+插科打诨,"['插', '科', '打', '[UNK]']",True,False,False
+龇牙咧嘴,"['[UNK]', '牙', '咧', '嘴']",True,False,False
+歃血为盟,"['[UNK]', '血', '为', '盟']",True,False,False
+暴殄天物,"['暴', '[UNK]', '天', '物']",True,False,False
+殚精竭虑,"['[UNK]', '精', '竭', '虑']",True,False,False
+睚眦必报,"['[UNK]', '眦', '必', '报']",True,False,False
+刚愎自用,"['刚', '[UNK]', '自', '用']",True,False,False
+为虎作伥,"['为', '虎', '作', '[UNK]']",True,False,False
+锱铢必较,"['[UNK]', '铢', '必', '较']",True,False,False
+振聋发聩,"['振', '聋', '发', '[UNK]']",True,False,False
+鳏寡孤独,"['[UNK]', '寡', '孤', '独']",True,False,False
+万马齐喑,"['万', '马', '齐', '[UNK]']",True,False,False
+老骥伏枥,"['老', '骥', '伏', '[UNK]']",True,False,False
+车轱辘话,"['车', '[UNK]', '辘', '话']",True,False,False
+囫囵吞枣,"['囫', '[UNK]', '吞', '枣']",True,False,False
