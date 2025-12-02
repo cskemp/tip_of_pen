@@ -12,9 +12,9 @@ Script that reads corpus from `rawdata/rawdata/chineselexicaldatabase2.1.txt` an
 
 Intermediate data file containing the initial dictionary structure (keys only, no vectors).
 
-### meaning_embedding.py
+### meaning_embedding_offset.py
 
-Script that loads the initial dictionary (`simple10_dict.pkl`) and populates it with meaning embeddings using the RoBERTa model. The script includes a validation step to check the cosine similiarity between identical characters in different context word.
+Script that loads the initial dictionary (`simple10_dict.pkl`) and populates it with meaning embeddings using the RoBERTa model using offset_mapping. The script includes a validation step to check the cosine similiarity between identical characters in different context word.
 
 ### simple10_dict_meaning.pkl
 
@@ -27,3 +27,7 @@ Script that loads the initial dictionary (`simple10_dict.pkl`), extracts in-cont
 ### simple10_dict_pinyin.pkl
 
 Data file containing the dictionary populated with in-context pinyin embeddings.
+
+### get_tokens_CLD.py
+
+get all tokens of words in CLD (tokens_CLD_all.csv) and filter out [UNK] (tokens_CLD_clean.csv), and save them in "preporcessing" .
