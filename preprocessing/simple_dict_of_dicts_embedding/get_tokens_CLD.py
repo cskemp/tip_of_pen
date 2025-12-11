@@ -36,7 +36,11 @@ df_tokens.to_csv(output_file, index=False, encoding='utf-8-sig') # Save df_token
 
 
 # 5. filter out 216 tokens contains [UNK]
+df_UNK = df_tokens[df_tokens['tokens'].str.contains("[UNK]", regex=False)]
 df_clean = df_tokens[~df_tokens['tokens'].str.contains("[UNK]", regex=False)].copy()
+
+print(df_UNK)
 
 output_file_clean = "preprocessing/tokens_CLD_clean.csv"
 df_clean.to_csv(output_file_clean, index=False, encoding='utf-8-sig') # Save df_clean to CSV
+df_UNK.to_csv("preprocessing/tokens_CLD_UNK.csv", index=False, encoding='utf-8-sig') # Save df_unk to CSV
