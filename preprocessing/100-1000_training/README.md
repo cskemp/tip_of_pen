@@ -38,17 +38,3 @@ Script that loads the meaning dictionary and adds **Sound Embeddings** (Pinyin) 
 The fully populated dictionary containing both Meaning (RoBERTa) and Sound (ChineseBERT) vectors for every character in the 1,000-word sample.
 
 ---
-
-## 3. Model Training
-*Goal: Train the neural network to map inputs to characters.*
-
-### weighted_sample_model.py
-The main training script.
-* **Input:** `stratified_1000_dict_meaningandpinyin.pkl`
-* **Mechanism:** Trains a neural network to map `(Sound + Meaning) -> Character`.
-* **Key Feature:** Uses **weighted sampling** during the training loop to simulate "Practice Frequency" (common words are presented more often).
-* **Output:** Saves the trained model weights and vocabulary.
-
-### weighted_sample_model.pth
-The final saved model artifact.
-* Contains: `model_state_dict` (Weights), `char_to_id` (Vocabulary), and `char_freq_map` (True training counts).
