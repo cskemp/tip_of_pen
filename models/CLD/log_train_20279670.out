@@ -1,0 +1,888 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) slurm/default   2) spartan/rhel9
+Job started on spartan-gpgpu104.hpc.unimelb.edu.au at Fri 02 Jan 2026 17:44:10 AEDT
+Python path: /home/wlin11965/.conda/envs/nlp/bin/python
+GPU info:
+Fri Jan  2 17:44:10 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 550.144.03             Driver Version: 550.144.03     CUDA Version: 12.4     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100 80GB PCIe          On  |   00000000:65:00.0 Off |                    0 |
+| N/A   28C    P0             52W /  300W |       1MiB /  81920MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI        PID   Type   Process name                              GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Starting training...
+Using device: cuda
+--- Loading Data... ---
+Loading Frequency from word_centric_dict.json ...
+Found 48428 common words. Starting alignment and extraction...
+✅ Data Preparation Complete! Total Samples: 106844 | Vocab Size: 4677
+💾 Saving char_to_id mapping to JSON...
+
+🚀 Starting Weighted Training...
+[Epoch 1/50] Batch 100/1670 | Loss: 4.0460
+[Epoch 1/50] Batch 200/1670 | Loss: 3.3017
+[Epoch 1/50] Batch 300/1670 | Loss: 2.9747
+[Epoch 1/50] Batch 400/1670 | Loss: 1.1061
+[Epoch 1/50] Batch 500/1670 | Loss: 1.3425
+[Epoch 1/50] Batch 600/1670 | Loss: 1.2907
+[Epoch 1/50] Batch 700/1670 | Loss: 0.6686
+[Epoch 1/50] Batch 800/1670 | Loss: 0.3730
+[Epoch 1/50] Batch 900/1670 | Loss: 0.4600
+[Epoch 1/50] Batch 1000/1670 | Loss: 0.3844
+[Epoch 1/50] Batch 1100/1670 | Loss: 0.2723
+[Epoch 1/50] Batch 1200/1670 | Loss: 0.6524
+[Epoch 1/50] Batch 1300/1670 | Loss: 0.2305
+[Epoch 1/50] Batch 1400/1670 | Loss: 0.3207
+[Epoch 1/50] Batch 1500/1670 | Loss: 0.2923
+[Epoch 1/50] Batch 1600/1670 | Loss: 0.3130
+Epoch [1/50] | Loss: 1.2360 | Acc: 84.42%
+[Epoch 2/50] Batch 100/1670 | Loss: 0.0564
+[Epoch 2/50] Batch 200/1670 | Loss: 0.7750
+[Epoch 2/50] Batch 300/1670 | Loss: 0.3924
+[Epoch 2/50] Batch 400/1670 | Loss: 0.7077
+[Epoch 2/50] Batch 500/1670 | Loss: 0.0259
+[Epoch 2/50] Batch 600/1670 | Loss: 0.0760
+[Epoch 2/50] Batch 700/1670 | Loss: 0.1583
+[Epoch 2/50] Batch 800/1670 | Loss: 0.6701
+[Epoch 2/50] Batch 900/1670 | Loss: 0.3342
+[Epoch 2/50] Batch 1000/1670 | Loss: 0.2531
+[Epoch 2/50] Batch 1100/1670 | Loss: 0.1108
+[Epoch 2/50] Batch 1200/1670 | Loss: 0.0984
+[Epoch 2/50] Batch 1300/1670 | Loss: 0.3787
+[Epoch 2/50] Batch 1400/1670 | Loss: 0.1623
+[Epoch 2/50] Batch 1500/1670 | Loss: 0.0045
+[Epoch 2/50] Batch 1600/1670 | Loss: 0.0923
+Epoch [2/50] | Loss: 0.2421 | Acc: 96.63%
+[Epoch 3/50] Batch 100/1670 | Loss: 0.5031
+[Epoch 3/50] Batch 200/1670 | Loss: 0.2214
+[Epoch 3/50] Batch 300/1670 | Loss: 0.2055
+[Epoch 3/50] Batch 400/1670 | Loss: 0.0437
+[Epoch 3/50] Batch 500/1670 | Loss: 0.0544
+[Epoch 3/50] Batch 600/1670 | Loss: 0.1711
+[Epoch 3/50] Batch 700/1670 | Loss: 0.0105
+[Epoch 3/50] Batch 800/1670 | Loss: 0.2539
+[Epoch 3/50] Batch 900/1670 | Loss: 0.2590
+[Epoch 3/50] Batch 1000/1670 | Loss: 0.0467
+[Epoch 3/50] Batch 1100/1670 | Loss: 0.0300
+[Epoch 3/50] Batch 1200/1670 | Loss: 0.1749
+[Epoch 3/50] Batch 1300/1670 | Loss: 0.2804
+[Epoch 3/50] Batch 1400/1670 | Loss: 0.0103
+[Epoch 3/50] Batch 1500/1670 | Loss: 0.1868
+[Epoch 3/50] Batch 1600/1670 | Loss: 0.2380
+Epoch [3/50] | Loss: 0.1577 | Acc: 97.77%
+[Epoch 4/50] Batch 100/1670 | Loss: 0.0475
+[Epoch 4/50] Batch 200/1670 | Loss: 0.3294
+[Epoch 4/50] Batch 300/1670 | Loss: 0.0051
+[Epoch 4/50] Batch 400/1670 | Loss: 0.0434
+[Epoch 4/50] Batch 500/1670 | Loss: 0.2473
+[Epoch 4/50] Batch 600/1670 | Loss: 0.1472
+[Epoch 4/50] Batch 700/1670 | Loss: 0.0882
+[Epoch 4/50] Batch 800/1670 | Loss: 0.0701
+[Epoch 4/50] Batch 900/1670 | Loss: 0.0183
+[Epoch 4/50] Batch 1000/1670 | Loss: 0.0302
+[Epoch 4/50] Batch 1100/1670 | Loss: 0.0005
+[Epoch 4/50] Batch 1200/1670 | Loss: 0.1704
+[Epoch 4/50] Batch 1300/1670 | Loss: 0.2071
+[Epoch 4/50] Batch 1400/1670 | Loss: 0.2553
+[Epoch 4/50] Batch 1500/1670 | Loss: 0.0741
+[Epoch 4/50] Batch 1600/1670 | Loss: 0.2345
+Epoch [4/50] | Loss: 0.1227 | Acc: 98.22%
+[Epoch 5/50] Batch 100/1670 | Loss: 0.0303
+[Epoch 5/50] Batch 200/1670 | Loss: 0.1276
+[Epoch 5/50] Batch 300/1670 | Loss: 0.0381
+[Epoch 5/50] Batch 400/1670 | Loss: 0.0090
+[Epoch 5/50] Batch 500/1670 | Loss: 0.0121
+[Epoch 5/50] Batch 600/1670 | Loss: 0.0173
+[Epoch 5/50] Batch 700/1670 | Loss: 0.0096
+[Epoch 5/50] Batch 800/1670 | Loss: 0.1726
+[Epoch 5/50] Batch 900/1670 | Loss: 0.0036
+[Epoch 5/50] Batch 1000/1670 | Loss: 0.0407
+[Epoch 5/50] Batch 1100/1670 | Loss: 0.1049
+[Epoch 5/50] Batch 1200/1670 | Loss: 0.2122
+[Epoch 5/50] Batch 1300/1670 | Loss: 0.2216
+[Epoch 5/50] Batch 1400/1670 | Loss: 0.0241
+[Epoch 5/50] Batch 1500/1670 | Loss: 0.0009
+[Epoch 5/50] Batch 1600/1670 | Loss: 0.1057
+Epoch [5/50] | Loss: 0.0943 | Acc: 98.65%
+[Epoch 6/50] Batch 100/1670 | Loss: 0.1461
+[Epoch 6/50] Batch 200/1670 | Loss: 0.2561
+[Epoch 6/50] Batch 300/1670 | Loss: 0.0013
+[Epoch 6/50] Batch 400/1670 | Loss: 0.5326
+[Epoch 6/50] Batch 500/1670 | Loss: 0.1592
+[Epoch 6/50] Batch 600/1670 | Loss: 0.0007
+[Epoch 6/50] Batch 700/1670 | Loss: 0.0429
+[Epoch 6/50] Batch 800/1670 | Loss: 0.2047
+[Epoch 6/50] Batch 900/1670 | Loss: 0.0115
+[Epoch 6/50] Batch 1000/1670 | Loss: 0.0101
+[Epoch 6/50] Batch 1100/1670 | Loss: 0.0005
+[Epoch 6/50] Batch 1200/1670 | Loss: 0.0095
+[Epoch 6/50] Batch 1300/1670 | Loss: 0.0007
+[Epoch 6/50] Batch 1400/1670 | Loss: 0.0982
+[Epoch 6/50] Batch 1500/1670 | Loss: 0.0044
+[Epoch 6/50] Batch 1600/1670 | Loss: 0.0737
+Epoch [6/50] | Loss: 0.0785 | Acc: 98.85%
+[Epoch 7/50] Batch 100/1670 | Loss: 0.0389
+[Epoch 7/50] Batch 200/1670 | Loss: 0.1384
+[Epoch 7/50] Batch 300/1670 | Loss: 0.0054
+[Epoch 7/50] Batch 400/1670 | Loss: 0.0012
+[Epoch 7/50] Batch 500/1670 | Loss: 0.1561
+[Epoch 7/50] Batch 600/1670 | Loss: 0.0019
+[Epoch 7/50] Batch 700/1670 | Loss: 0.1148
+[Epoch 7/50] Batch 800/1670 | Loss: 0.0014
+[Epoch 7/50] Batch 900/1670 | Loss: 0.0007
+[Epoch 7/50] Batch 1000/1670 | Loss: 0.0010
+[Epoch 7/50] Batch 1100/1670 | Loss: 0.0048
+[Epoch 7/50] Batch 1200/1670 | Loss: 0.0283
+[Epoch 7/50] Batch 1300/1670 | Loss: 0.0014
+[Epoch 7/50] Batch 1400/1670 | Loss: 0.1223
+[Epoch 7/50] Batch 1500/1670 | Loss: 0.0272
+[Epoch 7/50] Batch 1600/1670 | Loss: 0.0003
+Epoch [7/50] | Loss: 0.0687 | Acc: 98.99%
+[Epoch 8/50] Batch 100/1670 | Loss: 0.2558
+[Epoch 8/50] Batch 200/1670 | Loss: 0.2667
+[Epoch 8/50] Batch 300/1670 | Loss: 0.0667
+[Epoch 8/50] Batch 400/1670 | Loss: 0.0228
+[Epoch 8/50] Batch 500/1670 | Loss: 0.1513
+[Epoch 8/50] Batch 600/1670 | Loss: 0.0025
+[Epoch 8/50] Batch 700/1670 | Loss: 0.0006
+[Epoch 8/50] Batch 800/1670 | Loss: 0.0007
+[Epoch 8/50] Batch 900/1670 | Loss: 0.0684
+[Epoch 8/50] Batch 1000/1670 | Loss: 0.0608
+[Epoch 8/50] Batch 1100/1670 | Loss: 0.0120
+[Epoch 8/50] Batch 1200/1670 | Loss: 0.0771
+[Epoch 8/50] Batch 1300/1670 | Loss: 0.4642
+[Epoch 8/50] Batch 1400/1670 | Loss: 0.0724
+[Epoch 8/50] Batch 1500/1670 | Loss: 0.2827
+[Epoch 8/50] Batch 1600/1670 | Loss: 0.3554
+Epoch [8/50] | Loss: 0.0641 | Acc: 99.12%
+[Epoch 9/50] Batch 100/1670 | Loss: 0.1961
+[Epoch 9/50] Batch 200/1670 | Loss: 0.0047
+[Epoch 9/50] Batch 300/1670 | Loss: 0.0132
+[Epoch 9/50] Batch 400/1670 | Loss: 0.0054
+[Epoch 9/50] Batch 500/1670 | Loss: 0.0179
+[Epoch 9/50] Batch 600/1670 | Loss: 0.0001
+[Epoch 9/50] Batch 700/1670 | Loss: 0.0015
+[Epoch 9/50] Batch 800/1670 | Loss: 0.0160
+[Epoch 9/50] Batch 900/1670 | Loss: 0.0477
+[Epoch 9/50] Batch 1000/1670 | Loss: 0.0004
+[Epoch 9/50] Batch 1100/1670 | Loss: 0.0002
+[Epoch 9/50] Batch 1200/1670 | Loss: 0.0092
+[Epoch 9/50] Batch 1300/1670 | Loss: 0.0004
+[Epoch 9/50] Batch 1400/1670 | Loss: 0.0879
+[Epoch 9/50] Batch 1500/1670 | Loss: 0.0026
+[Epoch 9/50] Batch 1600/1670 | Loss: 0.0580
+Epoch [9/50] | Loss: 0.0545 | Acc: 99.23%
+[Epoch 10/50] Batch 100/1670 | Loss: 0.1688
+[Epoch 10/50] Batch 200/1670 | Loss: 0.0001
+[Epoch 10/50] Batch 300/1670 | Loss: 0.0082
+[Epoch 10/50] Batch 400/1670 | Loss: 0.0017
+[Epoch 10/50] Batch 500/1670 | Loss: 0.1730
+[Epoch 10/50] Batch 600/1670 | Loss: 0.0002
+[Epoch 10/50] Batch 700/1670 | Loss: 0.0042
+[Epoch 10/50] Batch 800/1670 | Loss: 0.0008
+[Epoch 10/50] Batch 900/1670 | Loss: 0.0083
+[Epoch 10/50] Batch 1000/1670 | Loss: 0.0001
+[Epoch 10/50] Batch 1100/1670 | Loss: 0.1673
+[Epoch 10/50] Batch 1200/1670 | Loss: 0.0657
+[Epoch 10/50] Batch 1300/1670 | Loss: 0.0007
+[Epoch 10/50] Batch 1400/1670 | Loss: 0.0156
+[Epoch 10/50] Batch 1500/1670 | Loss: 0.0325
+[Epoch 10/50] Batch 1600/1670 | Loss: 0.0024
+Epoch [10/50] | Loss: 0.0519 | Acc: 99.25%
+[Epoch 11/50] Batch 100/1670 | Loss: 0.1179
+[Epoch 11/50] Batch 200/1670 | Loss: 0.0686
+[Epoch 11/50] Batch 300/1670 | Loss: 0.0004
+[Epoch 11/50] Batch 400/1670 | Loss: 0.0004
+[Epoch 11/50] Batch 500/1670 | Loss: 0.0418
+[Epoch 11/50] Batch 600/1670 | Loss: 0.0473
+[Epoch 11/50] Batch 700/1670 | Loss: 0.1636
+[Epoch 11/50] Batch 800/1670 | Loss: 0.0002
+[Epoch 11/50] Batch 900/1670 | Loss: 0.0003
+[Epoch 11/50] Batch 1000/1670 | Loss: 0.1994
+[Epoch 11/50] Batch 1100/1670 | Loss: 0.0213
+[Epoch 11/50] Batch 1200/1670 | Loss: 0.0539
+[Epoch 11/50] Batch 1300/1670 | Loss: 0.0051
+[Epoch 11/50] Batch 1400/1670 | Loss: 0.0008
+[Epoch 11/50] Batch 1500/1670 | Loss: 0.1370
+[Epoch 11/50] Batch 1600/1670 | Loss: 0.0141
+Epoch [11/50] | Loss: 0.0454 | Acc: 99.33%
+[Epoch 12/50] Batch 100/1670 | Loss: 0.2180
+[Epoch 12/50] Batch 200/1670 | Loss: 0.0006
+[Epoch 12/50] Batch 300/1670 | Loss: 0.0003
+[Epoch 12/50] Batch 400/1670 | Loss: 0.1854
+[Epoch 12/50] Batch 500/1670 | Loss: 0.0008
+[Epoch 12/50] Batch 600/1670 | Loss: 0.0032
+[Epoch 12/50] Batch 700/1670 | Loss: 0.0132
+[Epoch 12/50] Batch 800/1670 | Loss: 0.0014
+[Epoch 12/50] Batch 900/1670 | Loss: 0.0526
+[Epoch 12/50] Batch 1000/1670 | Loss: 0.0155
+[Epoch 12/50] Batch 1100/1670 | Loss: 0.1464
+[Epoch 12/50] Batch 1200/1670 | Loss: 0.0119
+[Epoch 12/50] Batch 1300/1670 | Loss: 0.0067
+[Epoch 12/50] Batch 1400/1670 | Loss: 0.0002
+[Epoch 12/50] Batch 1500/1670 | Loss: 0.1754
+[Epoch 12/50] Batch 1600/1670 | Loss: 0.1403
+Epoch [12/50] | Loss: 0.0447 | Acc: 99.33%
+[Epoch 13/50] Batch 100/1670 | Loss: 0.0039
+[Epoch 13/50] Batch 200/1670 | Loss: 0.0051
+[Epoch 13/50] Batch 300/1670 | Loss: 0.0017
+[Epoch 13/50] Batch 400/1670 | Loss: 0.0011
+[Epoch 13/50] Batch 500/1670 | Loss: 0.0004
+[Epoch 13/50] Batch 600/1670 | Loss: 0.0013
+[Epoch 13/50] Batch 700/1670 | Loss: 0.0000
+[Epoch 13/50] Batch 800/1670 | Loss: 0.0325
+[Epoch 13/50] Batch 900/1670 | Loss: 0.1653
+[Epoch 13/50] Batch 1000/1670 | Loss: 0.1475
+[Epoch 13/50] Batch 1100/1670 | Loss: 0.0020
+[Epoch 13/50] Batch 1200/1670 | Loss: 0.0022
+[Epoch 13/50] Batch 1300/1670 | Loss: 0.1080
+[Epoch 13/50] Batch 1400/1670 | Loss: 0.0010
+[Epoch 13/50] Batch 1500/1670 | Loss: 0.0014
+[Epoch 13/50] Batch 1600/1670 | Loss: 0.0011
+Epoch [13/50] | Loss: 0.0406 | Acc: 99.43%
+[Epoch 14/50] Batch 100/1670 | Loss: 0.0001
+[Epoch 14/50] Batch 200/1670 | Loss: 0.0013
+[Epoch 14/50] Batch 300/1670 | Loss: 0.0450
+[Epoch 14/50] Batch 400/1670 | Loss: 0.1230
+[Epoch 14/50] Batch 500/1670 | Loss: 0.0000
+[Epoch 14/50] Batch 600/1670 | Loss: 0.0010
+[Epoch 14/50] Batch 700/1670 | Loss: 0.1367
+[Epoch 14/50] Batch 800/1670 | Loss: 0.0717
+[Epoch 14/50] Batch 900/1670 | Loss: 0.0075
+[Epoch 14/50] Batch 1000/1670 | Loss: 0.0011
+[Epoch 14/50] Batch 1100/1670 | Loss: 0.0839
+[Epoch 14/50] Batch 1200/1670 | Loss: 0.0540
+[Epoch 14/50] Batch 1300/1670 | Loss: 0.0000
+[Epoch 14/50] Batch 1400/1670 | Loss: 0.0000
+[Epoch 14/50] Batch 1500/1670 | Loss: 0.0001
+[Epoch 14/50] Batch 1600/1670 | Loss: 0.0755
+Epoch [14/50] | Loss: 0.0373 | Acc: 99.43%
+[Epoch 15/50] Batch 100/1670 | Loss: 0.0000
+[Epoch 15/50] Batch 200/1670 | Loss: 0.0636
+[Epoch 15/50] Batch 300/1670 | Loss: 0.0118
+[Epoch 15/50] Batch 400/1670 | Loss: 0.1532
+[Epoch 15/50] Batch 500/1670 | Loss: 0.0014
+[Epoch 15/50] Batch 600/1670 | Loss: 0.0005
+[Epoch 15/50] Batch 700/1670 | Loss: 0.0021
+[Epoch 15/50] Batch 800/1670 | Loss: 0.0001
+[Epoch 15/50] Batch 900/1670 | Loss: 0.0475
+[Epoch 15/50] Batch 1000/1670 | Loss: 0.0594
+[Epoch 15/50] Batch 1100/1670 | Loss: 0.0000
+[Epoch 15/50] Batch 1200/1670 | Loss: 0.0778
+[Epoch 15/50] Batch 1300/1670 | Loss: 0.1467
+[Epoch 15/50] Batch 1400/1670 | Loss: 0.0013
+[Epoch 15/50] Batch 1500/1670 | Loss: 0.0000
+[Epoch 15/50] Batch 1600/1670 | Loss: 0.0000
+Epoch [15/50] | Loss: 0.0321 | Acc: 99.50%
+[Epoch 16/50] Batch 100/1670 | Loss: 0.0000
+[Epoch 16/50] Batch 200/1670 | Loss: 0.0395
+[Epoch 16/50] Batch 300/1670 | Loss: 0.0011
+[Epoch 16/50] Batch 400/1670 | Loss: 0.0499
+[Epoch 16/50] Batch 500/1670 | Loss: 0.0102
+[Epoch 16/50] Batch 600/1670 | Loss: 0.0006
+[Epoch 16/50] Batch 700/1670 | Loss: 0.1065
+[Epoch 16/50] Batch 800/1670 | Loss: 0.0001
+[Epoch 16/50] Batch 900/1670 | Loss: 0.0876
+[Epoch 16/50] Batch 1000/1670 | Loss: 0.3072
+[Epoch 16/50] Batch 1100/1670 | Loss: 0.0008
+[Epoch 16/50] Batch 1200/1670 | Loss: 0.0005
+[Epoch 16/50] Batch 1300/1670 | Loss: 0.0000
+[Epoch 16/50] Batch 1400/1670 | Loss: 0.0288
+[Epoch 16/50] Batch 1500/1670 | Loss: 0.0015
+[Epoch 16/50] Batch 1600/1670 | Loss: 0.0003
+Epoch [16/50] | Loss: 0.0338 | Acc: 99.49%
+[Epoch 17/50] Batch 100/1670 | Loss: 0.0001
+[Epoch 17/50] Batch 200/1670 | Loss: 0.0802
+[Epoch 17/50] Batch 300/1670 | Loss: 0.0050
+[Epoch 17/50] Batch 400/1670 | Loss: 0.1886
+[Epoch 17/50] Batch 500/1670 | Loss: 0.0000
+[Epoch 17/50] Batch 600/1670 | Loss: 0.0002
+[Epoch 17/50] Batch 700/1670 | Loss: 0.0000
+[Epoch 17/50] Batch 800/1670 | Loss: 0.0008
+[Epoch 17/50] Batch 900/1670 | Loss: 0.2908
+[Epoch 17/50] Batch 1000/1670 | Loss: 0.0004
+[Epoch 17/50] Batch 1100/1670 | Loss: 0.0051
+[Epoch 17/50] Batch 1200/1670 | Loss: 0.1291
+[Epoch 17/50] Batch 1300/1670 | Loss: 0.1595
+[Epoch 17/50] Batch 1400/1670 | Loss: 0.0002
+[Epoch 17/50] Batch 1500/1670 | Loss: 0.0001
+[Epoch 17/50] Batch 1600/1670 | Loss: 0.0003
+Epoch [17/50] | Loss: 0.0310 | Acc: 99.54%
+[Epoch 18/50] Batch 100/1670 | Loss: 0.0007
+[Epoch 18/50] Batch 200/1670 | Loss: 0.0006
+[Epoch 18/50] Batch 300/1670 | Loss: 0.1454
+[Epoch 18/50] Batch 400/1670 | Loss: 0.0872
+[Epoch 18/50] Batch 500/1670 | Loss: 0.0001
+[Epoch 18/50] Batch 600/1670 | Loss: 0.0233
+[Epoch 18/50] Batch 700/1670 | Loss: 0.0024
+[Epoch 18/50] Batch 800/1670 | Loss: 0.0125
+[Epoch 18/50] Batch 900/1670 | Loss: 0.0009
+[Epoch 18/50] Batch 1000/1670 | Loss: 0.0052
+[Epoch 18/50] Batch 1100/1670 | Loss: 0.0195
+[Epoch 18/50] Batch 1200/1670 | Loss: 0.0000
+[Epoch 18/50] Batch 1300/1670 | Loss: 0.0038
+[Epoch 18/50] Batch 1400/1670 | Loss: 0.0001
+[Epoch 18/50] Batch 1500/1670 | Loss: 0.1017
+[Epoch 18/50] Batch 1600/1670 | Loss: 0.0006
+Epoch [18/50] | Loss: 0.0284 | Acc: 99.57%
+[Epoch 19/50] Batch 100/1670 | Loss: 0.0001
+[Epoch 19/50] Batch 200/1670 | Loss: 0.0002
+[Epoch 19/50] Batch 300/1670 | Loss: 0.0000
+[Epoch 19/50] Batch 400/1670 | Loss: 0.0041
+[Epoch 19/50] Batch 500/1670 | Loss: 0.0004
+[Epoch 19/50] Batch 600/1670 | Loss: 0.0000
+[Epoch 19/50] Batch 700/1670 | Loss: 0.0019
+[Epoch 19/50] Batch 800/1670 | Loss: 0.0010
+[Epoch 19/50] Batch 900/1670 | Loss: 0.0372
+[Epoch 19/50] Batch 1000/1670 | Loss: 0.0047
+[Epoch 19/50] Batch 1100/1670 | Loss: 0.0129
+[Epoch 19/50] Batch 1200/1670 | Loss: 0.0002
+[Epoch 19/50] Batch 1300/1670 | Loss: 0.0001
+[Epoch 19/50] Batch 1400/1670 | Loss: 0.0004
+[Epoch 19/50] Batch 1500/1670 | Loss: 0.0000
+[Epoch 19/50] Batch 1600/1670 | Loss: 0.0001
+Epoch [19/50] | Loss: 0.0289 | Acc: 99.54%
+[Epoch 20/50] Batch 100/1670 | Loss: 0.0185
+[Epoch 20/50] Batch 200/1670 | Loss: 0.0037
+[Epoch 20/50] Batch 300/1670 | Loss: 0.0007
+[Epoch 20/50] Batch 400/1670 | Loss: 0.0002
+[Epoch 20/50] Batch 500/1670 | Loss: 0.0157
+[Epoch 20/50] Batch 600/1670 | Loss: 0.0002
+[Epoch 20/50] Batch 700/1670 | Loss: 0.0001
+[Epoch 20/50] Batch 800/1670 | Loss: 0.0000
+[Epoch 20/50] Batch 900/1670 | Loss: 0.0404
+[Epoch 20/50] Batch 1000/1670 | Loss: 0.0438
+[Epoch 20/50] Batch 1100/1670 | Loss: 0.0001
+[Epoch 20/50] Batch 1200/1670 | Loss: 0.0005
+[Epoch 20/50] Batch 1300/1670 | Loss: 0.0001
+[Epoch 20/50] Batch 1400/1670 | Loss: 0.0006
+[Epoch 20/50] Batch 1500/1670 | Loss: 0.0000
+[Epoch 20/50] Batch 1600/1670 | Loss: 0.1712
+Epoch [20/50] | Loss: 0.0267 | Acc: 99.58%
+[Epoch 21/50] Batch 100/1670 | Loss: 0.0342
+[Epoch 21/50] Batch 200/1670 | Loss: 0.0009
+[Epoch 21/50] Batch 300/1670 | Loss: 0.1121
+[Epoch 21/50] Batch 400/1670 | Loss: 0.0001
+[Epoch 21/50] Batch 500/1670 | Loss: 0.0000
+[Epoch 21/50] Batch 600/1670 | Loss: 0.0001
+[Epoch 21/50] Batch 700/1670 | Loss: 0.0008
+[Epoch 21/50] Batch 800/1670 | Loss: 0.0038
+[Epoch 21/50] Batch 900/1670 | Loss: 0.0072
+[Epoch 21/50] Batch 1000/1670 | Loss: 0.0104
+[Epoch 21/50] Batch 1100/1670 | Loss: 0.0382
+[Epoch 21/50] Batch 1200/1670 | Loss: 0.0003
+[Epoch 21/50] Batch 1300/1670 | Loss: 0.0024
+[Epoch 21/50] Batch 1400/1670 | Loss: 0.0000
+[Epoch 21/50] Batch 1500/1670 | Loss: 0.0006
+[Epoch 21/50] Batch 1600/1670 | Loss: 0.0000
+Epoch [21/50] | Loss: 0.0246 | Acc: 99.62%
+[Epoch 22/50] Batch 100/1670 | Loss: 0.0901
+[Epoch 22/50] Batch 200/1670 | Loss: 0.0009
+[Epoch 22/50] Batch 300/1670 | Loss: 0.0012
+[Epoch 22/50] Batch 400/1670 | Loss: 0.0222
+[Epoch 22/50] Batch 500/1670 | Loss: 0.0002
+[Epoch 22/50] Batch 600/1670 | Loss: 0.0004
+[Epoch 22/50] Batch 700/1670 | Loss: 0.0013
+[Epoch 22/50] Batch 800/1670 | Loss: 0.0059
+[Epoch 22/50] Batch 900/1670 | Loss: 0.0161
+[Epoch 22/50] Batch 1000/1670 | Loss: 0.0001
+[Epoch 22/50] Batch 1100/1670 | Loss: 0.0017
+[Epoch 22/50] Batch 1200/1670 | Loss: 0.0038
+[Epoch 22/50] Batch 1300/1670 | Loss: 0.0000
+[Epoch 22/50] Batch 1400/1670 | Loss: 0.0003
+[Epoch 22/50] Batch 1500/1670 | Loss: 0.0002
+[Epoch 22/50] Batch 1600/1670 | Loss: 0.0000
+Epoch [22/50] | Loss: 0.0232 | Acc: 99.61%
+[Epoch 23/50] Batch 100/1670 | Loss: 0.0178
+[Epoch 23/50] Batch 200/1670 | Loss: 0.0980
+[Epoch 23/50] Batch 300/1670 | Loss: 0.0946
+[Epoch 23/50] Batch 400/1670 | Loss: 0.0000
+[Epoch 23/50] Batch 500/1670 | Loss: 0.0000
+[Epoch 23/50] Batch 600/1670 | Loss: 0.1005
+[Epoch 23/50] Batch 700/1670 | Loss: 0.0020
+[Epoch 23/50] Batch 800/1670 | Loss: 0.0003
+[Epoch 23/50] Batch 900/1670 | Loss: 0.0482
+[Epoch 23/50] Batch 1000/1670 | Loss: 0.0206
+[Epoch 23/50] Batch 1100/1670 | Loss: 0.0821
+[Epoch 23/50] Batch 1200/1670 | Loss: 0.0000
+[Epoch 23/50] Batch 1300/1670 | Loss: 0.0000
+[Epoch 23/50] Batch 1400/1670 | Loss: 0.0007
+[Epoch 23/50] Batch 1500/1670 | Loss: 0.0019
+[Epoch 23/50] Batch 1600/1670 | Loss: 0.0000
+Epoch [23/50] | Loss: 0.0226 | Acc: 99.63%
+[Epoch 24/50] Batch 100/1670 | Loss: 0.1754
+[Epoch 24/50] Batch 200/1670 | Loss: 0.0539
+[Epoch 24/50] Batch 300/1670 | Loss: 0.0064
+[Epoch 24/50] Batch 400/1670 | Loss: 0.1919
+[Epoch 24/50] Batch 500/1670 | Loss: 0.0000
+[Epoch 24/50] Batch 600/1670 | Loss: 0.0003
+[Epoch 24/50] Batch 700/1670 | Loss: 0.0156
+[Epoch 24/50] Batch 800/1670 | Loss: 0.0000
+[Epoch 24/50] Batch 900/1670 | Loss: 0.0000
+[Epoch 24/50] Batch 1000/1670 | Loss: 0.0001
+[Epoch 24/50] Batch 1100/1670 | Loss: 0.0002
+[Epoch 24/50] Batch 1200/1670 | Loss: 0.1188
+[Epoch 24/50] Batch 1300/1670 | Loss: 0.0000
+[Epoch 24/50] Batch 1400/1670 | Loss: 0.0000
+[Epoch 24/50] Batch 1500/1670 | Loss: 0.0000
+[Epoch 24/50] Batch 1600/1670 | Loss: 0.0000
+Epoch [24/50] | Loss: 0.0214 | Acc: 99.67%
+[Epoch 25/50] Batch 100/1670 | Loss: 0.0005
+[Epoch 25/50] Batch 200/1670 | Loss: 0.0000
+[Epoch 25/50] Batch 300/1670 | Loss: 0.0059
+[Epoch 25/50] Batch 400/1670 | Loss: 0.0001
+[Epoch 25/50] Batch 500/1670 | Loss: 0.0007
+[Epoch 25/50] Batch 600/1670 | Loss: 0.0000
+[Epoch 25/50] Batch 700/1670 | Loss: 0.0007
+[Epoch 25/50] Batch 800/1670 | Loss: 0.0000
+[Epoch 25/50] Batch 900/1670 | Loss: 0.0729
+[Epoch 25/50] Batch 1000/1670 | Loss: 0.0000
+[Epoch 25/50] Batch 1100/1670 | Loss: 0.0003
+[Epoch 25/50] Batch 1200/1670 | Loss: 0.0002
+[Epoch 25/50] Batch 1300/1670 | Loss: 0.0000
+[Epoch 25/50] Batch 1400/1670 | Loss: 0.0001
+[Epoch 25/50] Batch 1500/1670 | Loss: 0.0004
+[Epoch 25/50] Batch 1600/1670 | Loss: 0.0000
+Epoch [25/50] | Loss: 0.0188 | Acc: 99.68%
+[Epoch 26/50] Batch 100/1670 | Loss: 0.1937
+[Epoch 26/50] Batch 200/1670 | Loss: 0.0000
+[Epoch 26/50] Batch 300/1670 | Loss: 0.1854
+[Epoch 26/50] Batch 400/1670 | Loss: 0.0000
+[Epoch 26/50] Batch 500/1670 | Loss: 0.0007
+[Epoch 26/50] Batch 600/1670 | Loss: 0.0326
+[Epoch 26/50] Batch 700/1670 | Loss: 0.0000
+[Epoch 26/50] Batch 800/1670 | Loss: 0.0000
+[Epoch 26/50] Batch 900/1670 | Loss: 0.0334
+[Epoch 26/50] Batch 1000/1670 | Loss: 0.0268
+[Epoch 26/50] Batch 1100/1670 | Loss: 0.0759
+[Epoch 26/50] Batch 1200/1670 | Loss: 0.0012
+[Epoch 26/50] Batch 1300/1670 | Loss: 0.0000
+[Epoch 26/50] Batch 1400/1670 | Loss: 0.0058
+[Epoch 26/50] Batch 1500/1670 | Loss: 0.0000
+[Epoch 26/50] Batch 1600/1670 | Loss: 0.0003
+Epoch [26/50] | Loss: 0.0203 | Acc: 99.68%
+[Epoch 27/50] Batch 100/1670 | Loss: 0.0145
+[Epoch 27/50] Batch 200/1670 | Loss: 0.0224
+[Epoch 27/50] Batch 300/1670 | Loss: 0.0015
+[Epoch 27/50] Batch 400/1670 | Loss: 0.0007
+[Epoch 27/50] Batch 500/1670 | Loss: 0.0992
+[Epoch 27/50] Batch 600/1670 | Loss: 0.0038
+[Epoch 27/50] Batch 700/1670 | Loss: 0.0000
+[Epoch 27/50] Batch 800/1670 | Loss: 0.0001
+[Epoch 27/50] Batch 900/1670 | Loss: 0.0000
+[Epoch 27/50] Batch 1000/1670 | Loss: 0.0002
+[Epoch 27/50] Batch 1100/1670 | Loss: 0.0005
+[Epoch 27/50] Batch 1200/1670 | Loss: 0.0005
+[Epoch 27/50] Batch 1300/1670 | Loss: 0.0001
+[Epoch 27/50] Batch 1400/1670 | Loss: 0.0000
+[Epoch 27/50] Batch 1500/1670 | Loss: 0.0007
+[Epoch 27/50] Batch 1600/1670 | Loss: 0.0000
+Epoch [27/50] | Loss: 0.0182 | Acc: 99.71%
+[Epoch 28/50] Batch 100/1670 | Loss: 0.0002
+[Epoch 28/50] Batch 200/1670 | Loss: 0.0000
+[Epoch 28/50] Batch 300/1670 | Loss: 0.0231
+[Epoch 28/50] Batch 400/1670 | Loss: 0.0922
+[Epoch 28/50] Batch 500/1670 | Loss: 0.0000
+[Epoch 28/50] Batch 600/1670 | Loss: 0.0018
+[Epoch 28/50] Batch 700/1670 | Loss: 0.0004
+[Epoch 28/50] Batch 800/1670 | Loss: 0.0000
+[Epoch 28/50] Batch 900/1670 | Loss: 0.0000
+[Epoch 28/50] Batch 1000/1670 | Loss: 0.0007
+[Epoch 28/50] Batch 1100/1670 | Loss: 0.0001
+[Epoch 28/50] Batch 1200/1670 | Loss: 0.0031
+[Epoch 28/50] Batch 1300/1670 | Loss: 0.0000
+[Epoch 28/50] Batch 1400/1670 | Loss: 0.0000
+[Epoch 28/50] Batch 1500/1670 | Loss: 0.1608
+[Epoch 28/50] Batch 1600/1670 | Loss: 0.0096
+Epoch [28/50] | Loss: 0.0206 | Acc: 99.68%
+[Epoch 29/50] Batch 100/1670 | Loss: 0.1032
+[Epoch 29/50] Batch 200/1670 | Loss: 0.1821
+[Epoch 29/50] Batch 300/1670 | Loss: 0.0056
+[Epoch 29/50] Batch 400/1670 | Loss: 0.0002
+[Epoch 29/50] Batch 500/1670 | Loss: 0.0208
+[Epoch 29/50] Batch 600/1670 | Loss: 0.0000
+[Epoch 29/50] Batch 700/1670 | Loss: 0.0000
+[Epoch 29/50] Batch 800/1670 | Loss: 0.0000
+[Epoch 29/50] Batch 900/1670 | Loss: 0.0000
+[Epoch 29/50] Batch 1000/1670 | Loss: 0.0000
+[Epoch 29/50] Batch 1100/1670 | Loss: 0.0002
+[Epoch 29/50] Batch 1200/1670 | Loss: 0.0363
+[Epoch 29/50] Batch 1300/1670 | Loss: 0.0006
+[Epoch 29/50] Batch 1400/1670 | Loss: 0.0000
+[Epoch 29/50] Batch 1500/1670 | Loss: 0.0073
+[Epoch 29/50] Batch 1600/1670 | Loss: 0.0316
+Epoch [29/50] | Loss: 0.0166 | Acc: 99.71%
+[Epoch 30/50] Batch 100/1670 | Loss: 0.0695
+[Epoch 30/50] Batch 200/1670 | Loss: 0.0002
+[Epoch 30/50] Batch 300/1670 | Loss: 0.0000
+[Epoch 30/50] Batch 400/1670 | Loss: 0.1171
+[Epoch 30/50] Batch 500/1670 | Loss: 0.0000
+[Epoch 30/50] Batch 600/1670 | Loss: 0.0000
+[Epoch 30/50] Batch 700/1670 | Loss: 0.0004
+[Epoch 30/50] Batch 800/1670 | Loss: 0.0000
+[Epoch 30/50] Batch 900/1670 | Loss: 0.0000
+[Epoch 30/50] Batch 1000/1670 | Loss: 0.0016
+[Epoch 30/50] Batch 1100/1670 | Loss: 0.0003
+[Epoch 30/50] Batch 1200/1670 | Loss: 0.0010
+[Epoch 30/50] Batch 1300/1670 | Loss: 0.0002
+[Epoch 30/50] Batch 1400/1670 | Loss: 0.0001
+[Epoch 30/50] Batch 1500/1670 | Loss: 0.0904
+[Epoch 30/50] Batch 1600/1670 | Loss: 0.0000
+Epoch [30/50] | Loss: 0.0201 | Acc: 99.67%
+[Epoch 31/50] Batch 100/1670 | Loss: 0.1409
+[Epoch 31/50] Batch 200/1670 | Loss: 0.0000
+[Epoch 31/50] Batch 300/1670 | Loss: 0.0002
+[Epoch 31/50] Batch 400/1670 | Loss: 0.0432
+[Epoch 31/50] Batch 500/1670 | Loss: 0.0001
+[Epoch 31/50] Batch 600/1670 | Loss: 0.0001
+[Epoch 31/50] Batch 700/1670 | Loss: 0.0002
+[Epoch 31/50] Batch 800/1670 | Loss: 0.0019
+[Epoch 31/50] Batch 900/1670 | Loss: 0.0003
+[Epoch 31/50] Batch 1000/1670 | Loss: 0.0000
+[Epoch 31/50] Batch 1100/1670 | Loss: 0.0000
+[Epoch 31/50] Batch 1200/1670 | Loss: 0.0595
+[Epoch 31/50] Batch 1300/1670 | Loss: 0.0174
+[Epoch 31/50] Batch 1400/1670 | Loss: 0.0087
+[Epoch 31/50] Batch 1500/1670 | Loss: 0.0221
+[Epoch 31/50] Batch 1600/1670 | Loss: 0.0000
+Epoch [31/50] | Loss: 0.0152 | Acc: 99.74%
+[Epoch 32/50] Batch 100/1670 | Loss: 0.0000
+[Epoch 32/50] Batch 200/1670 | Loss: 0.0000
+[Epoch 32/50] Batch 300/1670 | Loss: 0.0001
+[Epoch 32/50] Batch 400/1670 | Loss: 0.0000
+[Epoch 32/50] Batch 500/1670 | Loss: 0.1144
+[Epoch 32/50] Batch 600/1670 | Loss: 0.0000
+[Epoch 32/50] Batch 700/1670 | Loss: 0.0815
+[Epoch 32/50] Batch 800/1670 | Loss: 0.0000
+[Epoch 32/50] Batch 900/1670 | Loss: 0.0000
+[Epoch 32/50] Batch 1000/1670 | Loss: 0.0000
+[Epoch 32/50] Batch 1100/1670 | Loss: 0.0000
+[Epoch 32/50] Batch 1200/1670 | Loss: 0.0002
+[Epoch 32/50] Batch 1300/1670 | Loss: 0.0002
+[Epoch 32/50] Batch 1400/1670 | Loss: 0.0000
+[Epoch 32/50] Batch 1500/1670 | Loss: 0.0000
+[Epoch 32/50] Batch 1600/1670 | Loss: 0.0411
+Epoch [32/50] | Loss: 0.0169 | Acc: 99.72%
+[Epoch 33/50] Batch 100/1670 | Loss: 0.0000
+[Epoch 33/50] Batch 200/1670 | Loss: 0.0004
+[Epoch 33/50] Batch 300/1670 | Loss: 0.0000
+[Epoch 33/50] Batch 400/1670 | Loss: 0.0003
+[Epoch 33/50] Batch 500/1670 | Loss: 0.0041
+[Epoch 33/50] Batch 600/1670 | Loss: 0.0004
+[Epoch 33/50] Batch 700/1670 | Loss: 0.0000
+[Epoch 33/50] Batch 800/1670 | Loss: 0.0001
+[Epoch 33/50] Batch 900/1670 | Loss: 0.0000
+[Epoch 33/50] Batch 1000/1670 | Loss: 0.0924
+[Epoch 33/50] Batch 1100/1670 | Loss: 0.0000
+[Epoch 33/50] Batch 1200/1670 | Loss: 0.0000
+[Epoch 33/50] Batch 1300/1670 | Loss: 0.0308
+[Epoch 33/50] Batch 1400/1670 | Loss: 0.0000
+[Epoch 33/50] Batch 1500/1670 | Loss: 0.0000
+[Epoch 33/50] Batch 1600/1670 | Loss: 0.1213
+Epoch [33/50] | Loss: 0.0154 | Acc: 99.74%
+[Epoch 34/50] Batch 100/1670 | Loss: 0.0000
+[Epoch 34/50] Batch 200/1670 | Loss: 0.0000
+[Epoch 34/50] Batch 300/1670 | Loss: 0.0000
+[Epoch 34/50] Batch 400/1670 | Loss: 0.0000
+[Epoch 34/50] Batch 500/1670 | Loss: 0.0010
+[Epoch 34/50] Batch 600/1670 | Loss: 0.0000
+[Epoch 34/50] Batch 700/1670 | Loss: 0.0000
+[Epoch 34/50] Batch 800/1670 | Loss: 0.0000
+[Epoch 34/50] Batch 900/1670 | Loss: 0.0000
+[Epoch 34/50] Batch 1000/1670 | Loss: 0.0000
+[Epoch 34/50] Batch 1100/1670 | Loss: 0.0029
+[Epoch 34/50] Batch 1200/1670 | Loss: 0.0008
+[Epoch 34/50] Batch 1300/1670 | Loss: 0.0071
+[Epoch 34/50] Batch 1400/1670 | Loss: 0.0022
+[Epoch 34/50] Batch 1500/1670 | Loss: 0.0095
+[Epoch 34/50] Batch 1600/1670 | Loss: 0.0068
+Epoch [34/50] | Loss: 0.0165 | Acc: 99.72%
+[Epoch 35/50] Batch 100/1670 | Loss: 0.0000
+[Epoch 35/50] Batch 200/1670 | Loss: 0.0000
+[Epoch 35/50] Batch 300/1670 | Loss: 0.0002
+[Epoch 35/50] Batch 400/1670 | Loss: 0.0131
+[Epoch 35/50] Batch 500/1670 | Loss: 0.0470
+[Epoch 35/50] Batch 600/1670 | Loss: 0.0063
+[Epoch 35/50] Batch 700/1670 | Loss: 0.0001
+[Epoch 35/50] Batch 800/1670 | Loss: 0.0000
+[Epoch 35/50] Batch 900/1670 | Loss: 0.0000
+[Epoch 35/50] Batch 1000/1670 | Loss: 0.0000
+[Epoch 35/50] Batch 1100/1670 | Loss: 0.0000
+[Epoch 35/50] Batch 1200/1670 | Loss: 0.0087
+[Epoch 35/50] Batch 1300/1670 | Loss: 0.0000
+[Epoch 35/50] Batch 1400/1670 | Loss: 0.0016
+[Epoch 35/50] Batch 1500/1670 | Loss: 0.0001
+[Epoch 35/50] Batch 1600/1670 | Loss: 0.0053
+Epoch [35/50] | Loss: 0.0136 | Acc: 99.75%
+[Epoch 36/50] Batch 100/1670 | Loss: 0.0000
+[Epoch 36/50] Batch 200/1670 | Loss: 0.0000
+[Epoch 36/50] Batch 300/1670 | Loss: 0.0494
+[Epoch 36/50] Batch 400/1670 | Loss: 0.0021
+[Epoch 36/50] Batch 500/1670 | Loss: 0.0000
+[Epoch 36/50] Batch 600/1670 | Loss: 0.2030
+[Epoch 36/50] Batch 700/1670 | Loss: 0.0104
+[Epoch 36/50] Batch 800/1670 | Loss: 0.0000
+[Epoch 36/50] Batch 900/1670 | Loss: 0.0010
+[Epoch 36/50] Batch 1000/1670 | Loss: 0.0000
+[Epoch 36/50] Batch 1100/1670 | Loss: 0.0229
+[Epoch 36/50] Batch 1200/1670 | Loss: 0.0000
+[Epoch 36/50] Batch 1300/1670 | Loss: 0.0841
+[Epoch 36/50] Batch 1400/1670 | Loss: 0.0983
+[Epoch 36/50] Batch 1500/1670 | Loss: 0.0025
+[Epoch 36/50] Batch 1600/1670 | Loss: 0.0923
+Epoch [36/50] | Loss: 0.0135 | Acc: 99.76%
+[Epoch 37/50] Batch 100/1670 | Loss: 0.0000
+[Epoch 37/50] Batch 200/1670 | Loss: 0.0000
+[Epoch 37/50] Batch 300/1670 | Loss: 0.0000
+[Epoch 37/50] Batch 400/1670 | Loss: 0.0000
+[Epoch 37/50] Batch 500/1670 | Loss: 0.0000
+[Epoch 37/50] Batch 600/1670 | Loss: 0.0000
+[Epoch 37/50] Batch 700/1670 | Loss: 0.0000
+[Epoch 37/50] Batch 800/1670 | Loss: 0.0024
+[Epoch 37/50] Batch 900/1670 | Loss: 0.0001
+[Epoch 37/50] Batch 1000/1670 | Loss: 0.1118
+[Epoch 37/50] Batch 1100/1670 | Loss: 0.0043
+[Epoch 37/50] Batch 1200/1670 | Loss: 0.0000
+[Epoch 37/50] Batch 1300/1670 | Loss: 0.0000
+[Epoch 37/50] Batch 1400/1670 | Loss: 0.0000
+[Epoch 37/50] Batch 1500/1670 | Loss: 0.0000
+[Epoch 37/50] Batch 1600/1670 | Loss: 0.0000
+Epoch [37/50] | Loss: 0.0153 | Acc: 99.75%
+[Epoch 38/50] Batch 100/1670 | Loss: 0.0000
+[Epoch 38/50] Batch 200/1670 | Loss: 0.0602
+[Epoch 38/50] Batch 300/1670 | Loss: 0.0001
+[Epoch 38/50] Batch 400/1670 | Loss: 0.0000
+[Epoch 38/50] Batch 500/1670 | Loss: 0.0000
+[Epoch 38/50] Batch 600/1670 | Loss: 0.0076
+[Epoch 38/50] Batch 700/1670 | Loss: 0.0014
+[Epoch 38/50] Batch 800/1670 | Loss: 0.0000
+[Epoch 38/50] Batch 900/1670 | Loss: 0.0002
+[Epoch 38/50] Batch 1000/1670 | Loss: 0.0000
+[Epoch 38/50] Batch 1100/1670 | Loss: 0.0000
+[Epoch 38/50] Batch 1200/1670 | Loss: 0.0000
+[Epoch 38/50] Batch 1300/1670 | Loss: 0.0001
+[Epoch 38/50] Batch 1400/1670 | Loss: 0.0001
+[Epoch 38/50] Batch 1500/1670 | Loss: 0.0027
+[Epoch 38/50] Batch 1600/1670 | Loss: 0.0000
+Epoch [38/50] | Loss: 0.0149 | Acc: 99.75%
+[Epoch 39/50] Batch 100/1670 | Loss: 0.0000
+[Epoch 39/50] Batch 200/1670 | Loss: 0.0000
+[Epoch 39/50] Batch 300/1670 | Loss: 0.0000
+[Epoch 39/50] Batch 400/1670 | Loss: 0.0000
+[Epoch 39/50] Batch 500/1670 | Loss: 0.0000
+[Epoch 39/50] Batch 600/1670 | Loss: 0.0000
+[Epoch 39/50] Batch 700/1670 | Loss: 0.0000
+[Epoch 39/50] Batch 800/1670 | Loss: 0.0000
+[Epoch 39/50] Batch 900/1670 | Loss: 0.0073
+[Epoch 39/50] Batch 1000/1670 | Loss: 0.1086
+[Epoch 39/50] Batch 1100/1670 | Loss: 0.0302
+[Epoch 39/50] Batch 1200/1670 | Loss: 0.0770
+[Epoch 39/50] Batch 1300/1670 | Loss: 0.0324
+[Epoch 39/50] Batch 1400/1670 | Loss: 0.0023
+[Epoch 39/50] Batch 1500/1670 | Loss: 0.0746
+[Epoch 39/50] Batch 1600/1670 | Loss: 0.0009
+Epoch [39/50] | Loss: 0.0151 | Acc: 99.74%
+[Epoch 40/50] Batch 100/1670 | Loss: 0.0000
+[Epoch 40/50] Batch 200/1670 | Loss: 0.0001
+[Epoch 40/50] Batch 300/1670 | Loss: 0.0000
+[Epoch 40/50] Batch 400/1670 | Loss: 0.0672
+[Epoch 40/50] Batch 500/1670 | Loss: 0.0000
+[Epoch 40/50] Batch 600/1670 | Loss: 0.0000
+[Epoch 40/50] Batch 700/1670 | Loss: 0.0009
+[Epoch 40/50] Batch 800/1670 | Loss: 0.0000
+[Epoch 40/50] Batch 900/1670 | Loss: 0.0004
+[Epoch 40/50] Batch 1000/1670 | Loss: 0.0002
+[Epoch 40/50] Batch 1100/1670 | Loss: 0.0000
+[Epoch 40/50] Batch 1200/1670 | Loss: 0.0000
+[Epoch 40/50] Batch 1300/1670 | Loss: 0.0000
+[Epoch 40/50] Batch 1400/1670 | Loss: 0.0003
+[Epoch 40/50] Batch 1500/1670 | Loss: 0.0000
+[Epoch 40/50] Batch 1600/1670 | Loss: 0.0000
+Epoch [40/50] | Loss: 0.0130 | Acc: 99.76%
+[Epoch 41/50] Batch 100/1670 | Loss: 0.0000
+[Epoch 41/50] Batch 200/1670 | Loss: 0.0002
+[Epoch 41/50] Batch 300/1670 | Loss: 0.0000
+[Epoch 41/50] Batch 400/1670 | Loss: 0.0000
+[Epoch 41/50] Batch 500/1670 | Loss: 0.0000
+[Epoch 41/50] Batch 600/1670 | Loss: 0.0000
+[Epoch 41/50] Batch 700/1670 | Loss: 0.0000
+[Epoch 41/50] Batch 800/1670 | Loss: 0.0000
+[Epoch 41/50] Batch 900/1670 | Loss: 0.0000
+[Epoch 41/50] Batch 1000/1670 | Loss: 0.0000
+[Epoch 41/50] Batch 1100/1670 | Loss: 0.0011
+[Epoch 41/50] Batch 1200/1670 | Loss: 0.0000
+[Epoch 41/50] Batch 1300/1670 | Loss: 0.0000
+[Epoch 41/50] Batch 1400/1670 | Loss: 0.0054
+[Epoch 41/50] Batch 1500/1670 | Loss: 0.0000
+[Epoch 41/50] Batch 1600/1670 | Loss: 0.0000
+Epoch [41/50] | Loss: 0.0131 | Acc: 99.78%
+[Epoch 42/50] Batch 100/1670 | Loss: 0.0001
+[Epoch 42/50] Batch 200/1670 | Loss: 0.0013
+[Epoch 42/50] Batch 300/1670 | Loss: 0.3217
+[Epoch 42/50] Batch 400/1670 | Loss: 0.0001
+[Epoch 42/50] Batch 500/1670 | Loss: 0.0000
+[Epoch 42/50] Batch 600/1670 | Loss: 0.0000
+[Epoch 42/50] Batch 700/1670 | Loss: 0.1905
+[Epoch 42/50] Batch 800/1670 | Loss: 0.0000
+[Epoch 42/50] Batch 900/1670 | Loss: 0.0301
+[Epoch 42/50] Batch 1000/1670 | Loss: 0.0000
+[Epoch 42/50] Batch 1100/1670 | Loss: 0.0250
+[Epoch 42/50] Batch 1200/1670 | Loss: 0.0000
+[Epoch 42/50] Batch 1300/1670 | Loss: 0.0002
+[Epoch 42/50] Batch 1400/1670 | Loss: 0.0000
+[Epoch 42/50] Batch 1500/1670 | Loss: 0.0001
+[Epoch 42/50] Batch 1600/1670 | Loss: 0.0000
+Epoch [42/50] | Loss: 0.0131 | Acc: 99.77%
+[Epoch 43/50] Batch 100/1670 | Loss: 0.0000
+[Epoch 43/50] Batch 200/1670 | Loss: 0.0000
+[Epoch 43/50] Batch 300/1670 | Loss: 0.0000
+[Epoch 43/50] Batch 400/1670 | Loss: 0.0001
+[Epoch 43/50] Batch 500/1670 | Loss: 0.0011
+[Epoch 43/50] Batch 600/1670 | Loss: 0.0001
+[Epoch 43/50] Batch 700/1670 | Loss: 0.0000
+[Epoch 43/50] Batch 800/1670 | Loss: 0.0177
+[Epoch 43/50] Batch 900/1670 | Loss: 0.0000
+[Epoch 43/50] Batch 1000/1670 | Loss: 0.0000
+[Epoch 43/50] Batch 1100/1670 | Loss: 0.0000
+[Epoch 43/50] Batch 1200/1670 | Loss: 0.0000
+[Epoch 43/50] Batch 1300/1670 | Loss: 0.0603
+[Epoch 43/50] Batch 1400/1670 | Loss: 0.0435
+[Epoch 43/50] Batch 1500/1670 | Loss: 0.0690
+[Epoch 43/50] Batch 1600/1670 | Loss: 0.0008
+Epoch [43/50] | Loss: 0.0140 | Acc: 99.76%
+[Epoch 44/50] Batch 100/1670 | Loss: 0.0005
+[Epoch 44/50] Batch 200/1670 | Loss: 0.0062
+[Epoch 44/50] Batch 300/1670 | Loss: 0.0000
+[Epoch 44/50] Batch 400/1670 | Loss: 0.0000
+[Epoch 44/50] Batch 500/1670 | Loss: 0.0002
+[Epoch 44/50] Batch 600/1670 | Loss: 0.0004
+[Epoch 44/50] Batch 700/1670 | Loss: 0.0000
+[Epoch 44/50] Batch 800/1670 | Loss: 0.0005
+[Epoch 44/50] Batch 900/1670 | Loss: 0.0004
+[Epoch 44/50] Batch 1000/1670 | Loss: 0.0000
+[Epoch 44/50] Batch 1100/1670 | Loss: 0.0103
+[Epoch 44/50] Batch 1200/1670 | Loss: 0.0000
+[Epoch 44/50] Batch 1300/1670 | Loss: 0.0003
+[Epoch 44/50] Batch 1400/1670 | Loss: 0.0003
+[Epoch 44/50] Batch 1500/1670 | Loss: 0.0000
+[Epoch 44/50] Batch 1600/1670 | Loss: 0.0001
+Epoch [44/50] | Loss: 0.0116 | Acc: 99.80%
+[Epoch 45/50] Batch 100/1670 | Loss: 0.0000
+[Epoch 45/50] Batch 200/1670 | Loss: 0.0000
+[Epoch 45/50] Batch 300/1670 | Loss: 0.0000
+[Epoch 45/50] Batch 400/1670 | Loss: 0.0167
+[Epoch 45/50] Batch 500/1670 | Loss: 0.0066
+[Epoch 45/50] Batch 600/1670 | Loss: 0.0000
+[Epoch 45/50] Batch 700/1670 | Loss: 0.0056
+[Epoch 45/50] Batch 800/1670 | Loss: 0.0000
+[Epoch 45/50] Batch 900/1670 | Loss: 0.0000
+[Epoch 45/50] Batch 1000/1670 | Loss: 0.0000
+[Epoch 45/50] Batch 1100/1670 | Loss: 0.0703
+[Epoch 45/50] Batch 1200/1670 | Loss: 0.0000
+[Epoch 45/50] Batch 1300/1670 | Loss: 0.0002
+[Epoch 45/50] Batch 1400/1670 | Loss: 0.0000
+[Epoch 45/50] Batch 1500/1670 | Loss: 0.0000
+[Epoch 45/50] Batch 1600/1670 | Loss: 0.0008
+Epoch [45/50] | Loss: 0.0110 | Acc: 99.81%
+[Epoch 46/50] Batch 100/1670 | Loss: 0.0018
+[Epoch 46/50] Batch 200/1670 | Loss: 0.0000
+[Epoch 46/50] Batch 300/1670 | Loss: 0.0271
+[Epoch 46/50] Batch 400/1670 | Loss: 0.0125
+[Epoch 46/50] Batch 500/1670 | Loss: 0.0007
+[Epoch 46/50] Batch 600/1670 | Loss: 0.0256
+[Epoch 46/50] Batch 700/1670 | Loss: 0.0007
+[Epoch 46/50] Batch 800/1670 | Loss: 0.0000
+[Epoch 46/50] Batch 900/1670 | Loss: 0.0000
+[Epoch 46/50] Batch 1000/1670 | Loss: 0.0000
+[Epoch 46/50] Batch 1100/1670 | Loss: 0.0017
+[Epoch 46/50] Batch 1200/1670 | Loss: 0.0000
+[Epoch 46/50] Batch 1300/1670 | Loss: 0.0001
+[Epoch 46/50] Batch 1400/1670 | Loss: 0.0000
+[Epoch 46/50] Batch 1500/1670 | Loss: 0.0032
+[Epoch 46/50] Batch 1600/1670 | Loss: 0.0000
+Epoch [46/50] | Loss: 0.0131 | Acc: 99.78%
+[Epoch 47/50] Batch 100/1670 | Loss: 0.0000
+[Epoch 47/50] Batch 200/1670 | Loss: 0.0000
+[Epoch 47/50] Batch 300/1670 | Loss: 0.0014
+[Epoch 47/50] Batch 400/1670 | Loss: 0.0000
+[Epoch 47/50] Batch 500/1670 | Loss: 0.0000
+[Epoch 47/50] Batch 600/1670 | Loss: 0.0000
+[Epoch 47/50] Batch 700/1670 | Loss: 0.0000
+[Epoch 47/50] Batch 800/1670 | Loss: 0.0000
+[Epoch 47/50] Batch 900/1670 | Loss: 0.0000
+[Epoch 47/50] Batch 1000/1670 | Loss: 0.0000
+[Epoch 47/50] Batch 1100/1670 | Loss: 0.0000
+[Epoch 47/50] Batch 1200/1670 | Loss: 0.0015
+[Epoch 47/50] Batch 1300/1670 | Loss: 0.0000
+[Epoch 47/50] Batch 1400/1670 | Loss: 0.0000
+[Epoch 47/50] Batch 1500/1670 | Loss: 0.0001
+[Epoch 47/50] Batch 1600/1670 | Loss: 0.0000
+Epoch [47/50] | Loss: 0.0119 | Acc: 99.79%
+[Epoch 48/50] Batch 100/1670 | Loss: 0.0000
+[Epoch 48/50] Batch 200/1670 | Loss: 0.0000
+[Epoch 48/50] Batch 300/1670 | Loss: 0.0001
+[Epoch 48/50] Batch 400/1670 | Loss: 0.0001
+[Epoch 48/50] Batch 500/1670 | Loss: 0.0000
+[Epoch 48/50] Batch 600/1670 | Loss: 0.0000
+[Epoch 48/50] Batch 700/1670 | Loss: 0.0000
+[Epoch 48/50] Batch 800/1670 | Loss: 0.0000
+[Epoch 48/50] Batch 900/1670 | Loss: 0.0000
+[Epoch 48/50] Batch 1000/1670 | Loss: 0.0000
+[Epoch 48/50] Batch 1100/1670 | Loss: 0.0000
+[Epoch 48/50] Batch 1200/1670 | Loss: 0.0005
+[Epoch 48/50] Batch 1300/1670 | Loss: 0.0000
+[Epoch 48/50] Batch 1400/1670 | Loss: 0.1731
+[Epoch 48/50] Batch 1500/1670 | Loss: 0.0002
+[Epoch 48/50] Batch 1600/1670 | Loss: 0.0000
+Epoch [48/50] | Loss: 0.0098 | Acc: 99.82%
+[Epoch 49/50] Batch 100/1670 | Loss: 0.0000
+[Epoch 49/50] Batch 200/1670 | Loss: 0.0000
+[Epoch 49/50] Batch 300/1670 | Loss: 0.0000
+[Epoch 49/50] Batch 400/1670 | Loss: 0.0006
+[Epoch 49/50] Batch 500/1670 | Loss: 0.0000
+[Epoch 49/50] Batch 600/1670 | Loss: 0.0015
+[Epoch 49/50] Batch 700/1670 | Loss: 0.0000
+[Epoch 49/50] Batch 800/1670 | Loss: 0.0002
+[Epoch 49/50] Batch 900/1670 | Loss: 0.0001
+[Epoch 49/50] Batch 1000/1670 | Loss: 0.0000
+[Epoch 49/50] Batch 1100/1670 | Loss: 0.0131
+[Epoch 49/50] Batch 1200/1670 | Loss: 0.0000
+[Epoch 49/50] Batch 1300/1670 | Loss: 0.0120
+[Epoch 49/50] Batch 1400/1670 | Loss: 0.0000
+[Epoch 49/50] Batch 1500/1670 | Loss: 0.0000
+[Epoch 49/50] Batch 1600/1670 | Loss: 0.0000
+Epoch [49/50] | Loss: 0.0102 | Acc: 99.82%
+[Epoch 50/50] Batch 100/1670 | Loss: 0.0000
+[Epoch 50/50] Batch 200/1670 | Loss: 0.0001
+[Epoch 50/50] Batch 300/1670 | Loss: 0.0000
+[Epoch 50/50] Batch 400/1670 | Loss: 0.0009
+[Epoch 50/50] Batch 500/1670 | Loss: 0.0000
+[Epoch 50/50] Batch 600/1670 | Loss: 0.0000
+[Epoch 50/50] Batch 700/1670 | Loss: 0.0000
+[Epoch 50/50] Batch 800/1670 | Loss: 0.0000
+[Epoch 50/50] Batch 900/1670 | Loss: 0.0000
+[Epoch 50/50] Batch 1000/1670 | Loss: 0.0000
+[Epoch 50/50] Batch 1100/1670 | Loss: 0.0000
+[Epoch 50/50] Batch 1200/1670 | Loss: 0.0005
+[Epoch 50/50] Batch 1300/1670 | Loss: 0.0000
+[Epoch 50/50] Batch 1400/1670 | Loss: 0.0425
+[Epoch 50/50] Batch 1500/1670 | Loss: 0.0000
+[Epoch 50/50] Batch 1600/1670 | Loss: 0.0000
+Epoch [50/50] | Loss: 0.0113 | Acc: 99.82%
+✅ Training Complete! Model saved.
+Training finished at Fri 02 Jan 2026 17:48:09 AEDT
