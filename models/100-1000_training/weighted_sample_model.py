@@ -12,7 +12,6 @@ import random
 # ==========================================
 DICT_PATH = "preprocessing/100-1000_training/stratified_1000_dict_meaningandpinyin.pkl"
 FREQ_PATH = "preprocessing/100-1000_training/stratified_sample_1000.csv" # To get word frequencies
-
 BATCH_SIZE = 32      # How many WORDS to sample at once
 EPOCHS = 150          # How many times to loop
 STEPS_PER_EPOCH = 100 # How many batches per epoch (since we sample randomly)
