@@ -16,6 +16,8 @@ Includes cleaned data files
 
 Code for computational models
 
+you can download meaning embeddings, pinyin embeddings and trained model checkpoint from this link below: https://drive.google.com/drive/folders/15OxUxAsi3VLgQoNYCbKZKvA8J2LIjsDV?usp=sharing
+
 #### output
 
 Figures and tables created by analysis scripts
