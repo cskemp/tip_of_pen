@@ -15,7 +15,7 @@ library(ggpubr)  # Used for adding correlation coefficients (stat_cor)
 # If using two sheets from the same Excel file, use the same path
 # If using two separate files, specify paths individually
 file_toprate <- "200char_summary_toprate.csv"        # or .xlsx
-file_entropy <- "200char_summary_entropy_simple_min1_epoch1.csv" # or .xlsx
+file_entropy <- "200char_summary_model_simple_min1_epoch1.csv" # or .xlsx
 
 # Output settings
 output_plot <- here("200char_toprate_entropy_correlation_plot.png")
@@ -95,8 +95,51 @@ p <- ggplot(df_merged, aes(x = TOP_Rate, y = Entropy)) +
 
 print(p)
 
+
 # ==============================================================================
-# 6. Save Output
+# 6. Additional Plotting: Entropy Density Distribution (Floor Effect Check)
+# ==============================================================================
+message("Generating Entropy Density Plot...")
+
+# Define output filename
+output_density_plot <- "200char_entropy_density_distribution.png"
+
+p_density <- ggplot(df_merged, aes(x = Entropy)) +
+  
+  # A. Histogram (The bars) 
+  # Note: binwidth is set very small because Entropy values are compressed near 0
+  geom_histogram(aes(y = ..density..), binwidth = 0.002, fill = "#e74c3c", color = "white", alpha = 0.7) +
+  
+  # B. Density Curve (The smooth line)
+  geom_density(color = "#c0392b", size = 1) +
+  
+  # C. Add a vertical line for the mean
+  geom_vline(aes(xintercept = mean(Entropy)), color = "#2c3e50", linetype = "dashed", size = 0.8) +
+  annotate("text", x = mean(df_merged$Entropy), y = 0, label = "Mean", vjust = -1, color = "#2c3e50", angle = 90, hjust = -0.5) +
+  
+  # D. Styling & Labels
+  labs(
+    title = "Distribution of Model Entropy",
+    subtitle = paste0("N = ", nrow(df_merged), ". Most characters have entropy near 0."),
+    x = "Model Entropy (Uncertainty)",
+    y = "Density"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(
+    panel.grid.minor = element_blank(),
+    plot.title = element_text(face = "bold")
+  )
+
+print(p_density)
+
+# Save the plot
+ggsave(output_density_plot, plot = p_density, width = 8, height = 6, dpi = 300)
+message(paste("✅ Density Plot saved:", output_density_plot))
+
+
+
+# ==============================================================================
+# 7. Save Output
 # ==============================================================================
 ggsave(output_plot, plot = p, width = 8, height = 7, dpi = 300)
 message(paste("✅ Plot saved:", output_plot))

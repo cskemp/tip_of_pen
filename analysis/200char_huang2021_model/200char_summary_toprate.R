@@ -94,6 +94,47 @@ p <- ggplot(human_summary, aes(x = Item, y = TOP_Rate)) +
 
 print(p)
 
+
+# ==============================================================================
+# 3.1 Additional Plotting: TOP Rate Density/Distribution
+# ==============================================================================
+message("Generating TOP Rate Density Plot...")
+
+# 定义输出文件名
+output_density_name <- "200char_top_rate_density_distribution.png"
+
+p_density <- ggplot(human_summary, aes(x = TOP_Rate)) +
+  
+  # A. 直方图 (Histogram) - 显示各个难度区间的汉字数量
+  # binwidth = 0.05 表示每 5% 的难度为一个区间
+  geom_histogram(binwidth = 0.05, fill = "#27ae60", color = "white", alpha = 0.8) +
+  
+  # B. 添加均值线 (Mean Line)
+  geom_vline(aes(xintercept = mean(TOP_Rate)), color = "#2c3e50", linetype = "dashed", size = 0.8) +
+  annotate("text", x = mean(human_summary$TOP_Rate), y = 5, label = paste("Mean:", round(mean(human_summary$TOP_Rate), 2)), 
+           vjust = -1, color = "#2c3e50", angle = 90, hjust = -0.1) +
+  
+  # C. 设置标签
+  labs(
+    title = "Distribution of Human TOP Rates (Difficulty)",
+    subtitle = paste0("N = ", nrow(human_summary), " Characters. Skewness check."),
+    x = "TOP Rate (0 = Easy, 1 = Hard)",
+    y = "Count (Number of Characters)"
+  ) +
+  
+  # D. 主题设置
+  theme_minimal(base_size = 14) +
+  theme(
+    panel.grid.minor = element_blank(),
+    plot.title = element_text(face = "bold")
+  )
+
+print(p_density)
+
+
+ggsave(output_density_name, plot = p_density, width = 8, height = 6, dpi = 300)
+message(paste("✅ Density Plot saved:", output_density_name))
+
 # ==============================================================================
 # 4. Save Results (Key for modular pipeline!)
 # ==============================================================================
