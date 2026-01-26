@@ -1,3 +1,4 @@
 .vscode/
 *word_meaning_embeddings.pt
 *word_pinyin_embeddings.pt
+*.pth

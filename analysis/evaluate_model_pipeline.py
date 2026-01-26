@@ -20,15 +20,15 @@ MEANING_FILE = "preprocessing/CLD_dicts_embedding/word_meaning_embeddings.pt"
 PINYIN_FILE = "preprocessing/CLD_dicts_embedding/word_pinyin_embeddings.pt"
 
 # pre-trained model checkpoint (PTH)
-CHECKPOINT_DIR = "models/CLD_simple_ep20_min1_lr4"
-CHECKPOINT_TEMPLATE = "CLD_simple_ep{epoch}_min1_lr4.pth"
+CHECKPOINT_DIR = "models/CLD_simple_ep20_min1_lr4_hidden32"
+CHECKPOINT_TEMPLATE = "CLD_simple_ep{epoch}_min1_hidden32.pth"
 
 # output evaluation report path (CSV)
-OUTPUT_CSV_FILE = "analysis/CLD_simple_ep20_min1_lr4/evaluation_CLD_simple_ep20_min1_lr4.csv"
+OUTPUT_CSV_FILE = "result/evaluation_CLD_simple_ep20_min1_lr4_hidden32.csv"
 # --- [B] Model Hyperparameters (consistent with training) ---
 INPUT_DIM = 1536   # 768 (Meaning) + 768 (Pinyin)
-HIDDEN_DIM = 1024  # Hidden Size
-EPOCHS_TO_EVAL = [1, 2, 3, 4, 5]
+HIDDEN_DIM = 32  # Hidden Size
+EPOCHS_TO_EVAL = range(1, 21)  # Epochs to evaluate
 
 # --- [C] Device ---
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")

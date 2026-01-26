@@ -1,0 +1,449 @@
+---
+title: "CLD Model Sensitivity & Alignment Analysis"
+date: "`r Sys.Date()`"
+output: 
+  html_document:
+    toc: true
+    toc_float: true
+    theme: flatly
+    code_folding: hide
+---
+```{r setup}
+# ==========================================
+# Global Settings
+# ==========================================
+knitr::opts_chunk$set(
+	echo = TRUE,
+	fig.height = 6,
+	fig.path = "../figure/",
+	fig.width = 8,
+	message = FALSE,
+	warning = FALSE,
+	dpi = 300
+)
+# Load Packages
+library(tidyverse)
+library(data.table) # For fast reading
+library(readxl)     # For Excel materials
+library(here)       # For smart path handling
+library(ggrepel)    # For non-overlapping labels
+library(ggpubr)     # For correlation stats
+library(viridis)    # For professional color palettes
+
+# Set Theme
+theme_set(theme_minimal(base_size = 12) + theme(panel.grid.minor = element_blank()))
+```
+
+# Phase 0: Data Aggregation
+
+We first load behaviroal human data in Huang, 2021, and then load the model data with different parameters.
+
+```{r load human data and calculate 200 characters' top rate}
+# -------------------------------------------------------
+# 1. Load Human Data
+# -------------------------------------------------------
+message("📖 Reading Human Data...")
+# A. Read Materials sheet (Items 1-200)
+human_data_path <- here("data", "huanglxwc_tip_of_pen.xlsx")
+
+df_materials <- read_excel(human_data_path, sheet = "Materials") %>%
+  filter(Item >= 1, Item <= 200) %>%
+  select(Item, Character, Word) 
+
+# B. Read raw data (by-trial)
+df_human_bytrial <- read_excel(human_data_path, sheet = "Data")
+
+# C. Calculate TOP rate for each Items
+df_toprate_byitem <- df_human_bytrial  %>%
+  group_by(Item) %>%
+  summarise(
+    Count_Y = sum(TOP == "Y", na.rm = TRUE), # Count of ToT occurrences
+    Count_N = sum(TOP == "N", na.rm = TRUE), # Count of correct handwriting
+    Valid_Total = Count_Y + Count_N, 
+    
+    # Calculate TOP Rate
+    TOP_Rate = Count_Y / Valid_Total,
+    
+    .groups = "drop"
+  ) %>%
+  arrange(Item)
+
+df_toprate_byitem <- df_toprate_byitem %>% left_join(df_materials, by = "Item")
+print(df_toprate_byitem)
+
+# D. save 200 characters TOP rates
+write.csv(df_toprate_byitem, here("data", "200char_toprate.csv"))
+```
+
+```{r load model data, echo=TRUE}
+# -------------------------------------------------------
+# 2. Load Model Results (Batch Processing)
+# -------------------------------------------------------
+message("🚀 Starting Batch Loading of Model Results...")
+
+# A. Get list of all model result CSVs
+model_files <- list.files(path = here("result"), pattern = "*.csv", full.names = TRUE)
+
+names(model_files) <- basename(model_files)
+
+# B. Read list (all models) 
+raw_model_df <- rbindlist(
+  lapply(model_files, fread, select = c(
+    "Epoch", 
+    "Target Char", 
+    "Context Word",
+    "Frequency",
+    "Top1 Char",
+    "Top2 Char",
+    "Entropy", 
+    "Logit Gap", 
+    "Is Correct")),
+  idcol = "filename"  # <--- This automatically adds the filename column
+)
+
+# C. extract the hidden dimension from filename into df
+raw_model_df[, hidden_dim := as.numeric(str_extract(filename, "(?<=hidden)\\d+"))]
+
+message("✅ Phase 0 Complete.")
+message("   - Model Data: raw_model_df (Ready for Phase 1)")
+message("   - Human Data: df_toprate_byitem (Saved for Phase 2)")
+```
+# Phase 1: Model Diagnosis & Sensitivity
+
+```{r model diagnosis}
+# =======================================================
+# 1. Learning Curves (Accuracy over Time)
+# =======================================================
+# We first aggregate the raw data to calculate accuracy per epoch
+df_learning_curve <- raw_model_df %>%
+  group_by(hidden_dim, Epoch) %>%
+  summarise(
+    Accuracy = mean(`Is Correct`, na.rm = TRUE),
+    Mean_Entropy = mean(Entropy, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  mutate(Model_Label = factor(hidden_dim, levels = sort(unique(hidden_dim))))
+
+# Plot A: Accuracy Trajectory
+p1 <- ggplot(df_learning_curve, aes(x = Epoch, y = Accuracy, color = Model_Label)) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 1.5) +
+  scale_color_viridis_d(option = "plasma", end = 0.9, name = "Hidden Dim") +
+  labs(title = "A. Learning Trajectories",
+       subtitle = "Accuracy across training epochs",
+       y = "Accuracy") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+
+print(p1)
+
+ggsave(here("figure", "learning_curve.png"), plot = p1, width = 10, height = 4)
+
+# =======================================================
+# 2. Uncertainty Distribution (First 5 Epochs)
+# =======================================================
+df_early_stage <- raw_model_df %>%
+  filter(hidden_dim %in% c(32, 64)) %>%
+  filter(Epoch <= 5) %>%
+  mutate(
+    Model_Label = paste("Hidden Dim:", hidden_dim),
+    # Ensure Epoch displays as "Epoch 1", "Epoch 2"...
+    Epoch_Label = paste("Epoch", Epoch),
+    Epoch_Label = factor(Epoch_Label, levels = paste("Epoch", 1:5))
+  )
+
+# Plot B: Entropy Density
+p2 <- ggplot(df_early_stage, aes(x = Entropy, fill = factor(hidden_dim))) +
+  # Use density plot to show distribution
+  geom_density(alpha = 0.6, adjust = 1.2, color = NA) +
+  
+  # Key: Facet by Epoch (scales="free" allows independent Y-axis for each plot)
+  facet_wrap(~Epoch_Label, ncol = 5, scales = "free") + 
+  
+  # Colors and Labels
+  scale_fill_viridis_d(option = "plasma", end = 0.9, name = "Model Size") +
+  labs(title = "B. The First 5 Epochs: Learning Dynamics",
+       subtitle = "Comparing Entropy distribution shifts for Small (32) vs Medium (64) models",
+       x = "Entropy (Left = Confident)",
+       y = "Density") +
+  
+  theme_minimal() +
+  theme(
+    legend.position = "bottom",
+    strip.text = element_text(size = 10, face = "bold") # Bold facet titles
+  )
+
+print(p2)
+
+ggsave(here("figure", "all_sample_entropy_distribution_evolution.png"), plot = p2, width = 10, height = 4)
+
+```
+
+# Phase 2: Human-Model alignment
+
+```{r human-model alignment}
+# =======================================================
+# 1. Merge Data (Model + Human)
+# =======================================================
+message("🔗 Merging Human Data onto Model Data...")
+
+# Inner Join: Keeps only the 200 target characters
+# We keep all columns (Epoch, Frequency, etc.) for granular analysis later
+df_model_200char <- raw_model_df %>%
+  inner_join(df_toprate_byitem, 
+             by = c("Context Word" = "Word", "Target Char" = "Character")) %>%
+  mutate(
+    Model_Label = paste("Hidden Dim:", hidden_dim),
+    Model_Label = factor(Model_Label, levels = paste("Hidden Dim:", sort(unique(hidden_dim))))
+  )
+
+message(paste("Merge complete. df_model_200char has", nrow(df_model_200char), "rows."))
+
+# =======================================================
+# 2. Merge Data Validation (Check hidden_dim and Epochs)
+# =======================================================
+# Verify that we have the correct number of epochs for each model
+model_stats <- df_model_200char %>%
+  group_by(hidden_dim) %>%
+  summarise(
+    Unique_Epochs = n_distinct(Epoch),
+    Total_Points = n(),
+    .groups = "drop"
+  )
+print(model_stats)
+
+# =======================================================
+# 3. Plot C: Correlation Scatter Plot (All Epochs)
+# =======================================================
+# We use df_alignment directly. 
+# Y-axis = "Entropy" (Raw value for every single epoch)
+# X-axis = "TOP_Rate" (Fixed human difficulty)
+
+p3 <- ggplot(df_model_200char, aes(x = TOP_Rate, y = Entropy)) +
+  
+  # A. Scatter Points
+  # We use a very low alpha (0.1) because we are plotting the full "cloud" of training steps
+  geom_point(aes(color = factor(hidden_dim)), alpha = 0.1, size = 1) +
+  scale_color_viridis_d(option = "plasma", end = 0.9, name = "Hidden Dim") +
+  
+  # B. Trend Line
+  # This fits a regression line through ALL data points across all epochs
+  geom_smooth(method = "lm", color = "black", linetype = "dashed", alpha = 0.5, se = FALSE) +
+  
+  # C. Facet by Model Size
+  facet_wrap(~Model_Label, ncol = 3, scales = "free_y") +
+  
+  # D. Correlation Stats
+  stat_cor(method = "pearson", label.x.npc = "left", label.y.npc = "top", size = 4) +
+  
+  labs(title = "C. Human-Model Alignment (All Epochs)",
+       subtitle = "Correlation between Human TOP Rate and Model Entropy (Every Epoch plotted)",
+       x = "Human TOP Rate (Difficulty)",
+       y = "Model Entropy (Raw)") +
+  
+  theme_minimal() +
+  theme(legend.position = "none", strip.text = element_text(face = "bold"))
+
+ggsave(here("figure", "multi_model_correlation_all_epochs.png"), plot = p3, width = 12, height = 6)
+
+
+# =======================================================
+# 4. Plot D: Entropy Density Distribution
+# =======================================================
+p4 <- ggplot(df_model_200char, aes(x = Entropy, fill = factor(hidden_dim))) +
+  
+  geom_histogram(aes(y = after_stat(density)), binwidth = 0.05, color = "white", alpha = 0.5) +
+  geom_density(alpha = 0.4, adjust = 1.5) +
+  
+  facet_wrap(~Model_Label, ncol = 3, scales = "free_y") +
+  
+  scale_fill_viridis_d(option = "plasma", end = 0.9) +
+  labs(title = "D. Distribution of Entropy by Model Size",
+       subtitle = "Checking for floor effects across all epochs",
+       x = "Entropy", y = "Density") +
+  
+  theme_minimal() +
+  theme(legend.position = "none", strip.text = element_text(face = "bold"))
+
+ggsave(here("figure", "multi_model_density.png"), plot = p4, width = 12, height = 6)
+
+```
+
+# plot the top rate density of humman data
+```{r top rate  denstity}
+mean_top <- mean(df_toprate_byitem$TOP_Rate, na.rm = TRUE)
+p_human_200char_density <- ggplot(df_toprate_byitem, aes(x = TOP_Rate)) +
+  
+  # A. Histogram (Bars)
+  geom_histogram(aes(y = after_stat(density)), binwidth = 0.05, 
+                 fill = "#2C3E50", color = "white", alpha = 0.7) +
+  
+  # B. Density Curve (Smooth line)
+  geom_density(color = "#E74C3C", linewidth = 1, adjust = 1.2) +
+  
+  # C. Rug Plot (Show exact data points on the axis)
+  geom_rug(sides = "b", alpha = 0.5, color = "#2C3E50") +
+  
+  # D. Mean Line
+  geom_vline(aes(xintercept = mean_top), color = "#E74C3C", linetype = "dashed", linewidth = 0.8) +
+  annotate("text", x = mean_top + 0.02, y = 1, 
+           label = paste("Mean:", round(mean_top, 2)), 
+           color = "#E74C3C", angle = 90, hjust = 0, fontface = "bold") +
+  
+  # E. Labels
+  labs(title = "Distribution of Human TOP Rates (200 Characters)",
+       subtitle = paste("N =", nrow(df_toprate_byitem), "| Most characters have low retrieval failure (Right Skewed)"),
+       x = "Human TOP Rate (0 = Easy, 1 = Hard)",
+       y = "Density") +
+  
+  theme_minimal() +
+  theme(plot.title = element_text(face = "bold"))
+
+ggsave(here("figure", "density_human_200char_toprate.png"), plot = p_human_200char_density, width = 8, height = 5)
+```
+
+
+# plot hidden32
+```{r hidden_dim=32, plot among epoch}
+# 1. filter hidden_dim=32
+df_hidden32 <- df_model_200char %>%
+  filter(hidden_dim == 32) %>%
+  filter(Epoch <= 20) %>%
+  mutate(
+    # Create a nice label for the facets
+    Epoch_Label = paste("Epoch", Epoch),
+    # Ensure they are sorted numerically (1, 2, 3...) not alphabetically (1, 10, 11...)
+    Epoch_Label = factor(Epoch_Label, levels = paste("Epoch", 1:20))
+  )
+
+# 2. plot  the grid
+p_h32_grid <- ggplot(df_hidden32, aes(x = TOP_Rate, y = Entropy)) +
+  
+  # A. Scatter Points
+  geom_point(color = "#440154FF", size = 1.5, alpha = 0.6) +
+  
+  # B. Trend Line
+  geom_smooth(method = "lm", color = "#FDE725FF", linetype = "dashed", se = FALSE) +
+  
+  # C. Facet Wrap (The key part: 20 plots on one page)
+  facet_wrap(~Epoch_Label, ncol = 5, scales = "free_y") +
+  
+  # D. Stats
+  stat_cor(method = "pearson", label.x.npc = "left", label.y.npc = "top", size = 3) +
+  
+  labs(title = "Evolution of Alignment: Hidden Dim 32 (Epoch 1-20)",
+       subtitle = "Watching the correlation emerge in the first 20 epochs",
+       x = "Human TOP Rate", y = "Entropy") +
+  
+  theme_minimal() +
+  theme(
+    strip.text = element_text(face = "bold"),
+    panel.border = element_rect(color = "grey80", fill = NA) # Adds a box around each plot
+  )
+
+ggsave(here("figure", "alignment_h32_epoch1-20_grid.png"), plot = p_h32_grid, width = 15, height = 12)
+
+# 3. entropy density
+p_h32_density <- ggplot(df_hidden32, aes(x = Entropy)) +
+  
+  # A. Histogram (Background structure)
+  geom_histogram(aes(y = after_stat(density)), binwidth = 0.05, 
+                 fill = "#440154FF", color = "white", alpha = 0.3) +
+  
+  # B. Density Curve (Smooth outline)
+  geom_density(color = "#FDE725FF", size = 1, adjust = 1.5) +
+  
+  # C. Facet Wrap (4 rows x 5 cols)
+  # scales = "free_y" is CRITICAL here because the peak at 0 becomes huge later
+  facet_wrap(~Epoch_Label, ncol = 5, scales = "free_y") +
+  
+  labs(title = "Evolution of Confidence: Hidden Dim 32 (Epoch 1-20)",
+       subtitle = "Watching the distribution shift towards 0 (High Confidence)",
+       x = "Entropy (0 = Confident)", 
+       y = "Density") +
+  
+  theme_minimal() +
+  theme(
+    strip.text = element_text(face = "bold"),
+    panel.border = element_rect(color = "grey80", fill = NA),
+    axis.text.y = element_blank(), # Hide Y numbers (only shape matters)
+    axis.ticks.y = element_blank()
+  )
+
+ggsave(here("figure", "density_h32_epoch1-20_grid.png"), plot = p_h32_density, width = 15, height = 12)
+
+```
+
+
+# plot hidden 64
+```{r hidden_dim=64, plot among epoch}
+# 1. filter hidden_dim=32
+df_hidden64 <- df_model_200char %>%
+  filter(hidden_dim == 64) %>%
+  filter(Epoch <= 20) %>%
+  mutate(
+    # Create a nice label for the facets
+    Epoch_Label = paste("Epoch", Epoch),
+    # Ensure they are sorted numerically (1, 2, 3...) not alphabetically (1, 10, 11...)
+    Epoch_Label = factor(Epoch_Label, levels = paste("Epoch", 1:20))
+  )
+
+# 2. plot  the grid
+p_h64_grid <- ggplot(df_hidden64, aes(x = TOP_Rate, y = Entropy)) +
+  
+  # A. Scatter Points
+  geom_point(color = "#440154FF", size = 1.5, alpha = 0.6) +
+  
+  # B. Trend Line
+  geom_smooth(method = "lm", color = "#FDE725FF", linetype = "dashed", se = FALSE) +
+  
+  # C. Facet Wrap (The key part: 20 plots on one page)
+  facet_wrap(~Epoch_Label, ncol = 5, scales = "free_y") +
+  
+  # D. Stats
+  stat_cor(method = "pearson", label.x.npc = "left", label.y.npc = "top", size = 3) +
+  
+  labs(title = "Evolution of Alignment: Hidden Dim 64 (Epoch 1-20)",
+       subtitle = "Watching the correlation emerge in the first 20 epochs",
+       x = "Human TOP Rate", y = "Entropy") +
+  
+  theme_minimal() +
+  theme(
+    strip.text = element_text(face = "bold"),
+    panel.border = element_rect(color = "grey80", fill = NA) # Adds a box around each plot
+  )
+
+ggsave(here("figure", "alignment_h64_epoch1-20_grid.png"), plot = p_h64_grid, width = 15, height = 12)
+
+# 3. entropy density
+p_h64_density <- ggplot(df_hidden64, aes(x = Entropy)) +
+  
+  # A. Histogram (Background structure)
+  geom_histogram(aes(y = after_stat(density)), binwidth = 0.05, 
+                 fill = "#440154FF", color = "white", alpha = 0.3) +
+  
+  # B. Density Curve (Smooth outline)
+  geom_density(color = "#FDE725FF", size = 1, adjust = 1.5) +
+  
+  # C. Facet Wrap (4 rows x 5 cols)
+  # scales = "free_y" is CRITICAL here because the peak at 0 becomes huge later
+  facet_wrap(~Epoch_Label, ncol = 5, scales = "free_y") +
+  
+  labs(title = "Evolution of Confidence: Hidden Dim 64 (Epoch 1-20)",
+       subtitle = "Watching the distribution shift towards 0 (High Confidence)",
+       x = "Entropy (0 = Confident)", 
+       y = "Density") +
+  
+  theme_minimal() +
+  theme(
+    strip.text = element_text(face = "bold"),
+    panel.border = element_rect(color = "grey80", fill = NA),
+    axis.text.y = element_blank(), # Hide Y numbers (only shape matters)
+    axis.ticks.y = element_blank()
+  )
+
+
+ggsave(here("figure", "density_h64_epoch1-20_grid.png"), plot = p_h64_density, width = 15, height = 12)
+
+```
+
