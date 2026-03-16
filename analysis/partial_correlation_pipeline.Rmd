@@ -48,15 +48,14 @@ This Rmd does **partial correlations** between model **Entropy** and four human 
 # -----------------------
 # A) Input files
 # -----------------------
-grid_data_path <- here("data", "df_grid_200items_hidden24_ep14.csv")
-covariate_path <- here("data", "covariate.xlsx")
+grid_data_path <- here("data", "df_grid_200items_hidden24_ep14_trials.csv")
 
 
 # -----------------------
 # B) Analysis choices
 # -----------------------
 x_var <- "Entropy"
-y_vars <- c("TOP_Huang", "TOP_Wang", "logRT_Huang", "logRT_Wang")
+y_vars <- c("TOP_Huang", "TOP_Wang", "logRT_Huang", "logRT_Wang", "")
 
 # Correlation methods to run
 corr_methods <- c("pearson", "spearman")

@@ -57,7 +57,7 @@ df_human_bytrial <- read_excel(human_data_path, sheet = "Data")
 df_toprate_byitem <- df_human_bytrial  %>%
   group_by(Item) %>%
   summarise(
-    Count_Y = sum(TOP == "Y", na.rm = TRUE), # Count of ToT occurrences
+    Count_Y = sum(PTOP == "PTOP", na.rm = TRUE), # Count of ToT occurrences
     Count_N = sum(TOP == "N", na.rm = TRUE), # Count of correct handwriting
     Valid_Total = Count_Y + Count_N, 
     
@@ -71,8 +71,6 @@ df_toprate_byitem <- df_human_bytrial  %>%
 df_toprate_byitem <- df_toprate_byitem %>% left_join(df_materials, by = "Item")
 print(df_toprate_byitem)
 
-# D. save 200 characters TOP rates
-write.csv(df_toprate_byitem, here("data", "200char_toprate.csv"))
 ```
 
 ```{r load_model_data}
@@ -82,7 +80,7 @@ write.csv(df_toprate_byitem, here("data", "200char_toprate.csv"))
 message("🚀 Starting Batch Loading of Model Results...")
 
 # A. Get list of all model result CSVs
-model_files <- list.files(path = here("result"), pattern = "*.csv", full.names = TRUE)
+model_files <- list.files(path = here("result/model_files"), pattern = "*.csv", full.names = TRUE)
 
 names(model_files) <- basename(model_files)
 
@@ -137,7 +135,6 @@ p1 <- ggplot(df_learning_curve, aes(x = Epoch, y = Accuracy, color = Model_Label
 
 print(p1)
 
-ggsave(here("figure", "learning_curve.png"), plot = p1, width = 10, height = 4)
 
 # =======================================================
 # 2. Uncertainty Distribution (First 5 Epochs)
@@ -175,7 +172,6 @@ p2 <- ggplot(df_early_stage, aes(x = Entropy, fill = factor(hidden_dim))) +
 
 print(p2)
 
-ggsave(here("figure", "all_sample_entropy_distribution_evolution.png"), plot = p2, width = 10, height = 4)
 
 ```
 
@@ -246,7 +242,6 @@ p3 <- ggplot(df_model_200char, aes(x = TOP_Rate, y = Entropy)) +
 
 print(p3)
 
-ggsave(here("figure", "multi_model_correlation_all_epochs.png"), plot = p3, width = 12, height = 6)
 
 
 # =======================================================
@@ -268,7 +263,6 @@ p4 <- ggplot(df_model_200char, aes(x = Entropy, fill = factor(hidden_dim))) +
   theme(legend.position = "none", strip.text = element_text(face = "bold"))
 
 print(p4)
-ggsave(here("figure", "multi_model_density.png"), plot = p4, width = 12, height = 6)
 
 ```
 
@@ -303,7 +297,6 @@ p_human_200char_density <- ggplot(df_toprate_byitem, aes(x = TOP_Rate)) +
   theme(plot.title = element_text(face = "bold"))
 
 print(p_human_200char_density)
-ggsave(here("figure", "density_human_200char_huang2021_toprate.png"), plot = p_human_200char_density, width = 8, height = 5)
 ```
 
 
@@ -344,7 +337,6 @@ p_human_1600char_density <- ggplot(df_wang2020, aes(x = TOP)) +
 
 print(p_human_1600char_density)
 
-ggsave(here("figure", "density_human_1600char_toprate.png"), plot = p_human_1600char_density, width = 8, height = 5)
 ```
 
 # plot 200 (huang,2021) in 1600 (wang,2020)
@@ -383,8 +375,7 @@ p_200charin1600_density <- ggplot(df_200char_wang2020, aes(x = TOP)) +
 
 print(p_200charin1600_density)
 
-ggsave(here("figure", "density_human_200char_wang2020_toprate.png"), plot = p_200charin1600_density, width = 8, height = 5)
-  
+
 ```
 
 
@@ -421,7 +412,6 @@ p_reliability <- ggplot(df_reliability, aes(x = TOP_Wang, y = TOP_Huang)) +
 
 print(p_reliability)
 
-ggsave(here("figure","Human_Reliability_Plot.png"), plot = p_reliability, width = 6, height = 6, dpi = 300)
 
 ```
 # plot hidden 8
@@ -464,7 +454,6 @@ p_h8_grid <- ggplot(df_hidden8, aes(x = TOP_Rate, y = Entropy)) +
 
 print(p_h8_grid)
 
-ggsave(here("figure", "alignment_h8_epoch1-20_grid.png"), plot = p_h8_grid, width = 15, height = 12)
 
 # 3. entropy density
 p_h8_density <- ggplot(df_hidden8, aes(x = Entropy)) +
@@ -495,7 +484,6 @@ p_h8_density <- ggplot(df_hidden8, aes(x = Entropy)) +
 
 print(p_h8_density)
 
-ggsave(here("figure", "density_h8_epoch1-20_grid.png"), plot = p_h8_density, width = 15, height = 12)
 
 ```
 
@@ -540,7 +528,6 @@ p_h16_grid <- ggplot(df_hidden16, aes(x = TOP_Rate, y = Entropy)) +
 
 print(p_h16_grid)
 
-ggsave(here("figure", "alignment_h16_epoch1-20_grid.png"), plot = p_h16_grid, width = 15, height = 12)
 
 # 3. entropy density
 p_h16_density <- ggplot(df_hidden16, aes(x = Entropy)) +
@@ -571,7 +558,6 @@ p_h16_density <- ggplot(df_hidden16, aes(x = Entropy)) +
 
 print(p_h16_density)
 
-ggsave(here("figure", "density_h16_epoch1-20_grid.png"), plot = p_h16_density, width = 15, height = 12)
 
 ```
 
@@ -615,7 +601,6 @@ p_h20_grid <- ggplot(df_hidden20, aes(x = TOP_Rate, y = Entropy)) +
 
 print(p_h20_grid)
 
-ggsave(here("figure", "alignment_h20_epoch1-20_grid.png"), plot = p_h20_grid, width = 15, height = 12)
 
 # 3. entropy density
 p_h20_density <- ggplot(df_hidden20, aes(x = Entropy)) +
@@ -646,7 +631,6 @@ p_h20_density <- ggplot(df_hidden20, aes(x = Entropy)) +
 
 print(p_h20_density)
 
-ggsave(here("figure", "density_h20_epoch1-20_grid.png"), plot = p_h20_density, width = 15, height = 12)
 
 ```
 
@@ -691,7 +675,6 @@ p_h22_grid <- ggplot(df_hidden22, aes(x = TOP_Rate, y = Entropy)) +
 
 print(p_h22_grid)
 
-ggsave(here("figure", "alignment_h22_epoch1-20_grid.png"), plot = p_h22_grid, width = 15, height = 12)
 
 # 3. entropy density
 p_h22_density <- ggplot(df_hidden22, aes(x = Entropy)) +
@@ -722,7 +705,6 @@ p_h22_density <- ggplot(df_hidden22, aes(x = Entropy)) +
 
 print(p_h22_density)
 
-ggsave(here("figure", "density_h22_epoch1-20_grid.png"), plot = p_h22_density, width = 15, height = 12)
 
 ```
 
@@ -767,7 +749,6 @@ p_h24_grid <- ggplot(df_hidden24, aes(x = TOP_Rate, y = Entropy)) +
 
 print(p_h24_grid)
 
-ggsave(here("figure", "alignment_h24_epoch1-20_grid.png"), plot = p_h24_grid, width = 15, height = 12)
 
 # 3. entropy density
 p_h24_density <- ggplot(df_hidden24, aes(x = Entropy)) +
@@ -798,7 +779,6 @@ p_h24_density <- ggplot(df_hidden24, aes(x = Entropy)) +
 
 print(p_h24_density)
 
-ggsave(here("figure", "density_h24_epoch1-20_grid.png"), plot = p_h24_density, width = 15, height = 12)
 
 ```
 
@@ -843,7 +823,6 @@ p_h26_grid <- ggplot(df_hidden26, aes(x = TOP_Rate, y = Entropy)) +
 
 print(p_h26_grid)
 
-ggsave(here("figure", "alignment_h26_epoch1-20_grid.png"), plot = p_h26_grid, width = 15, height = 12)
 
 # 3. entropy density
 p_h26_density <- ggplot(df_hidden26, aes(x = Entropy)) +
@@ -874,7 +853,6 @@ p_h26_density <- ggplot(df_hidden26, aes(x = Entropy)) +
 
 print(p_h26_density)
 
-ggsave(here("figure", "density_h26_epoch1-20_grid.png"), plot = p_h26_density, width = 15, height = 12)
 
 ```
 
@@ -919,7 +897,6 @@ p_h28_grid <- ggplot(df_hidden28, aes(x = TOP_Rate, y = Entropy)) +
 
 print(p_h28_grid)
 
-ggsave(here("figure", "alignment_h28_epoch1-20_grid.png"), plot = p_h28_grid, width = 15, height = 12)
 
 # 3. entropy density
 p_h28_density <- ggplot(df_hidden28, aes(x = Entropy)) +
@@ -950,7 +927,6 @@ p_h28_density <- ggplot(df_hidden28, aes(x = Entropy)) +
 
 print(p_h28_density)
 
-ggsave(here("figure", "density_h28_epoch1-20_grid.png"), plot = p_h28_density, width = 15, height = 12)
 
 ```
 
@@ -995,7 +971,6 @@ p_h32_grid <- ggplot(df_hidden32, aes(x = TOP_Rate, y = Entropy)) +
 
 print(p_h32_grid)
 
-ggsave(here("figure", "alignment_h32_epoch1-20_grid.png"), plot = p_h32_grid, width = 15, height = 12)
 
 # 3. entropy density
 p_h32_density <- ggplot(df_hidden32, aes(x = Entropy)) +
@@ -1026,7 +1001,6 @@ p_h32_density <- ggplot(df_hidden32, aes(x = Entropy)) +
 
 print(p_h32_density)
 
-ggsave(here("figure", "density_h32_epoch1-20_grid.png"), plot = p_h32_density, width = 15, height = 12)
 
 ```
 
@@ -1071,7 +1045,6 @@ p_h64_grid <- ggplot(df_hidden64, aes(x = TOP_Rate, y = Entropy)) +
 
 print(p_h64_grid)
 
-ggsave(here("figure", "alignment_h64_epoch1-20_grid.png"), plot = p_h64_grid, width = 15, height = 12)
 
 # 3. entropy density
 p_h64_density <- ggplot(df_hidden64, aes(x = Entropy)) +
@@ -1103,7 +1076,145 @@ p_h64_density <- ggplot(df_hidden64, aes(x = Entropy)) +
 
 print(p_h64_density)
 
-ggsave(here("figure", "density_h64_epoch1-20_grid.png"), plot = p_h64_density, width = 15, height = 12)
 
 ```
 
+# ============================================================
+# Heatmap: Pearson r (Entropy ~ TOP_Rate_Huang) by Hidden Dim × Epoch
+# ============================================================
+```{r heatmap_correlation_entropy_toprate, fig.width=12, fig.height=6}
+
+# 1. Compute Pearson r for every hidden_dim × Epoch combination
+df_cor_heatmap <- df_model_200char %>%
+  group_by(hidden_dim, Epoch) %>%
+  summarise(
+    r = cor(Entropy, TOP_Rate, use = "pairwise.complete.obs", method = "pearson"),
+    n = n(),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    hidden_dim = factor(hidden_dim, levels = sort(unique(hidden_dim))),
+    Epoch      = factor(Epoch,      levels = sort(unique(as.numeric(as.character(Epoch)))))
+  )
+
+# 2. Heatmap
+p_heatmap <- ggplot(df_cor_heatmap, aes(x = Epoch, y = hidden_dim, fill = r)) +
+  
+  # A. Tiles
+  geom_tile(color = "white", linewidth = 0.4) +
+  
+  # B. Text labels (show r value inside each cell)
+  geom_text(aes(label = sprintf("%.2f", r)),
+            size = 2.8, color = "white", fontface = "bold") +
+  
+  # C. Diverging color scale: blue (negative) → white (0) → red (positive)
+  scale_fill_gradient2(
+    low      = "#053061",   # deep navy blue
+    mid      = "#F5F5F5",   # off-white
+    high     = "#67001F",   # deep crimson red
+    midpoint = 0,
+    limits   = c(-1, 1),
+    name     = "Pearson r"
+  ) +
+  
+  # D. Labels
+  labs(
+    title    = "Heatmap: Entropy ~ TOP_Rate Correlation",
+    subtitle = "Pearson r by Hidden Dimension (rows) × Epoch (columns)",
+    x        = "Epoch",
+    y        = "Hidden Dimension"
+  ) +
+  
+  # E. Theme
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title      = element_text(face = "bold", hjust = 0.5),
+    plot.subtitle   = element_text(hjust = 0.5, color = "grey40"),
+    axis.text.x     = element_text(angle = 45, hjust = 1),
+    panel.grid      = element_blank(),
+    legend.position = "right"
+  )
+
+print(p_heatmap)
+```
+
+# ============================================================
+# Heatmap: Pearson r (Entropy ~ TOP_Rate_Wang) by Hidden Dim × Epoch
+# ============================================================
+```{r heatmap_correlation_entropy_toprate_Wang, fig.width=12, fig.height=6}
+# ============================================================
+# Step 1: Merge TOP_Wang into model data (match on BOTH Character + Word)
+# ============================================================
+df_model_200char_wang <- df_model_200char %>%
+  inner_join(
+    df_reliability %>% select(Character, Word, TOP_Wang),  # only bring TOP_Wang
+    by = c("Target Char" = "Character", "Context Word" = "Word")  # double key match
+  )
+
+# Verify the merge
+cat("Rows before merge:", nrow(df_model_200char), "\n")
+cat("Rows after merge: ", nrow(df_model_200char_wang), "\n")
+cat("NA in TOP_Wang:   ", sum(is.na(df_model_200char_wang$TOP_Wang)), "\n")
+
+
+# ============================================================
+# Step 2: Compute Pearson r (Entropy ~ TOP_Wang) per hidden_dim × Epoch
+# ============================================================
+df_cor_heatmap_wang <- df_model_200char_wang %>%
+  group_by(hidden_dim, Epoch) %>%
+  summarise(
+    r   = cor(Entropy, TOP_Wang, use = "pairwise.complete.obs", method = "pearson"),
+    p   = cor.test(Entropy, TOP_Wang)$p.value,
+    sig = case_when(
+      p < 0.001 ~ "***",
+      p < 0.01  ~ "**",
+      p < 0.05  ~ "*",
+      TRUE      ~ ""
+    ),
+    n   = n(),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    hidden_dim = factor(hidden_dim, levels = sort(unique(hidden_dim))),
+    Epoch      = factor(Epoch, levels = sort(unique(as.numeric(as.character(Epoch)))))
+  )
+
+
+# ============================================================
+# Step 3: Plot Heatmap for TOP_Wang
+# ============================================================
+p_heatmap_wang <- ggplot(df_cor_heatmap_wang, aes(x = Epoch, y = hidden_dim, fill = r)) +
+  
+  geom_tile(color = "white", linewidth = 0.4) +
+  
+  geom_text(aes(label = paste0(sprintf("%.2f", r), sig)),
+            size = 2.8, color = "white", fontface = "bold") +
+  
+  scale_fill_gradient2(
+    low      = "#053061",
+    mid      = "#F5F5F5",
+    high     = "#67001F",
+    midpoint = 0,
+    limits   = c(-1, 1),
+    oob      = scales::squish,
+    name     = "Pearson r"
+  ) +
+  
+  labs(
+    title    = "Heatmap: Entropy ~ TOP_Rate (Wang 2020) Correlation",
+    subtitle = "Pearson r by Hidden Dimension (rows) × Epoch (columns)",
+    x        = "Epoch",
+    y        = "Hidden Dimension"
+  ) +
+  
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title    = element_text(face = "bold", hjust = 0.5),
+    plot.subtitle = element_text(hjust = 0.5, color = "grey40"),
+    axis.text.x   = element_text(angle = 45, hjust = 1),
+    panel.grid    = element_blank(),
+    legend.position = "right"
+  )
+
+print(p_heatmap_wang)
+```

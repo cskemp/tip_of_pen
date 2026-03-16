@@ -1,0 +1,503 @@
+---
+title: "Interference Analysis: Semantic & Sound Crowdedness"
+subtitle: "Partial Correlations, Model Comparison with Entropy"
+author: ""
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+    theme: cosmo
+    code_folding: hide
+    fig_width: 8
+    fig_height: 6
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE,
+                      fig.align = "center", dpi = 150)
+library(here)
+library(ggplot2)
+library(ppcor)      # partial correlation
+library(GGally)     # ggpairs grid
+library(patchwork)  # combine plots
+library(broom)      # tidy model output
+library(knitr)
+library(kableExtra)
+library(rlang)
+library(tidyverse)
+library(dplyr)
+
+theme_set(theme_bw(base_size = 13))
+```
+
+# Data Loading
+
+```{r load-data}
+df <- read.csv(here("data", "df_grid_200items_hidden24_ep14_with_interference_euclidean.csv"))
+
+# Quick check
+cat("Rows:", nrow(df), "\n")
+cat("Columns:", ncol(df), "\n")
+
+# Ensure log-transformed columns exist
+if (!"log_SemInterference" %in% names(df)) {
+  df$log_SemInterference <- log(df$SemInterference + 1e-20)
+}
+if (!"log_SoundInterference" %in% names(df)) {
+  df$log_SoundInterference <- log(df$SoundInterference + 1e-20)
+}
+
+# Key variables summary
+df %>%
+  select(Entropy, log_SemInterference, log_SoundInterference,
+         TOP_Huang, TOP_Wang, logRT_Huang, logRT_Wang) %>%
+  summary() %>% kable(digits = 4) %>% kable_styling(bootstrap_options = "striped")
+```
+
+
+# Part 1: Interference vs Entropy — Scatter Plots
+
+## Semantic Interference vs Entropy
+
+```{r scatter-sem-entropy, fig.width=10, fig.height=5}
+# Raw
+p1a <- ggplot(df, aes(x = SemInterference, y = Entropy)) +
+  geom_point(alpha = 0.6, size = 2) +
+  geom_smooth(method = "lm", se = FALSE, linetype = "dashed",
+              color = "steelblue", linewidth = 1.2) +
+  labs(title = "Raw SemInterference vs Entropy",
+       x = "SemInterference", y = "Entropy") +
+  annotate("text", x = Inf, y = Inf, hjust = 1.1, vjust = 1.5, size = 4,
+           color = "steelblue",
+           label = paste0("r = ", round(cor(df$SemInterference, df$Entropy,
+                                            use = "complete.obs"), 3),
+                          ", p = ", formatC(cor.test(df$SemInterference,
+                                                     df$Entropy)$p.value,
+                                            format = "e", digits = 2)))
+
+# Log-transformed
+p1b <- ggplot(df, aes(x = log_SemInterference, y = Entropy)) +
+  geom_point(alpha = 0.6, size = 2) +
+  geom_smooth(method = "lm", se = FALSE, linetype = "dashed",
+              color = "steelblue", linewidth = 1.2) +
+  labs(title = "log(SemInterference) vs Entropy",
+       x = "log(SemInterference)", y = "Entropy") +
+  annotate("text", x = Inf, y = Inf, hjust = 1.1, vjust = 1.5, size = 4,
+           color = "steelblue",
+           label = paste0("r = ", round(cor(df$log_SemInterference, df$Entropy,
+                                            use = "complete.obs"), 3),
+                          ", p = ", formatC(cor.test(df$log_SemInterference,
+                                                     df$Entropy)$p.value,
+                                            format = "e", digits = 2)))
+p1a + p1b
+```
+
+## Sound Interference vs Entropy
+
+```{r scatter-sound-entropy, fig.width=10, fig.height=5}
+p2a <- ggplot(df, aes(x = SoundInterference, y = Entropy)) +
+  geom_point(alpha = 0.6, size = 2) +
+  geom_smooth(method = "lm", se = FALSE, linetype = "dashed",
+              color = "darkorange", linewidth = 1.2) +
+  labs(title = "Raw SoundInterference vs Entropy",
+       x = "SoundInterference", y = "Entropy") +
+  annotate("text", x = Inf, y = Inf, hjust = 1.1, vjust = 1.5, size = 4,
+           color = "darkorange",
+           label = paste0("r = ", round(cor(df$SoundInterference, df$Entropy,
+                                            use = "complete.obs"), 3),
+                          ", p = ", formatC(cor.test(df$SoundInterference,
+                                                     df$Entropy)$p.value,
+                                            format = "e", digits = 2)))
+
+p2b <- ggplot(df, aes(x = log_SoundInterference, y = Entropy)) +
+  geom_point(alpha = 0.6, size = 2) +
+  geom_smooth(method = "lm", se = FALSE, linetype = "dashed",
+              color = "darkorange", linewidth = 1.2) +
+  labs(title = "log(SoundInterference) vs Entropy",
+       x = "log(SoundInterference)", y = "Entropy") +
+  annotate("text", x = Inf, y = Inf, hjust = 1.1, vjust = 1.5, size = 4,
+           color = "darkorange",
+           label = paste0("r = ", round(cor(df$log_SoundInterference, df$Entropy,
+                                            use = "complete.obs"), 3),
+                          ", p = ", formatC(cor.test(df$log_SoundInterference,
+                                                     df$Entropy)$p.value,
+                                            format = "e", digits = 2)))
+p2a + p2b
+```
+
+## Interaction vs Entropy
+
+```{r scatter-interaction-entropy, fig.width=6, fig.height=5}
+# Compute proper interaction from log-transformed values
+df$z_logSem   <- scale(df$log_SemInterference)[,1]
+df$z_logSound <- scale(df$log_SoundInterference)[,1]
+df$logInteraction <- df$z_logSem * df$z_logSound
+
+p3 <- ggplot(df, aes(x = logInteraction, y = Entropy)) +
+  geom_point(alpha = 0.6, size = 2) +
+  geom_smooth(method = "lm", se = FALSE, linetype = "dashed",
+              color = "forestgreen", linewidth = 1.2) +
+  labs(title = "Interaction vs Entropy",
+       x = "logInteraction", y = "Entropy") +
+  annotate("text", x = Inf, y = Inf, hjust = 1.1, vjust = 1.5, size = 4,
+           color = "forestgreen",
+           label = paste0("r = ", round(cor(df$logInteraction, df$Entropy,
+                                            use = "complete.obs"), 3),
+                          ", p = ", formatC(cor.test(df$logInteraction,
+                                                     df$Entropy)$p.value,
+                                            format = "e", digits = 2)))
+
+p3
+```
+
+
+# Part 2: Grid Scatter Plot — Interference × Human DVs
+
+```{r grid-scatter, fig.width=14, fig.height=12}
+grid_vars <- df %>%
+  select(TOP_Huang, TOP_Wang, logRT_Huang, logRT_Wang,
+         log_SemInterference, log_SoundInterference, Entropy)
+
+# Custom function for upper panel: Pearson + Spearman
+upper_fn <- function(data, mapping, ...) {
+  x <- eval_tidy(mapping$x, data)
+  y <- eval_tidy(mapping$y, data)
+  cc <- complete.cases(x, y)
+  x <- x[cc]; y <- y[cc]
+
+  pr <- cor.test(x, y, method = "pearson")
+  sr <- cor.test(x, y, method = "spearman")
+
+  p_sig <- ifelse(pr$p.value < .001, "***",
+           ifelse(pr$p.value < .01, "**",
+           ifelse(pr$p.value < .05, "*", "")))
+  s_sig <- ifelse(sr$p.value < .001, "***",
+           ifelse(sr$p.value < .01, "**",
+           ifelse(sr$p.value < .05, "*", "")))
+
+  lbl <- paste0("P r=", round(pr$estimate, 3), p_sig, "\n",
+                 "S ρ=", round(sr$estimate, 3), s_sig)
+
+  ggplot(data = data, mapping = mapping) +
+    annotate("text", x = mean(range(x, na.rm = TRUE)),
+             y = mean(range(y, na.rm = TRUE)),
+             label = lbl, size = 3.2)
+}
+
+p_grid <- ggpairs(
+  grid_vars,
+  lower = list(continuous = wrap("points", alpha = 0.4, size = 0.8)),
+  diag  = list(continuous = wrap("densityDiag")),
+  upper = list(continuous = upper_fn),
+  columnLabels = c("TOP\nHuang", "TOP\nWang", "logRT\nHuang", "logRT\nWang",
+                   "log\nSemInterf", "log\nSoundInterf", "Entropy")
+) +
+  labs(title = "Grid Scatter: Interference x Human DVs x Entropy") +
+  theme(strip.text = element_text(size = 8))
+
+p_grid
+
+```
+
+
+# Part 3: Partial Correlations — Interference → Human DVs
+
+Controlling for: logCHR + AoA + context_word_Familiarity + phonetic_radical_order + Regularity + nStroke
+
+```{r partial-correlations}
+covariates <- c("logCHR", "AoA", "context_word_Familiarity",
+                "phonetic_radical_order", "Regularity", "nStroke")
+
+predictors <- c("log_SemInterference", "log_SoundInterference")
+dvs <- c("Entropy", "TOP_Huang", "TOP_Wang", "logRT_Huang", "logRT_Wang")
+
+# Compute partial correlations
+pcor_results <- expand.grid(Predictor = predictors, DV = dvs,
+                             stringsAsFactors = FALSE) %>%
+  rowwise() %>%
+  mutate(
+    pcor_result = list({
+      vars_needed <- c(Predictor, DV, covariates)
+      sub_df <- df[, vars_needed] %>% na.omit()
+      idx_x <- which(names(sub_df) == Predictor)
+      idx_y <- which(names(sub_df) == DV)
+      idx_z <- which(names(sub_df) %in% covariates)
+      pc <- pcor.test(sub_df[, idx_x], sub_df[, idx_y], sub_df[, idx_z],
+                       method = "pearson")
+      tibble(r = pc$estimate, p = pc$p.value, n = pc$n)
+    })
+  ) %>%
+  unnest(pcor_result) %>%
+  mutate(
+    sig = case_when(p < .001 ~ "***", p < .01 ~ "**", p < .05 ~ "*", TRUE ~ "ns"),
+    Predictor = str_replace(Predictor, "log_", "log ")
+  )
+
+pcor_results %>%
+  mutate(r = round(r, 4),
+         p = formatC(p, format = "e", digits = 2)) %>%
+  select(Predictor, DV, r, p, sig) %>%
+  kable(align = "llrrl") %>%
+  kable_styling(bootstrap_options = c("striped", "hover"), full_width = FALSE)
+```
+
+## Partial Correlation Residual Plots
+
+```{r partial-resid-plots, fig.width=12, fig.height=16}
+# Function to create partial correlation residual plot
+plot_partial <- function(data, predictor, dv, covariates, color = "steelblue") {
+
+  vars <- c(predictor, dv, covariates)
+  sub <- data[, vars] %>% na.omit()
+
+  # Residualize both predictor and DV on covariates
+  fml_x <- as.formula(paste(predictor, "~", paste(covariates, collapse = " + ")))
+  fml_y <- as.formula(paste(dv, "~", paste(covariates, collapse = " + ")))
+  res_x <- residuals(lm(fml_x, data = sub))
+  res_y <- residuals(lm(fml_y, data = sub))
+
+  # Partial correlation
+  pc <- cor.test(res_x, res_y)
+
+  pred_label <- str_replace(predictor, "log_", "log ")
+  cov_label  <- paste(covariates, collapse = " + ")
+
+  data.frame(res_x = res_x, res_y = res_y) %>%
+    ggplot(aes(x = res_x, y = res_y)) +
+    geom_point(alpha = 0.5, size = 1.8) +
+    geom_smooth(method = "lm", se = FALSE, linetype = "dashed",
+                color = color, linewidth = 1.2) +
+    labs(title = paste0("[Partial] ", pred_label, " vs ", dv),
+         subtitle = paste0("Controlling: ", cov_label),
+         x = paste0("Residual(", pred_label, " | covariates)"),
+         y = paste0("Residual(", dv, " | covariates)")) +
+    annotate("text", x = -Inf, y = Inf, hjust = -0.1, vjust = 1.5,
+             size = 4, color = color,
+             label = paste0("R = ", round(pc$estimate, 2),
+                            ", p = ", formatC(pc$p.value, format = "e", digits = 2)))
+}
+
+# Generate all partial correlation plots for SemInterference
+sem_plots <- map(dvs, ~plot_partial(df, "log_SemInterference", .x,
+                                     covariates, color = "steelblue"))
+sound_plots <- map(dvs, ~plot_partial(df, "log_SoundInterference", .x,
+                                       covariates, color = "darkorange"))
+
+# Arrange: Sem on left, Sound on right
+p_plot_partial <- wrap_plots(c(sem_plots, sound_plots), ncol = 2) +
+  plot_annotation(
+    title = "Partial Correlation Residual Plots",
+    subtitle = "Left: log(SemInterference)  |  Right: log(SoundInterference)"
+  )
+
+
+p_plot_partial
+```
+
+
+# Part 4: Model Comparison — Entropy vs Interference
+
+For each human DV, we compare three regression models:
+
+- **Model A (Entropy):**        DV ~ covariates + Entropy
+- **Model B (Interference):**   DV ~ covariates + logSemInterf + logSoundInterf + logSemInterf:logSoundInterf
+- **Model C (Combined):**       DV ~ covariates + Entropy + logSemInterf + logSoundInterf
+
+```{r model-comparison}
+cov_formula <- paste(covariates, collapse = " + ")
+
+compare_models <- function(dv) {
+
+  fml_a <- as.formula(paste(dv, "~", cov_formula, "+ Entropy"))
+  fml_b <- as.formula(paste(dv, "~", cov_formula,
+                             "+ log_SemInterference + log_SoundInterference",
+                             "+ log_SemInterference:log_SoundInterference"))
+  fml_c <- as.formula(paste(dv, "~", cov_formula,
+                             "+ Entropy + log_SemInterference + log_SoundInterference"))
+  fml_base <- as.formula(paste(dv, "~", cov_formula))
+
+  sub <- df %>%
+    select(all_of(c(dv, covariates, "Entropy",
+                    "log_SemInterference", "log_SoundInterference"))) %>%
+    na.omit()
+
+  m_base <- lm(fml_base, data = sub)
+  m_a    <- lm(fml_a, data = sub)
+  m_b    <- lm(fml_b, data = sub)
+  m_c    <- lm(fml_c, data = sub)
+
+  tibble(
+    DV = dv,
+    Model = c("Base (covariates only)", "A: + Entropy",
+              "B: + Interference", "C: + Entropy + Interference"),
+    R2     = c(summary(m_base)$r.squared, summary(m_a)$r.squared,
+               summary(m_b)$r.squared, summary(m_c)$r.squared),
+    Adj_R2 = c(summary(m_base)$adj.r.squared, summary(m_a)$adj.r.squared,
+               summary(m_b)$adj.r.squared, summary(m_c)$adj.r.squared),
+    AIC    = c(AIC(m_base), AIC(m_a), AIC(m_b), AIC(m_c)),
+    BIC    = c(BIC(m_base), BIC(m_a), BIC(m_b), BIC(m_c))
+  )
+}
+
+model_comp <- map_dfr(dvs[-1], compare_models)  # exclude Entropy itself
+
+model_comp %>%
+  mutate(across(c(R2, Adj_R2), ~round(., 4)),
+         across(c(AIC, BIC), ~round(., 1))) %>%
+  kable(align = "llrrrr") %>%
+  kable_styling(bootstrap_options = c("striped", "hover"), full_width = FALSE) %>%
+  pack_rows(index = table(model_comp$DV))
+```
+
+## Detailed Model Coefficients
+
+```{r model-details}
+show_model_detail <- function(dv) {
+
+  cat("\n\n##", dv, "\n\n")
+
+  fml_a <- as.formula(paste(dv, "~", cov_formula, "+ Entropy"))
+  fml_b <- as.formula(paste(dv, "~", cov_formula,
+                             "+ log_SemInterference + log_SoundInterference",
+                             "+ log_SemInterference:log_SoundInterference"))
+  fml_c <- as.formula(paste(dv, "~", cov_formula,
+                             "+ Entropy + log_SemInterference + log_SoundInterference"))
+
+  sub <- df %>%
+    select(all_of(c(dv, covariates, "Entropy",
+                    "log_SemInterference", "log_SoundInterference"))) %>%
+    na.omit()
+
+  cat("### Model A: Covariates + Entropy\n\n")
+  print(summary(lm(fml_a, data = sub)))
+
+  cat("\n### Model B: Covariates + Interference\n\n")
+  print(summary(lm(fml_b, data = sub)))
+
+  cat("\n### Model C: Covariates + Entropy + Interference\n\n")
+  print(summary(lm(fml_c, data = sub)))
+}
+```
+
+```{r model-TOP-Huang, results='asis'}
+show_model_detail("TOP_Huang")
+```
+
+```{r model-TOP-Wang, results='asis'}
+show_model_detail("TOP_Wang")
+```
+
+```{r model-logRT-Huang, results='asis'}
+show_model_detail("logRT_Huang")
+```
+
+```{r model-logRT-Wang, results='asis'}
+show_model_detail("logRT_Wang")
+```
+
+## ΔR² Summary: What does each predictor add?
+
+```{r delta-r2}
+compute_delta_r2 <- function(dv) {
+
+  sub <- df %>%
+    select(all_of(c(dv, covariates, "Entropy",
+                    "log_SemInterference", "log_SoundInterference"))) %>%
+    na.omit()
+
+  fml_base <- as.formula(paste(dv, "~", cov_formula))
+  fml_ent  <- as.formula(paste(dv, "~", cov_formula, "+ Entropy"))
+  fml_int  <- as.formula(paste(dv, "~", cov_formula,
+                                "+ log_SemInterference + log_SoundInterference"))
+  fml_full <- as.formula(paste(dv, "~", cov_formula,
+                                "+ Entropy + log_SemInterference + log_SoundInterference"))
+
+  r2_base <- summary(lm(fml_base, data = sub))$r.squared
+  r2_ent  <- summary(lm(fml_ent,  data = sub))$r.squared
+  r2_int  <- summary(lm(fml_int,  data = sub))$r.squared
+  r2_full <- summary(lm(fml_full, data = sub))$r.squared
+
+  # F-test: does Entropy add to base?
+  f_ent  <- anova(lm(fml_base, data = sub), lm(fml_ent, data = sub))
+  # F-test: does Interference add to base?
+  f_int  <- anova(lm(fml_base, data = sub), lm(fml_int, data = sub))
+  # F-test: does Interference add to Entropy model?
+  f_int_over_ent <- anova(lm(fml_ent, data = sub), lm(fml_full, data = sub))
+  # F-test: does Entropy add to Interference model?
+  f_ent_over_int <- anova(lm(fml_int, data = sub), lm(fml_full, data = sub))
+
+  tibble(
+    DV = dv,
+    R2_base = r2_base,
+    `ΔR2_Entropy`  = r2_ent - r2_base,
+    `p_Entropy`    = f_ent$`Pr(>F)`[2],
+    `ΔR2_Interf`   = r2_int - r2_base,
+    `p_Interf`     = f_int$`Pr(>F)`[2],
+    `ΔR2_Interf_over_Entropy` = r2_full - r2_ent,
+    `p_Interf_over_Ent`       = f_int_over_ent$`Pr(>F)`[2],
+    `ΔR2_Entropy_over_Interf` = r2_full - r2_int,
+    `p_Ent_over_Interf`       = f_ent_over_int$`Pr(>F)`[2]
+  )
+}
+
+delta_r2 <- map_dfr(c("TOP_Huang", "TOP_Wang", "logRT_Huang", "logRT_Wang"),
+                     compute_delta_r2)
+
+delta_r2 %>%
+  mutate(across(starts_with("R2") | starts_with("ΔR2"), ~round(., 4)),
+         across(starts_with("p_"), ~formatC(., format = "e", digits = 2))) %>%
+  kable(align = "lrrrrrrrr") %>%
+  kable_styling(bootstrap_options = c("striped", "hover"),
+                full_width = FALSE, font_size = 11)
+```
+
+**Interpretation guide:**
+
+- `ΔR² Entropy`: Variance explained by Entropy beyond covariates
+- `ΔR² Interf`: Variance explained by Interference beyond covariates
+- `ΔR² Interf over Entropy`: Does Interference explain anything **beyond** Entropy + covariates?
+- `ΔR² Entropy over Interf`: Does Entropy explain anything **beyond** Interference + covariates?
+
+
+# part5: save plots
+```{r save_plot}
+ggsave(here("figure", "scatter_SemInterference_vs_Entropy.png"),
+       p1a+p1b, width = 10, height = 5, dpi = 300)
+
+ggsave(here("figure", "scatter_SoundInterference_vs_Entropy.png"),
+       p2a+p2b, width = 10, height = 5, dpi = 300)
+
+ggsave(here("figure", "scatter_Interaction_vs_Entropy.png"),
+       p3, width = 6, height = 5, dpi = 300)
+
+ggsave(here("figure", "grid_scatter_Interference_HumanDVs_Entropy.png"),
+       p_grid, width = 14, height = 12, dpi = 300)
+
+ggsave(here("figure", "partial_correlation_residual_all.png"),
+       p_plot_partial, width = 12, height = 16, dpi = 300)
+
+```
+
+
+# Summary
+
+```{r summary-text, results='asis'}
+cat("
+## Key Findings
+
+**1. Semantic interference predicts model entropy:**
+- log(SemInterference) correlates with Entropy (simple r and partial r after controlling covariates)
+
+**2. Semantic interference predicts human behavioral data:**
+- Significant correlations with TOP rate and writing latency in both Huang (2021) and Wang (2020)
+
+**3. Sound interference does not predict difficulty:**
+- Non-significant across all DVs, both distance metrics, and all λ values
+
+**4. Model comparison (Entropy vs Interference):**
+- See ΔR² table above for whether interference adds to or replaces entropy
+")
+```
+

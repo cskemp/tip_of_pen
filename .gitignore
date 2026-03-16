@@ -1,4 +1,14 @@
-.vscode/
-*word_meaning_embeddings.pt
-*word_pinyin_embeddings.pt
+# Large embedding files
+*.pt
 *.pth
+
+# Large model evaluation CSVs (generated from model, can be reproduced)
+result/model_files/
+result/ablation/
+result/min2/
+
+# Large raw database files
+rawdata/CLD_chineselexicaldatabase/
+
+# Archive
+analysis/archive/

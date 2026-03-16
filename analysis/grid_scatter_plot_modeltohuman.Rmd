@@ -1,0 +1,471 @@
+---
+title: "Grid of Scatter Plots: Model × Huang2021 × Wang2020 (200 Characters)"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    theme: flatly
+    code_folding: hide
+---
+
+```{r setup}
+# =========================
+# Global settings
+# =========================
+knitr::opts_chunk$set(
+  echo = TRUE,
+  message = FALSE,
+  warning = FALSE,
+  fig.path = "../figure/",
+  fig.width = 10,
+  fig.height = 8,
+  dpi = 300
+)
+
+# =========================
+# Packages
+# =========================
+library(tidyverse)
+library(data.table)
+library(readxl)
+library(here)
+library(ggpubr)
+library(GGally)
+
+theme_set(theme_minimal(base_size = 12) + theme(panel.grid.minor = element_blank()))
+```
+
+# 0. Config (EDIT HERE)
+
+This file creates a scatter-plot matrix (grid) among **six variables** built from:
+- Huang2021 TOP rate (200 chars)
+- Wang2020 TOP rate (same 200 chars subset from 1600)
+- Model outputs (computed on these same 200 chars)
+
+```{r config}
+# -----------------------
+# A) Paths (edit if needed)
+# -----------------------
+huang2021_data_path    <- here("data", "huanglxwc_tip_of_pen.xlsx")
+wang2020_data_path <- here("data", "1600char_database_wang2020.xlsx")
+model_data_path <- here("result", "evaluation_CLD_simple_ep20_min1_lr4_hidden24.csv")
+
+# -----------------------
+# B) Choose ONE model snapshot for the grid
+# -----------------------
+# Option 1 (recommended): pick a specific hidden_dim and epoch
+hidden_dim_keep <- 24
+epoch_keep      <- 14
+
+# Option 2: instead of a single epoch, summarize model outputs across epochs:
+#   - "mean" : average values over epochs
+#   - "last" : use the last available epoch
+#   - "epoch": use the epoch_keep above
+model_epoch_mode <- "epoch"  # choose from: "epoch", "mean", "last"
+
+```
+
+# 1. Load Huang2021 (200 chars TOP rate + RT)
+
+```{r load-huang2021}
+message("Reading Huang2021...")
+
+# --- Materials sheet defines the 200 targets ---
+df_huang2021_material <- read_excel(huang2021_data_path, sheet = "Materials") %>%
+  filter(Item >= 1, Item <= 200) %>%
+  select(Item, Character, Word)
+
+# --- By-trial data ---
+df_huang2021_bytrial <- read_excel(huang2021_data_path, sheet = "Data") %>%
+  filter(Item %in% 1:200)
+
+# --- TOP rate per item ---
+df_huang2021_top <- df_huang2021_bytrial %>%
+  group_by(Item) %>%
+  summarise(
+    Count_Y = sum(TOP == "Y", na.rm = TRUE),
+    Count_N = sum(TOP == "N", na.rm = TRUE),
+    Valid_Total = Count_Y + Count_N,
+    TOP_Huang = Count_Y / Valid_Total,
+    .groups = "drop"
+  )
+
+# --- RT per item ---
+# IMPORTANT:
+# Please edit `rt_col` to match your Huang2021 column name for writing latency/RT.
+rt_candidates <- c("Preparing.RT","Writing.RT","nStroke")
+rt_col <- rt_candidates[rt_candidates %in% names(df_huang2021_bytrial)][1]
+dr_col <- rt_candidates[rt_candidates %in% names(df_huang2021_bytrial)][2]
+stroke_col <- rt_candidates[rt_candidates %in% names(df_huang2021_bytrial)][3]
+
+df_huang2021_rt <- df_huang2021_bytrial %>%
+  group_by(Item) %>%
+  summarise(
+    RT_Huang = mean(.data[[rt_col]], na.rm = TRUE),
+    .groups = "drop"
+  )
+
+df_huang2021_dr <- df_huang2021_bytrial %>%
+  group_by(Item) %>%
+  summarise(
+    DR_Huang = mean(.data[[dr_col]], na.rm = TRUE),
+    .groups = "drop"
+  )
+
+df_huang2021_stroke <- df_huang2021_bytrial %>%
+  group_by(Item) %>%
+  summarise(
+    nStroke = mean(.data[[stroke_col]], na.rm = TRUE),
+    .groups = "drop"
+  )
+
+# --- Combine Huang measures and attach Character/Word ---
+df_huang2021_200chars <- df_huang2021_material %>%
+  left_join(df_huang2021_top, by = "Item") %>%
+  left_join(df_huang2021_rt,  by = "Item") %>%
+  left_join(df_huang2021_dr,  by = "Item") %>%
+  left_join(df_huang2021_stroke,  by = "Item") %>%
+  select(Item, Character, Word, nStroke, TOP_Huang, RT_Huang, DR_Huang)
+
+message("Huang2021 ready. Example rows:")
+print(df_huang2021_200chars %>% slice_head(n = 5))
+```
+
+# 2. Load Wang2020 (1600) and subset to same 200 chars (TOP + RT)
+
+```{r load-wang2020}
+message("Reading Wang2020...")
+
+# A) Read TOP rate table (character-level) from sheet "Data"
+df_wang2020 <- read_excel(wang2020_data_path, sheet = "Data")
+
+df_wang2020_top <- df_wang2020 %>%
+  rename(TOP_Wang = TOP) %>%
+  select(Item, Character, Word, TOP_Wang)
+
+# B) Read by-trial RT from sheet "bytrial", compute mean latency per Character
+df_wang2020_rt <- read_excel(wang2020_data_path, sheet = "bytrial") %>%
+  mutate(Latency = as.numeric(Latency)) %>%          # ensure numeric
+  group_by(Item, Character) %>%
+  summarise(
+    RT_Wang = mean(Latency, na.rm = TRUE),
+    N_trial = sum(!is.na(Latency)),
+    .groups = "drop"
+  )
+
+df_wang2020_dr <- read_excel(wang2020_data_path, sheet = "bytrial") %>%
+  mutate(Duration = as.numeric(Duration)) %>%          # ensure numeric
+  group_by(Item, Character) %>%
+  summarise(
+    DR_Wang = mean(Duration, na.rm = TRUE),
+    N_trial = sum(!is.na(Duration)),
+    .groups = "drop"
+  )
+
+# C) combine wang2020 top and rt
+df_wang2020_1600chars <- df_wang2020_top %>%
+  left_join(df_wang2020_rt, by = c("Item","Character")) %>%
+  left_join(df_wang2020_dr, by = c("Item","Character"))
+  
+
+# Subset to the same 200 (Character, Word) as Huang Materials
+df_wang2020_200chars <- df_wang2020_1600chars %>%
+  semi_join(df_huang2021_200chars %>% select(Character, Word), by = c("Character", "Word"))
+
+message("Wang2020 (200-subset) ready. Example rows:")
+print(df_wang2020_200chars %>% slice_head(n = 5))
+```
+
+# 3. Load Model Results and extract a snapshot
+
+Assumptions (edit if needed):
+- Model CSV columns include:
+  - `Epoch`
+  - `Target Char`
+  - `Context Word`
+  - `Entropy`
+  - `Is Correct` (0/1)
+
+```{r load-model}
+message("Reading model result file (hidden_dim=24)...")
+
+# B) Read it
+df_model_raw <- data.table::fread(model_data_path) %>% as_tibble()
+
+
+# Standardize / rename columns (edit if your CSV names differ) ----
+df_model_raw <- df_model_raw %>%
+  rename(
+    Target_Char  = `Target Char`,
+    Context_Word = `Context Word`,
+    Is_Correct   = `Is Correct`
+  )
+
+# keep only epoch 14
+df_model_ep14 <- df_model_raw %>%
+  filter(Epoch == 14)
+
+
+# Keep only what we need + basic sanity check
+needed_cols <- c("Target_Char", "Context_Word", "Entropy", "Is_Correct")
+missing_cols <- setdiff(needed_cols, names(df_model_ep14))
+if (length(missing_cols) > 0) {
+  stop("Model CSV is missing these columns: ", paste(missing_cols, collapse = ", "))
+}
+
+df_model_ep14 <- df_model_ep14 %>%
+  select(all_of(needed_cols))
+
+# Restrict to the same 200 characters (and their contexts)
+df_model_ep14 <- df_model_ep14 %>%
+  semi_join(df_huang2021_200chars %>% select(Character, Word),
+            by = c("Target_Char" = "Character", "Context_Word" = "Word"))
+
+message("Model snapshot ready (character-level). Example rows:")
+print(df_model_ep14 %>% slice_head(n = 5))
+```
+
+# 4. Merge Model × Huang2021 × Wang2020 into a single 200-row table
+
+```{r merge-all}
+message("Merging Model + Huang2021 + Wang2020 (200 items)...")
+
+df_grid_200items <- df_model_ep14 %>%
+  # merge Huang2021 by (Character, Word)
+  inner_join(
+    df_huang2021_200chars %>% select(Character, Word, nStroke, TOP_Huang, RT_Huang, DR_Huang),
+    by = c("Target_Char" = "Character", "Context_Word" = "Word")
+  ) %>%
+  # merge Wang2020 by (Character, Word)
+  inner_join(
+    df_wang2020_200chars %>% select(Character, Word, TOP_Wang, RT_Wang, DR_Wang),
+    by = c("Target_Char" = "Character", "Context_Word" = "Word")
+  ) %>%
+  # keep a clean set of columns for plotting
+  transmute(
+    Character = Target_Char,
+    Word      = Context_Word,
+    nStroke,
+    TOP_Huang,
+    TOP_Wang,
+    RT_Huang,
+    logRT_Huang = log(RT_Huang),
+    RT_Wang,
+    logRT_Wang  = log(RT_Wang),
+    DR_Huang,
+    DR_Huang_normalized = DR_Huang / nStroke,
+    logDR_Huang = log(DR_Huang),
+    logDR_Huang_normalized = log(DR_Huang_normalized),
+    DR_Wang,
+    DR_Wang_normalized = DR_Wang / nStroke,
+    logDR_Wang = log(DR_Wang),
+    logDR_Wang_normalized = log(DR_Wang_normalized),
+    Entropy,
+    ACC = Is_Correct
+  )
+
+message(paste("Merged rows:", nrow(df_grid_200items)))
+print(df_grid_200items %>% slice_head(n = 5))
+
+# Sanity check: should be 200 unique items (Character-in-Word)
+df_grid_200items %>%
+  distinct(Character, Word) %>%
+  summarise(n_items = n()) %>%
+  print()
+```
+
+# 5. Scatter-plot grid (6 variables)
+
+- Lower triangle: scatter + linear trend line  
+- Diagonal: density  
+- Upper triangle: Pearson correlation (r)
+
+```{r grid-scatter, fig.width=22, fig.height=20, dpi=300, out.width="100%"}
+message("Building scatter grid...")
+
+# ---- A) choose variables to plot (RT + DR included) ----
+grid_vars_raw <- c(
+  "TOP_Huang",
+  "TOP_Wang",
+  "RT_Huang",
+  "RT_Wang",
+  "DR_Huang",
+  "DR_Wang",
+  "Entropy",
+  "ACC"
+)
+
+missing_raw <- setdiff(grid_vars_raw, names(df_grid_200items))
+if (length(missing_raw) > 0) stop("Missing variables for Grid1: ", paste(missing_raw, collapse = ", "))
+
+df_plot_raw <- df_grid_200items %>% select(all_of(grid_vars_raw))
+
+
+# ---- B) Upper triangle: Pearson + Spearman (robust) ----
+panel_cor_both <- function(data, mapping, digits = 3, ...) {
+  x <- GGally::eval_data_col(data, mapping$x)
+  y <- GGally::eval_data_col(data, mapping$y)
+
+  # handle degenerate cases (all NA / constant)
+  ok <- is.finite(x) & is.finite(y)
+  x2 <- x[ok]; y2 <- y[ok]
+  if (length(x2) < 3 || sd(x2) == 0 || sd(y2) == 0) {
+    lab <- "P r=NA\nS ρ=NA"
+    return(ggplot() + annotate("text", x = 0.5, y = 0.5, label = lab, size = 4) + theme_void())
+  }
+
+  r_p <- suppressWarnings(cor(x2, y2, method = "pearson"))
+  r_s <- suppressWarnings(cor(x2, y2, method = "spearman"))
+
+  p_pv <- suppressWarnings(tryCatch(cor.test(x2, y2, method = "pearson")$p.value, error = function(e) NA_real_))
+  s_pv <- suppressWarnings(tryCatch(cor.test(x2, y2, method = "spearman", exact = FALSE)$p.value, error = function(e) NA_real_))
+
+  stars <- function(p) ifelse(is.na(p), "", ifelse(p < .001, "***", ifelse(p < .01, "**", ifelse(p < .05, "*", ""))))
+
+  lab <- paste0(
+    "P r=", formatC(r_p, format = "f", digits = digits), stars(p_pv),
+    "\nS ρ=", formatC(r_s, format = "f", digits = digits), stars(s_pv)
+  )
+
+  ggplot() +
+    annotate("text", x = 0.5, y = 0.5, label = lab, size = 4) +
+    theme_void()
+}
+
+# ---- C) Lower triangle: scatter + lm ----
+panel_smooth <- function(data, mapping, ...) {
+  ggplot(data = data, mapping = mapping) +
+    geom_point(alpha = 0.6, size = 1.2) +
+    geom_smooth(method = "lm", se = FALSE, linewidth = 0.7, linetype = "dashed")
+}
+
+# ---- D) Grid 1: raw RT + raw DR ----
+p_grid_raw <- GGally::ggpairs(
+  df_plot_raw,
+  lower = list(continuous = panel_smooth),
+  diag  = list(continuous = "densityDiag"),
+  upper = list(continuous = panel_cor_both)
+) +
+  labs(
+    title = "Grid of Scatter Plots (raw RT & raw DR)",
+    subtitle = paste0("hidden_dim=", hidden_dim_keep, " | epoch=", epoch_keep)
+  ) +
+  theme(text = element_text(size = 14))
+
+print(p_grid_raw)
+
+
+# ----------------------------------------------------------
+# E) Grid 2: replace RT/DR with logRT/logDR (recommended)
+# ----------------------------------------------------------
+grid_vars_log <- c(
+  "TOP_Huang",
+  "TOP_Wang",
+  "logRT_Huang",
+  "logRT_Wang",
+  "logDR_Huang",
+  "logDR_Wang",
+  "Entropy",
+  "ACC"
+)
+
+missing_log <- setdiff(grid_vars_log, names(df_grid_200items))
+if (length(missing_log) > 0) stop("Missing variables for Grid2: ", paste(missing_log, collapse = ", "))
+
+df_plot_log <- df_grid_200items %>% select(all_of(grid_vars_log))
+
+p_grid_log <- GGally::ggpairs(
+  df_plot_log,
+  lower = list(continuous = panel_smooth),
+  diag  = list(continuous = "densityDiag"),
+  upper = list(continuous = panel_cor_both)
+) +
+  labs(
+    title = "Grid of Scatter Plots (logRT & logDR)",
+    subtitle = paste0("hidden_dim=", hidden_dim_keep, " | epoch=", epoch_keep)
+  ) +
+  theme(text = element_text(size = 14))
+
+print(p_grid_log)
+
+
+
+# ----------------------------------------------------------
+# E) Grid 3: replace RT/DR with normalized DR (recommended)
+# ----------------------------------------------------------
+grid_vars_norm <- c(
+  "TOP_Huang",
+  "TOP_Wang",
+  "RT_Huang",
+  "RT_Wang",
+  "DR_Huang_normalized",
+  "DR_Wang_normalized",
+  "Entropy",
+  "ACC"
+)
+
+missing_norm <- setdiff(grid_vars_norm, names(df_grid_200items))
+if (length(missing_norm) > 0) stop("Missing variables for Grid3: ", paste(missing_norm, collapse = ", "))
+
+df_plot_norm <- df_grid_200items %>% select(all_of(grid_vars_norm))
+
+p_grid_norm <- GGally::ggpairs(
+  df_plot_norm,
+  lower = list(continuous = panel_smooth),
+  diag  = list(continuous = "densityDiag"),
+  upper = list(continuous = panel_cor_both)
+) +
+  labs(
+    title = "Grid of Scatter Plots (raw RT & DR normalized by stroke count)",
+    subtitle = paste0("hidden_dim=", hidden_dim_keep, " | epoch=", epoch_keep, " | DR/nStroke")
+  ) +
+  theme(text = element_text(size = 14))
+
+
+print(p_grid_both)
+print(p_grid_log)
+print(p_grid_norm)
+
+
+```
+
+# 6. Save merged table and plot
+
+```{r save-table}
+# A) Save the scatter grid figure
+ggsave(
+  here("figure", paste0("grid_scatter_Pearson_Spearman_200items_hidden", hidden_dim_keep, "_ep", epoch_keep, "v2.png")),
+  plot = p_grid_raw,
+  width = 12,
+  height = 10,
+  dpi = 300
+)
+
+# B) Save the scatter grid figure logRT
+ggsave(
+  here("figure", paste0("grid_scatter_Pearson_Spearman_200items_logRT_hidden", hidden_dim_keep, "_ep", epoch_keep, "v2.png")),
+  plot = p_grid_log,
+  width = 12,
+  height = 10,
+  dpi = 300
+)
+
+# C) Save the scatter grid figure normalized DR
+ggsave(
+  here("figure", paste0("grid_scatter_Pearson_Spearman_200items_normDR_hidden", hidden_dim_keep, "_ep", epoch_keep, "v2.png")),
+  plot = p_grid_norm,
+  width = 12,
+  height = 10,
+  dpi = 300
+)
+
+
+# D) Save the merged dataset used for plotting
+write.csv(
+  df_grid_200items,
+  here("data", paste0("df_grid_200items_hidden", hidden_dim_keep, "_ep", epoch_keep, "_humandata.csv")),
+  row.names = FALSE
+)
+
+```
