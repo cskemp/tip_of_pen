@@ -1,99 +1,0 @@
-The following modules were not unloaded:
-  (Use "module --force purge" to unload all):
-
-  1) slurm/default   2) spartan/rhel9
-Job started on spartan-gpgpu104.hpc.unimelb.edu.au at Wed 11 Mar 2026 19:09:53 AEDT
-Python path:/home/wlin11965/.conda/envs/nlp/bin/python
-GPU info:
-Wed Mar 11 19:09:53 2026       
-+-----------------------------------------------------------------------------------------+
-| NVIDIA-SMI 550.144.03             Driver Version: 550.144.03     CUDA Version: 12.4     |
-|-----------------------------------------+------------------------+----------------------+
-| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
-| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
-|                                         |                        |               MIG M. |
-|=========================================+========================+======================|
-|   0  NVIDIA A100 80GB PCIe          On  |   00000000:E3:00.0 Off |                    0 |
-| N/A   35C    P0             55W /  300W |       1MiB /  81920MiB |      0%      Default |
-|                                         |                        |             Disabled |
-+-----------------------------------------+------------------------+----------------------+
-                                                                                         
-+-----------------------------------------------------------------------------------------+
-| Processes:                                                                              |
-|  GPU   GI   CI        PID   Type   Process name                              GPU Memory |
-|        ID   ID                                                               Usage      |
-|=========================================================================================|
-|  No running processes found                                                             |
-+-----------------------------------------------------------------------------------------+
-Starting training...
-   - Total Character Samples: 106844
-   - Unique Characters (Classes): 4677
-💾 Saved vocabulary mapping to: /data/gpfs/projects/punim2845/CLD_sound_only_ep20_min1_lr4_hidden24/char_to_id.json
-   - Min Weight (Smoothed): 0.042432
-   - Scaling Factor: 23.57
-   - Rarest Word Repeats: 1 (It should be : 1)
-   - Most Frequent Word Repeats: 75160
-   - Total Expanded Samples for One Epoch: 8415840
-
---- Starting Training Loop (SOUND ONLY ABLATION) ---
-Epoch 1/20:   0%|          | 0/16438 [00:00<?, ?batch/s]Epoch 1/20:  36%|███▌      | 5909/16438 [00:30<00:53, 196.95batch/s]Epoch 1/20:  36%|███▌      | 5909/16438 [00:50<00:53, 196.95batch/s]Epoch 1/20:  72%|███████▏  | 11878/16438 [01:00<00:23, 198.13batch/s]Epoch 1/20:  72%|███████▏  | 11878/16438 [01:20<00:23, 198.13batch/s]Epoch 1/20: 100%|██████████| 16438/16438 [01:22<00:00, 198.68batch/s]
-Epoch [1/20], Loss: 4.0500
-💾 Checkpoint saved: CLD_sound_only_ep1_min1_hidden24.pth
-Epoch 2/20:   0%|          | 0/16438 [00:00<?, ?batch/s]Epoch 2/20:  37%|███▋      | 6024/16438 [00:30<00:51, 200.78batch/s]Epoch 2/20:  37%|███▋      | 6024/16438 [00:44<00:51, 200.78batch/s]Epoch 2/20:  73%|███████▎  | 12060/16438 [01:00<00:21, 201.02batch/s]Epoch 2/20:  73%|███████▎  | 12060/16438 [01:14<00:21, 201.02batch/s]Epoch 2/20: 100%|██████████| 16438/16438 [01:22<00:00, 200.36batch/s]
-Epoch [2/20], Loss: 2.1820
-💾 Checkpoint saved: CLD_sound_only_ep2_min1_hidden24.pth
-Epoch 3/20:   0%|          | 0/16438 [00:00<?, ?batch/s]Epoch 3/20:  36%|███▌      | 5924/16438 [00:30<00:53, 197.43batch/s]Epoch 3/20:  36%|███▌      | 5924/16438 [00:49<00:53, 197.43batch/s]Epoch 3/20:  72%|███████▏  | 11881/16438 [01:00<00:23, 198.09batch/s]Epoch 3/20:  72%|███████▏  | 11881/16438 [01:19<00:23, 198.09batch/s]Epoch 3/20: 100%|██████████| 16438/16438 [01:22<00:00, 198.87batch/s]
-Epoch [3/20], Loss: 1.8243
-💾 Checkpoint saved: CLD_sound_only_ep3_min1_hidden24.pth
-Epoch 4/20:   0%|          | 0/16438 [00:00<?, ?batch/s]Epoch 4/20:  36%|███▌      | 5955/16438 [00:30<00:52, 198.48batch/s]Epoch 4/20:  36%|███▌      | 5955/16438 [00:43<00:52, 198.48batch/s]Epoch 4/20:  73%|███████▎  | 11941/16438 [01:00<00:22, 199.10batch/s]Epoch 4/20:  73%|███████▎  | 11941/16438 [01:13<00:22, 199.10batch/s]Epoch 4/20: 100%|██████████| 16438/16438 [01:22<00:00, 199.14batch/s]
-Epoch [4/20], Loss: 1.6481
-💾 Checkpoint saved: CLD_sound_only_ep4_min1_hidden24.pth
-Epoch 5/20:   0%|          | 0/16438 [00:00<?, ?batch/s]Epoch 5/20:  37%|███▋      | 6022/16438 [00:30<00:51, 200.70batch/s]Epoch 5/20:  37%|███▋      | 6022/16438 [00:48<00:51, 200.70batch/s]Epoch 5/20:  73%|███████▎  | 11927/16438 [01:00<00:22, 198.42batch/s]Epoch 5/20:  73%|███████▎  | 11927/16438 [01:18<00:22, 198.42batch/s]Epoch 5/20: 100%|██████████| 16438/16438 [01:23<00:00, 197.49batch/s]
-Epoch [5/20], Loss: 1.5427
-💾 Checkpoint saved: CLD_sound_only_ep5_min1_hidden24.pth
-Epoch 6/20:   0%|          | 0/16438 [00:00<?, ?batch/s]Epoch 6/20:  36%|███▌      | 5882/16438 [00:30<00:53, 196.06batch/s]Epoch 6/20:  36%|███▌      | 5882/16438 [00:41<00:53, 196.06batch/s]Epoch 6/20:  71%|███████▏  | 11723/16438 [01:00<00:24, 195.25batch/s]Epoch 6/20:  71%|███████▏  | 11723/16438 [01:11<00:24, 195.25batch/s]Epoch 6/20: 100%|██████████| 16438/16438 [01:24<00:00, 195.37batch/s]
-Epoch [6/20], Loss: 1.4707
-💾 Checkpoint saved: CLD_sound_only_ep6_min1_hidden24.pth
-Epoch 7/20:   0%|          | 0/16438 [00:00<?, ?batch/s]Epoch 7/20:  36%|███▋      | 5986/16438 [00:30<00:52, 199.53batch/s]Epoch 7/20:  36%|███▋      | 5986/16438 [00:44<00:52, 199.53batch/s]Epoch 7/20:  73%|███████▎  | 11985/16438 [01:00<00:22, 199.78batch/s]Epoch 7/20:  73%|███████▎  | 11985/16438 [01:14<00:22, 199.78batch/s]Epoch 7/20: 100%|██████████| 16438/16438 [01:22<00:00, 200.18batch/s]
-Epoch [7/20], Loss: 1.4185
-💾 Checkpoint saved: CLD_sound_only_ep7_min1_hidden24.pth
-Epoch 8/20:   0%|          | 0/16438 [00:00<?, ?batch/s]Epoch 8/20:  36%|███▋      | 5999/16438 [00:30<00:52, 199.95batch/s]Epoch 8/20:  36%|███▋      | 5999/16438 [00:49<00:52, 199.95batch/s]Epoch 8/20:  73%|███████▎  | 12012/16438 [01:00<00:22, 200.22batch/s]Epoch 8/20:  73%|███████▎  | 12012/16438 [01:19<00:22, 200.22batch/s]Epoch 8/20: 100%|██████████| 16438/16438 [01:22<00:00, 199.81batch/s]
-Epoch [8/20], Loss: 1.3775
-💾 Checkpoint saved: CLD_sound_only_ep8_min1_hidden24.pth
-Epoch 9/20:   0%|          | 0/16438 [00:00<?, ?batch/s]Epoch 9/20:  37%|███▋      | 6046/16438 [00:30<00:51, 201.51batch/s]Epoch 9/20:  37%|███▋      | 6046/16438 [00:44<00:51, 201.51batch/s]Epoch 9/20:  74%|███████▎  | 12083/16438 [01:00<00:21, 201.34batch/s]Epoch 9/20:  74%|███████▎  | 12083/16438 [01:14<00:21, 201.34batch/s]Epoch 9/20: 100%|██████████| 16438/16438 [01:21<00:00, 201.36batch/s]
-Epoch [9/20], Loss: 1.3458
-💾 Checkpoint saved: CLD_sound_only_ep9_min1_hidden24.pth
-Epoch 10/20:   0%|          | 0/16438 [00:00<?, ?batch/s]Epoch 10/20:  37%|███▋      | 6010/16438 [00:30<00:52, 200.32batch/s]Epoch 10/20:  37%|███▋      | 6010/16438 [00:40<00:52, 200.32batch/s]Epoch 10/20:  73%|███████▎  | 12080/16438 [01:00<00:21, 201.48batch/s]Epoch 10/20:  73%|███████▎  | 12080/16438 [01:10<00:21, 201.48batch/s]Epoch 10/20: 100%|██████████| 16438/16438 [01:21<00:00, 200.57batch/s]
-Epoch [10/20], Loss: 1.3206
-💾 Checkpoint saved: CLD_sound_only_ep10_min1_hidden24.pth
-Epoch 11/20:   0%|          | 0/16438 [00:00<?, ?batch/s]Epoch 11/20:  37%|███▋      | 6041/16438 [00:30<00:51, 201.36batch/s]Epoch 11/20:  37%|███▋      | 6041/16438 [00:45<00:51, 201.36batch/s]Epoch 11/20:  73%|███████▎  | 12076/16438 [01:00<00:21, 201.24batch/s]Epoch 11/20:  73%|███████▎  | 12076/16438 [01:15<00:21, 201.24batch/s]Epoch 11/20: 100%|██████████| 16438/16438 [01:21<00:00, 201.01batch/s]
-Epoch [11/20], Loss: 1.2979
-💾 Checkpoint saved: CLD_sound_only_ep11_min1_hidden24.pth
-Epoch 12/20:   0%|          | 0/16438 [00:00<?, ?batch/s]Epoch 12/20:  37%|███▋      | 6038/16438 [00:30<00:51, 201.24batch/s]Epoch 12/20:  37%|███▋      | 6038/16438 [00:40<00:51, 201.24batch/s]Epoch 12/20:  73%|███████▎  | 12028/16438 [01:00<00:22, 200.31batch/s]Epoch 12/20:  73%|███████▎  | 12028/16438 [01:10<00:22, 200.31batch/s]Epoch 12/20: 100%|██████████| 16438/16438 [01:21<00:00, 200.73batch/s]
-Epoch [12/20], Loss: 1.2799
-💾 Checkpoint saved: CLD_sound_only_ep12_min1_hidden24.pth
-Epoch 13/20:   0%|          | 0/16438 [00:00<?, ?batch/s]Epoch 13/20:  36%|███▋      | 5995/16438 [00:30<00:52, 199.82batch/s]Epoch 13/20:  36%|███▋      | 5995/16438 [00:45<00:52, 199.82batch/s]Epoch 13/20:  73%|███████▎  | 12015/16438 [01:00<00:22, 200.31batch/s]Epoch 13/20:  73%|███████▎  | 12015/16438 [01:15<00:22, 200.31batch/s]Epoch 13/20: 100%|██████████| 16438/16438 [01:22<00:00, 199.97batch/s]
-Epoch [13/20], Loss: 1.2643
-💾 Checkpoint saved: CLD_sound_only_ep13_min1_hidden24.pth
-Epoch 14/20:   0%|          | 0/16438 [00:00<?, ?batch/s]Epoch 14/20:  36%|███▋      | 5991/16438 [00:30<00:52, 199.67batch/s]Epoch 14/20:  36%|███▋      | 5991/16438 [00:40<00:52, 199.67batch/s]Epoch 14/20:  73%|███████▎  | 11993/16438 [01:00<00:22, 199.88batch/s]Epoch 14/20:  73%|███████▎  | 11993/16438 [01:10<00:22, 199.88batch/s]Epoch 14/20: 100%|██████████| 16438/16438 [01:22<00:00, 200.40batch/s]
-Epoch [14/20], Loss: 1.2505
-💾 Checkpoint saved: CLD_sound_only_ep14_min1_hidden24.pth
-Epoch 15/20:   0%|          | 0/16438 [00:00<?, ?batch/s]Epoch 15/20:  37%|███▋      | 6043/16438 [00:30<00:51, 201.41batch/s]Epoch 15/20:  37%|███▋      | 6043/16438 [00:45<00:51, 201.41batch/s]Epoch 15/20:  73%|███████▎  | 12063/16438 [01:00<00:21, 200.97batch/s]Epoch 15/20:  73%|███████▎  | 12063/16438 [01:15<00:21, 200.97batch/s]Epoch 15/20: 100%|██████████| 16438/16438 [01:21<00:00, 200.86batch/s]
-Epoch [15/20], Loss: 1.2385
-💾 Checkpoint saved: CLD_sound_only_ep15_min1_hidden24.pth
-Epoch 16/20:   0%|          | 0/16438 [00:00<?, ?batch/s]Epoch 16/20:  37%|███▋      | 6000/16438 [00:30<00:52, 199.99batch/s]Epoch 16/20:  37%|███▋      | 6000/16438 [00:40<00:52, 199.99batch/s]Epoch 16/20:  73%|███████▎  | 11933/16438 [01:00<00:22, 198.68batch/s]Epoch 16/20:  73%|███████▎  | 11933/16438 [01:10<00:22, 198.68batch/s]Epoch 16/20: 100%|██████████| 16438/16438 [01:22<00:00, 198.73batch/s]
-Epoch [16/20], Loss: 1.2274
-💾 Checkpoint saved: CLD_sound_only_ep16_min1_hidden24.pth
-Epoch 17/20:   0%|          | 0/16438 [00:00<?, ?batch/s]Epoch 17/20:  37%|███▋      | 6012/16438 [00:30<00:52, 200.39batch/s]Epoch 17/20:  37%|███▋      | 6012/16438 [00:44<00:52, 200.39batch/s]Epoch 17/20:  73%|███████▎  | 11992/16438 [01:00<00:22, 199.75batch/s]Epoch 17/20:  73%|███████▎  | 11992/16438 [01:14<00:22, 199.75batch/s]Epoch 17/20: 100%|██████████| 16438/16438 [01:22<00:00, 199.20batch/s]
-Epoch [17/20], Loss: 1.2179
-💾 Checkpoint saved: CLD_sound_only_ep17_min1_hidden24.pth
-Epoch 18/20:   0%|          | 0/16438 [00:00<?, ?batch/s]Epoch 18/20:  36%|███▌      | 5872/16438 [00:30<00:53, 195.72batch/s]Epoch 18/20:  36%|███▌      | 5872/16438 [00:49<00:53, 195.72batch/s]Epoch 18/20:  72%|███████▏  | 11816/16438 [01:00<00:23, 197.13batch/s]Epoch 18/20:  72%|███████▏  | 11816/16438 [01:19<00:23, 197.13batch/s]Epoch 18/20: 100%|██████████| 16438/16438 [01:23<00:00, 196.09batch/s]
-Epoch [18/20], Loss: 1.2091
-💾 Checkpoint saved: CLD_sound_only_ep18_min1_hidden24.pth
-Epoch 19/20:   0%|          | 0/16438 [00:00<?, ?batch/s]Epoch 19/20:  35%|███▌      | 5770/16438 [00:30<00:55, 192.31batch/s]Epoch 19/20:  35%|███▌      | 5770/16438 [00:42<00:55, 192.31batch/s]Epoch 19/20:  71%|███████▏  | 11742/16438 [01:00<00:23, 196.27batch/s]Epoch 19/20:  71%|███████▏  | 11742/16438 [01:12<00:23, 196.27batch/s]Epoch 19/20: 100%|██████████| 16438/16438 [01:23<00:00, 197.01batch/s]
-Epoch [19/20], Loss: 1.2007
-💾 Checkpoint saved: CLD_sound_only_ep19_min1_hidden24.pth
-Epoch 20/20:   0%|          | 0/16438 [00:00<?, ?batch/s]Epoch 20/20:  36%|███▋      | 5962/16438 [00:30<00:52, 198.71batch/s]Epoch 20/20:  36%|███▋      | 5962/16438 [00:46<00:52, 198.71batch/s]Epoch 20/20:  73%|███████▎  | 11984/16438 [01:00<00:22, 199.89batch/s]Epoch 20/20:  73%|███████▎  | 11984/16438 [01:16<00:22, 199.89batch/s]Epoch 20/20: 100%|██████████| 16438/16438 [01:22<00:00, 199.94batch/s]
-Epoch [20/20], Loss: 1.1934
-💾 Checkpoint saved: CLD_sound_only_ep20_min1_hidden24.pth
-Training finished at Wed 11 Mar 2026 19:38:56 AEDT

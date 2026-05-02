@@ -1,0 +1,796 @@
+---
+title: "Error Analysis: 2×2 Model-Human Classification"
+author: "tip_of_pen project"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    code_folding: show
+    theme: cosmo
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = TRUE, message = FALSE)
+```
+
+# Overview
+
+## CHANGE: Expanded from 2 cases to a full 2×2 classification
+
+Classify characters into four quadrants based on model difficulty (entropy)
+× human difficulty (TOP rate), using a median split on z-scored values:
+ 
+| | Human Easy (low TOP) | Human Hard (high TOP) |
+|---|---|---|
+| **Model Easy (low entropy)** | **Q1: Well-predicted successes** | **Q2: Under-predicted (old Case B)** |
+| **Model Hard (high entropy)** | **Q3: Over-predicted (old Case A)** | **Q4: Well-predicted failures** |
+
+- **Q1 (Model Easy, Human Easy)**: Both agree it's easy. High-frequency, regular, simple characters.
+- **Q2 (Model Easy, Human Hard)**: Model confident but humans struggle. Likely orthographic complexity the model can't capture.
+- **Q3 (Model Hard, Human Easy)**: Model sees interference but humans don't struggle. Humans disambiguate via meaning.
+- **Q4 (Model Hard, Human Hard)**: Both agree it's hard. Model correctly captures difficulty.
+
+## CHANGE: Extract top-50 (or adaptive N) from each quadrant
+## CHANGE: Add correlation analysis among top-N and all other characters
+
+# 1. Setup
+
+```{r packages}
+library(here)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(ggrepel)
+library(knitr)
+library(corrplot)   # CHANGE: added for correlation visualization
+```
+
+```{r configuration}
+# Trial-level data
+HUANG_FILE      <- here("data", "processed", "huang_trials.csv")
+WANG_SMALL_FILE <- here("data", "processed", "wang_small_trials.csv")
+WANG_FULL_FILE  <- here("data", "processed", "wang_full_trials.csv")
+
+# CHANGE: Updated to normalized model evaluation file
+# TODO: Update this path to your new normalized model's evaluation CSV
+EVAL_FULL_FILE <- here("data/processed", "model_hidden22_ep5.csv")
+
+# Output
+OUTPUT_DIR <- here("results", "error_analysis")
+dir.create(OUTPUT_DIR, recursive = TRUE, showWarnings = FALSE)
+
+N_EXTRACT <- 50  # top-50 per quadrant for all datasets
+```
+
+# 2. Helper Functions
+
+```{r helper-functions}
+# --------------------------------------------------
+# Aggregate trial-level data to character-level
+# (UNCHANGED from original)
+# --------------------------------------------------
+aggregate_to_character <- function(trial_file, dataset_name) {
+  df <- read.csv(trial_file)
+  df$top_eligible <- as.logical(df$top_eligible)
+  df$rt_eligible  <- as.logical(df$rt_eligible)
+  
+  # TOP rate per character (from TOP-eligible trials)
+  top_agg <- df %>%
+    filter(top_eligible == TRUE) %>%
+    group_by(Character, Word) %>%
+    summarise(
+      top_rate = mean(top_binary),
+      n_top_trials = n(),
+      .groups = "drop")
+  
+  # Mean RT per character (from RT-eligible trials)
+  rt_agg <- df %>%
+    filter(rt_eligible == TRUE) %>%
+    group_by(Character, Word) %>%
+    summarise(
+      mean_rt = mean(rt, na.rm = TRUE),
+      mean_log_rt = mean(log_rt, na.rm = TRUE),
+      n_rt_trials = n(),
+      .groups = "drop")
+  
+  # Character properties (one row per character-word, take first)
+  props <- df %>%
+    distinct(Character, Word, .keep_all = TRUE) %>%
+    select(Character, Word, entropy, log_freq, aoa, context_familiarity,
+           phonetic_radical_order, regularity, n_stroke)
+  
+  # Merge
+  char_df <- top_agg %>%
+    left_join(rt_agg, by = c("Character", "Word")) %>%
+    left_join(props, by = c("Character", "Word")) %>%
+    mutate(dataset = dataset_name)
+  
+  return(char_df)
+}
+
+# --------------------------------------------------
+# Merge model's top1/top2 competitors from evaluation CSV
+# (UNCHANGED from original)
+# --------------------------------------------------
+merge_model_predictions <- function(char_df, eval_file) {
+  eval_df <- read.csv(eval_file,check.names = FALSE)
+  
+  # Get top1/top2 for each character-word pair
+  preds <- eval_df %>%
+    select("Target Char", "Context Word", "Is Correct", "Target Rank", "Top1 Char", "Top2 Char",
+           "Top1 Prob", "Top2 Prob", Entropy) %>%
+    rename(Character = "Target Char", 
+           Word = "Context Word",
+           model_correct = "Is Correct",
+           model_rank = "Target Rank",
+           model_top1 = "Top1 Char",
+           model_top2 = "Top2 Char",
+           model_top1_prob = "Top1 Prob",
+           model_top2_prob = "Top2 Prob",
+           model_entropy = Entropy) %>%
+    distinct(Character, Word, .keep_all = TRUE)
+  
+  char_df %>%
+    left_join(preds, by = c("Character", "Word"))
+}
+
+
+
+# --------------------------------------------------
+# CHANGE: Compute 2×2 classification via independent rankings
+# NOT a median split — each type is ranked on its own score,
+# so characters CAN appear in multiple types.
+#
+# Ranking scores:
+#   Q1 (Easy-Easy):             lowest  z_entropy + z_top_rate  (both easy)
+#   Q2 (Model Easy, Human Hard): lowest  z_entropy − z_top_rate  (most negative mismatch)
+#   Q3 (Model Hard, Human Easy): highest z_entropy − z_top_rate  (most positive mismatch)
+#   Q4 (Hard-Hard):             highest z_entropy + z_top_rate  (both hard)
+# --------------------------------------------------
+classify_quadrants <- function(char_df, n_extract) {
+  df <- char_df %>%
+    filter(!is.na(entropy) & !is.na(top_rate)) %>%
+    mutate(
+      z_entropy  = as.numeric(scale(entropy)),
+      z_top_rate = as.numeric(scale(top_rate)),
+      mismatch   = z_entropy - z_top_rate,   # positive = model hard, human easy
+      sum_score  = z_entropy + z_top_rate     # high = both hard, low = both easy
+    )
+  
+  # Independent rankings over ALL characters (no median split)
+  q1 <- df %>% arrange(sum_score) %>%            # lowest sum = both easiest
+    slice_head(n = n_extract) %>%
+    mutate(type = "Q1: Easy-Easy")
+  
+  q2 <- df %>% arrange(mismatch) %>%             # most negative mismatch = model easy, human hard
+    slice_head(n = n_extract) %>%
+    mutate(type = "Q2: Model Easy, Human Hard")
+  
+  q3 <- df %>% arrange(desc(mismatch)) %>%       # most positive mismatch = model hard, human easy
+    slice_head(n = n_extract) %>%
+    mutate(type = "Q3: Model Hard, Human Easy")
+  
+  q4 <- df %>% arrange(desc(sum_score)) %>%       # highest sum = both hardest
+    slice_head(n = n_extract) %>%
+    mutate(type = "Q4: Hard-Hard")
+  
+  top_n <- bind_rows(q1, q2, q3, q4)
+  
+  # Report sizes and overlap
+  cat("N total characters:", nrow(df), "\n")
+  cat("N to extract per type:", n_extract, "\n")
+  all_selected <- unique(top_n$Character)
+  cat("Unique characters across all 4 types:", length(all_selected), "\n")
+  
+  # Check overlap between types
+  overlap_q1q4 <- intersect(q1$Character, q4$Character)
+  overlap_q2q3 <- intersect(q2$Character, q3$Character)
+  overlap_q1q2 <- intersect(q1$Character, q2$Character)
+  overlap_q1q3 <- intersect(q1$Character, q3$Character)
+  overlap_q2q4 <- intersect(q2$Character, q4$Character)
+  overlap_q3q4 <- intersect(q3$Character, q4$Character)
+  cat("Overlap Q1-Q4:", length(overlap_q1q4),
+      "| Q2-Q3:", length(overlap_q2q3),
+      "| Q1-Q2:", length(overlap_q1q2),
+      "| Q1-Q3:", length(overlap_q1q3),
+      "| Q2-Q4:", length(overlap_q2q4),
+      "| Q3-Q4:", length(overlap_q3q4), "\n\n")
+  
+  list(
+    full = df,
+    q1 = q1, q2 = q2, q3 = q3, q4 = q4,
+    top_n = top_n,
+    n_extract = n_extract
+  )
+}
+
+# --------------------------------------------------
+# CHANGE: New scatter plot with 4 quadrant colors + median lines
+# --------------------------------------------------
+plot_quadrant_scatter <- function(quad_result, dataset_name) {
+  df <- quad_result$full
+  top_n <- quad_result$top_n
+  
+  # Color palette for 4 types
+  type_colors <- c(
+    "Q1: Easy-Easy"             = "#4daf4a",  # green
+    "Q2: Model Easy, Human Hard" = "#e41a1c",  # red (theoretically interesting)
+    "Q3: Model Hard, Human Easy" = "#ff7f00",  # orange
+    "Q4: Hard-Hard"             = "#377eb8"   # blue
+  )
+  
+  ggplot(df, aes(x = z_entropy, y = z_top_rate)) +
+    # Background points (all characters, grey)
+    geom_point(alpha = 0.2, color = "grey50", size = 1.5) +
+    # Diagonal reference (identity line)
+    geom_abline(slope = 1, intercept = 0, linetype = "dotted", color = "grey70") +
+    # Top-N highlighted by type (characters can appear in multiple types)
+    geom_point(data = top_n, aes(color = type), size = 2.5, alpha = 0.8) +
+    geom_text_repel(data = top_n, aes(label = Character, color = type),
+                    size = 2.8, max.overlaps = 30, show.legend = FALSE) +
+    scale_color_manual(values = type_colors, name = "Type") +
+    labs(title = paste("2×2 Model-Human Classification —", dataset_name),
+         subtitle = "Top-50 per type (may overlap) | Dotted = identity line",
+         x = "z(Entropy) — Model Difficulty",
+         y = "z(TOP rate) — Human Difficulty") +
+    theme_minimal(base_size = 12) +
+    theme(legend.position = "bottom",
+          legend.text = element_text(size = 9))
+}
+
+# --------------------------------------------------
+# CHANGE: Descriptive summary for all 4 quadrants (replaces old 2-group version)
+# --------------------------------------------------
+summarize_quadrants <- function(quad_result) {
+  df <- quad_result$full
+  top_n <- quad_result$top_n
+  
+  # Overall means
+  overall <- df %>%
+    summarise(
+      group = "All characters",
+      n = n(),
+      mean_entropy = mean(entropy, na.rm = TRUE),
+      mean_top_rate = mean(top_rate, na.rm = TRUE),
+      mean_n_stroke = mean(n_stroke, na.rm = TRUE),
+      mean_regularity = mean(regularity, na.rm = TRUE),
+      mean_aoa = mean(aoa, na.rm = TRUE),
+      mean_log_freq = mean(log_freq, na.rm = TRUE),
+      pct_model_correct = mean(model_correct, na.rm = TRUE))
+  
+  # Per type (top-N in each type; characters may appear in multiple types)
+  by_type <- top_n %>%
+    group_by(type) %>%
+    summarise(
+      group = paste0(first(type), " (top-", quad_result$n_extract, ")"),
+      n = n(),
+      mean_entropy = mean(entropy, na.rm = TRUE),
+      mean_top_rate = mean(top_rate, na.rm = TRUE),
+      mean_n_stroke = mean(n_stroke, na.rm = TRUE),
+      mean_regularity = mean(regularity, na.rm = TRUE),
+      mean_aoa = mean(aoa, na.rm = TRUE),
+      mean_log_freq = mean(log_freq, na.rm = TRUE),
+      pct_model_correct = mean(model_correct, na.rm = TRUE),
+      .groups = "drop") %>%
+    select(-type)
+  
+  bind_rows(overall, by_type)
+}
+
+# --------------------------------------------------
+# CHANGE: NEW — Correlation analysis within each type's top-N
+# and between top-N vs all other characters
+# --------------------------------------------------
+correlation_analysis <- function(quad_result, dataset_name) {
+  df <- quad_result$full
+  top_n <- quad_result$top_n
+  n_ext <- quad_result$n_extract
+  
+  # Variables for correlation analysis
+  cor_vars <- c("entropy", "top_rate", "n_stroke", "regularity",
+                "log_freq", "aoa", "context_familiarity")
+  
+  # Keep only rows with all variables present
+  df_clean <- df %>% select(Character, all_of(cor_vars)) %>% drop_na()
+  
+  cat("===", dataset_name, "— Correlation Analysis ===\n\n")
+  
+  # 1. Overall correlation: entropy vs top_rate
+  overall_cor <- cor.test(df_clean$entropy, df_clean$top_rate)
+  cat("Overall r(entropy, top_rate):", round(overall_cor$estimate, 3),
+      " p =", format.pval(overall_cor$p.value, digits = 3), "\n\n")
+  
+  # 2. Correlation (entropy vs top_rate) within each type's top-N
+  cat("--- Correlation (entropy vs top_rate) within each type's top-N ---\n")
+  for (q in unique(top_n$type)) {
+    q_chars <- top_n %>% filter(type == q) %>% pull(Character)
+    q_data <- df_clean %>% filter(Character %in% q_chars)
+    if (nrow(q_data) >= 5) {
+      r <- cor(q_data$entropy, q_data$top_rate, use = "complete.obs")
+      cat(" ", q, "(n =", nrow(q_data), "): r =", round(r, 3), "\n")
+    }
+  }
+  cat("\n")
+  
+  # 3. Correlation within ALL selected top-N (unique chars) vs rest
+  top_n_chars <- unique(top_n$Character)
+  df_topn <- df_clean %>% filter(Character %in% top_n_chars)
+  df_rest <- df_clean %>% filter(!Character %in% top_n_chars)
+  
+  cat("--- Correlation (entropy vs top_rate) within selected vs rest ---\n")
+  if (nrow(df_topn) >= 5) {
+    r_topn <- cor(df_topn$entropy, df_topn$top_rate, use = "complete.obs")
+    cat("  Selected (n=", nrow(df_topn), "): r =", round(r_topn, 3), "\n")
+  }
+  if (nrow(df_rest) >= 5) {
+    r_rest <- cor(df_rest$entropy, df_rest$top_rate, use = "complete.obs")
+    cat("  Rest     (n=", nrow(df_rest), "): r =", round(r_rest, 3), "\n")
+  }
+  cat("\n")
+  
+  # 4. Full correlation matrix for each type's top-N
+  cat("--- Correlation matrices for top-N of each type ---\n")
+  cor_results <- list()
+  for (q in unique(top_n$type)) {
+    q_chars <- top_n %>% filter(type == q) %>% pull(Character)
+    q_data <- df_clean %>% filter(Character %in% q_chars) %>% select(all_of(cor_vars))
+    if (nrow(q_data) >= 5) {
+      cor_mat <- cor(q_data, use = "pairwise.complete.obs")
+      cat("\n", q, "(n =", nrow(q_data), "):\n")
+      print(round(cor_mat, 3))
+      cor_results[[q]] <- cor_mat
+    }
+  }
+
+  
+  # 5. Per-type comparison vs full dataset: one-sample t-test
+  cat("\n--- Per-type vs Full Dataset: Mean comparisons (one-sample t-test) ---\n")
+  for (q in unique(top_n$type)) {
+    q_chars <- top_n %>% filter(type == q) %>% pull(Character)
+    q_data <- df_clean %>% filter(Character %in% q_chars)
+    
+    cat("\n", q, ":\n")
+    comparison <- data.frame(
+      variable = cor_vars,
+      mean_topN = sapply(cor_vars, function(v) mean(q_data[[v]], na.rm = TRUE)),
+      mean_all  = sapply(cor_vars, function(v) mean(df_clean[[v]], na.rm = TRUE)),
+      diff      = sapply(cor_vars, function(v) {
+        mean(q_data[[v]], na.rm = TRUE) - mean(df_clean[[v]], na.rm = TRUE)
+      }),
+      t_stat = sapply(cor_vars, function(v) {
+        mu_all <- mean(df_clean[[v]], na.rm = TRUE)
+        tt <- t.test(q_data[[v]], mu = mu_all)
+        tt$statistic
+      }),
+      p_value = sapply(cor_vars, function(v) {
+        mu_all <- mean(df_clean[[v]], na.rm = TRUE)
+        tt <- t.test(q_data[[v]], mu = mu_all)
+        tt$p.value
+      }),
+      row.names = NULL
+    )
+    print(comparison %>% mutate(across(where(is.numeric), ~ round(.x, 3))))
+  }
+  
+  return(invisible(cor_results))
+}
+
+# --------------------------------------------------
+# CHANGE: NEW — Correlation plot for each quadrant
+# --------------------------------------------------
+plot_quadrant_correlations <- function(quad_result, dataset_name) {
+  df <- quad_result$full
+  top_n <- quad_result$top_n
+  
+  cor_vars <- c("entropy", "top_rate", "n_stroke", "regularity",
+                "log_freq", "aoa", "context_familiarity")
+  
+  plots <- list()
+  for (q in unique(top_n$type)) {
+    q_chars <- top_n %>% filter(type == q) %>% pull(Character)
+    q_data <- df %>% filter(Character %in% q_chars) %>%
+      select(all_of(cor_vars)) %>% drop_na()
+    
+    if (nrow(q_data) >= 5) {
+      cor_mat <- cor(q_data, use = "pairwise.complete.obs")
+      
+      # Plot entropy vs top_rate scatter for this quadrant
+      p <- df %>%
+        mutate(group = ifelse(Character %in% q_chars, "Top-N", "Other")) %>%
+        ggplot(aes(x = entropy, y = top_rate, color = group, alpha = group)) +
+        geom_point(size = 2) +
+        scale_color_manual(values = c("Top-N" = "red", "Other" = "grey70")) +
+        scale_alpha_manual(values = c("Top-N" = 0.8, "Other" = 0.2)) +
+        labs(title = paste(q, "—", dataset_name),
+             subtitle = paste("Top-N highlighted, n =", nrow(q_data)),
+             x = "Entropy", y = "TOP rate") +
+        theme_minimal(base_size = 11) +
+        theme(legend.position = "bottom")
+      
+      plots[[q]] <- p
+    }
+  }
+  return(plots)
+}
+```
+
+# 3. Load and Prepare Data
+
+```{r load-data}
+# Aggregate trial-level to character-level
+char_huang      <- aggregate_to_character(HUANG_FILE, "Huang")
+char_wang_small <- aggregate_to_character(WANG_SMALL_FILE, "Wang Small")
+char_wang_full  <- aggregate_to_character(WANG_FULL_FILE, "Wang Full")
+
+cat("Character-level rows:\n")
+cat("  Huang:      ", nrow(char_huang), "\n")
+cat("  Wang small: ", nrow(char_wang_small), "\n")
+cat("  Wang full:  ", nrow(char_wang_full), "\n")
+```
+
+```{r merge-predictions}
+# Merge model's top1/top2 competitors
+char_huang      <- merge_model_predictions(char_huang, EVAL_FULL_FILE)
+char_wang_small <- merge_model_predictions(char_wang_small, EVAL_FULL_FILE)
+char_wang_full  <- merge_model_predictions(char_wang_full, EVAL_FULL_FILE)
+
+cat("After merging model predictions:\n")
+cat("  Huang entropy NAs:", sum(is.na(char_huang$model_entropy)), "\n")
+cat("  Wang Small entropy NAs:", sum(is.na(char_wang_small$model_entropy)), "\n")
+cat("  Wang Full entropy NAs:", sum(is.na(char_wang_full$model_entropy)), "\n")
+```
+
+# 4. Huang Analysis (200 chars)
+
+## 4.1 Quadrant Classification
+```{r huang-classify}
+# CHANGE: classify_quadrants replaces compute_mismatch
+huang_qq <- classify_quadrants(char_huang, n_extract = N_EXTRACT)
+```
+
+## 4.2 Q1: Model Easy, Human Easy (top `r N_EXTRACT`)
+```{r huang-q1}
+huang_qq$q1 %>%
+  select(Character, Word, entropy, top_rate, n_stroke, regularity,
+         model_correct, model_top1, model_top1_prob) %>%
+  mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+  kable(caption = paste("Huang Q1: Model Easy, Human Easy (top", N_EXTRACT, ")"),
+        row.names = FALSE)
+```
+
+## 4.3 Q2: Model Easy, Human Hard (top `r N_EXTRACT`)
+```{r huang-q2}
+# CHANGE: This is the old "Case B" — theoretically most interesting
+huang_qq$q2 %>%
+  select(Character, Word, entropy, top_rate, n_stroke, regularity,
+         model_correct, model_top1, model_top1_prob, model_top2, model_top2_prob) %>%
+  mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+  kable(caption = paste("Huang Q2: Model Easy, Human Hard (top", N_EXTRACT, ")"),
+        row.names = FALSE)
+```
+
+## 4.4 Q3: Model Hard, Human Easy (top `r N_EXTRACT`)
+```{r huang-q3}
+# CHANGE: This is the old "Case A"
+huang_qq$q3 %>%
+  select(Character, Word, entropy, top_rate, n_stroke, regularity,
+         model_correct, model_top1, model_top1_prob, model_top2, model_top2_prob) %>%
+  mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+  kable(caption = paste("Huang Q3: Model Hard, Human Easy (top", N_EXTRACT, ")"),
+        row.names = FALSE)
+```
+
+## 4.5 Q4: Model Hard, Human Hard (top `r N_EXTRACT`)
+```{r huang-q4}
+huang_qq$q4 %>%
+  select(Character, Word, entropy, top_rate, n_stroke, regularity,
+         model_correct, model_top1, model_top1_prob) %>%
+  mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+  kable(caption = paste("Huang Q4: Model Hard, Human Hard (top", N_EXTRACT, ")"),
+        row.names = FALSE)
+```
+
+## 4.6 Descriptive Summary by Quadrant
+```{r huang-summary}
+# CHANGE: summarize_quadrants replaces summarize_mismatch_groups
+huang_desc <- summarize_quadrants(huang_qq)
+kable(huang_desc %>% mutate(across(where(is.numeric), ~ round(.x, 3))),
+      caption = "Huang: Properties by Quadrant (all chars & top-N)", row.names = FALSE)
+```
+
+## 4.7 Scatter Plot
+```{r huang-plot, fig.width=10, fig.height=8}
+# CHANGE: plot_quadrant_scatter replaces plot_mismatch_scatter
+plot_quadrant_scatter(huang_qq, "Huang (200 chars)")
+```
+
+## 4.8 Correlation Analysis
+```{r huang-correlation}
+# CHANGE: NEW section — correlation analysis within quadrants
+huang_cor <- correlation_analysis(huang_qq, "Huang (200 chars)")
+```
+
+# 5. Wang Small Analysis (200 chars)
+
+## 5.1 Quadrant Classification
+```{r ws-classify}
+ws_qq <- classify_quadrants(char_wang_small, n_extract = N_EXTRACT)
+```
+
+## 5.2 Q1: Model Easy, Human Easy
+```{r ws-q1}
+ws_qq$q1 %>%
+  select(Character, Word, entropy, top_rate, n_stroke, regularity,
+         model_correct, model_top1, model_top1_prob) %>%
+  mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+  kable(caption = paste("Wang Small Q1: Model Easy, Human Easy (top", N_EXTRACT, ")"),
+        row.names = FALSE)
+```
+
+## 5.3 Q2: Model Easy, Human Hard
+```{r ws-q2}
+ws_qq$q2 %>%
+  select(Character, Word, entropy, top_rate, n_stroke, regularity,
+         model_correct, model_top1, model_top1_prob, model_top2, model_top2_prob) %>%
+  mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+  kable(caption = paste("Wang Small Q2: Model Easy, Human Hard (top", N_EXTRACT, ")"),
+        row.names = FALSE)
+```
+
+## 5.4 Q3: Model Hard, Human Easy
+```{r ws-q3}
+ws_qq$q3 %>%
+  select(Character, Word, entropy, top_rate, n_stroke, regularity,
+         model_correct, model_top1, model_top1_prob, model_top2, model_top2_prob) %>%
+  mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+  kable(caption = paste("Wang Small Q3: Model Hard, Human Easy (top", N_EXTRACT, ")"),
+        row.names = FALSE)
+```
+
+## 5.5 Q4: Model Hard, Human Hard
+```{r ws-q4}
+ws_qq$q4 %>%
+  select(Character, Word, entropy, top_rate, n_stroke, regularity,
+         model_correct, model_top1, model_top1_prob) %>%
+  mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+  kable(caption = paste("Wang Small Q4: Model Hard, Human Hard (top", N_EXTRACT, ")"),
+        row.names = FALSE)
+```
+
+## 5.6 Descriptive Summary
+```{r ws-summary}
+ws_desc <- summarize_quadrants(ws_qq)
+kable(ws_desc %>% mutate(across(where(is.numeric), ~ round(.x, 3))),
+      caption = "Wang Small: Properties by Quadrant", row.names = FALSE)
+```
+
+## 5.7 Scatter Plot
+```{r ws-plot, fig.width=10, fig.height=8}
+plot_quadrant_scatter(ws_qq, "Wang Small (200 chars)")
+```
+
+## 5.8 Correlation Analysis
+```{r ws-correlation}
+ws_cor <- correlation_analysis(ws_qq, "Wang Small (200 chars)")
+```
+
+# 6. Wang Full Analysis (1600 chars)
+
+## 6.1 Quadrant Classification
+```{r wf-classify}
+wf_qq <- classify_quadrants(char_wang_full, n_extract = N_EXTRACT)
+```
+
+## 6.2 Q1: Model Easy, Human Easy
+```{r wf-q1}
+wf_qq$q1 %>%
+  select(Character, Word, entropy, top_rate, n_stroke, regularity,
+         model_correct, model_top1, model_top1_prob) %>%
+  mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+  kable(caption = paste("Wang Full Q1: Model Easy, Human Easy (top", N_EXTRACT, ")"),
+        row.names = FALSE)
+```
+
+## 6.3 Q2: Model Easy, Human Hard
+```{r wf-q2}
+wf_qq$q2 %>%
+  select(Character, Word, entropy, top_rate, n_stroke, regularity,
+         model_correct, model_top1, model_top1_prob, model_top2, model_top2_prob) %>%
+  mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+  kable(caption = paste("Wang Full Q2: Model Easy, Human Hard (top", N_EXTRACT, ")"),
+        row.names = FALSE)
+```
+
+## 6.4 Q3: Model Hard, Human Easy
+```{r wf-q3}
+wf_qq$q3 %>%
+  select(Character, Word, entropy, top_rate, n_stroke, regularity,
+         model_correct, model_top1, model_top1_prob, model_top2, model_top2_prob) %>%
+  mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+  kable(caption = paste("Wang Full Q3: Model Hard, Human Easy (top", N_EXTRACT, ")"),
+        row.names = FALSE)
+```
+
+## 6.5 Q4: Model Hard, Human Hard
+```{r wf-q4}
+wf_qq$q4 %>%
+  select(Character, Word, entropy, top_rate, n_stroke, regularity,
+         model_correct, model_top1, model_top1_prob) %>%
+  mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+  kable(caption = paste("Wang Full Q4: Model Hard, Human Hard (top", N_EXTRACT, ")"),
+        row.names = FALSE)
+```
+
+## 6.6 Descriptive Summary
+```{r wf-summary}
+wf_desc <- summarize_quadrants(wf_qq)
+kable(wf_desc %>% mutate(across(where(is.numeric), ~ round(.x, 3))),
+      caption = "Wang Full: Properties by Quadrant", row.names = FALSE)
+```
+
+## 6.7 Scatter Plot
+```{r wf-plot, fig.width=10, fig.height=8}
+plot_quadrant_scatter(wf_qq, "Wang Full (1600 chars)")
+```
+
+## 6.8 Correlation Analysis
+```{r wf-correlation}
+wf_cor <- correlation_analysis(wf_qq, "Wang Full (1600 chars)")
+```
+
+# 7. Cross-Dataset Validation
+
+## 7.1 Overlap: Characters Appearing in Multiple Datasets' Quadrants
+
+```{r cross-overlap}
+# CHANGE: Cross-validate all 4 quadrants (not just 2 cases)
+# Only Huang and Wang Small share the same 200 characters
+
+cat("=== Cross-Dataset Overlap (Huang vs Wang Small, same 200 chars) ===\n\n")
+
+for (q_name in c("Q1: Easy-Easy",
+                  "Q2: Model Easy, Human Hard",
+                  "Q3: Model Hard, Human Easy",
+                  "Q4: Hard-Hard")) {
+  
+  huang_chars <- huang_qq$top_n %>% filter(type == q_name) %>% pull(Character)
+  ws_chars    <- ws_qq$top_n %>% filter(type == q_name) %>% pull(Character)
+  overlap     <- intersect(huang_chars, ws_chars)
+  
+  cat(q_name, "— overlap:",
+      length(overlap), "out of", N_EXTRACT, "\n")
+  if (length(overlap) > 0) {
+    cat("  Characters:", paste(overlap, collapse = "、"), "\n")
+  }
+  cat("\n")
+}
+```
+
+## 7.2 Consistent Characters (detailed)
+
+```{r cross-detail}
+# CHANGE: Show detailed info for consistent characters in each quadrant
+
+for (q_name in c("Q2: Model Easy, Human Hard",
+                  "Q3: Model Hard, Human Easy")) {
+  
+  huang_chars <- huang_qq$top_n %>% filter(type == q_name) %>% pull(Character)
+  ws_chars    <- ws_qq$top_n %>% filter(type == q_name) %>% pull(Character)
+  overlap     <- intersect(huang_chars, ws_chars)
+  
+  if (length(overlap) > 0) {
+    cat("\n--- Consistent", q_name, "---\n")
+    consistent <- huang_qq$full %>%
+      filter(Character %in% overlap) %>%
+      select(Character, Word, entropy, top_rate, n_stroke, regularity,
+             model_top1, model_top2) %>%
+      mutate(across(where(is.numeric), ~ round(.x, 3)))
+    kable(consistent,
+          caption = paste("Characters consistently in", q_name, "across Huang & Wang Small"),
+          row.names = FALSE) %>%
+      print()
+  }
+}
+```
+
+## 7.3 Descriptive Comparison Across Datasets
+
+```{r cross-desc}
+# CHANGE: Updated to use new quadrant-based descriptive summaries
+all_desc <- bind_rows(
+  huang_desc %>% mutate(Dataset = "Huang"),
+  ws_desc %>% mutate(Dataset = "Wang Small"),
+  wf_desc %>% mutate(Dataset = "Wang Full")
+) %>%
+  select(Dataset, group, n, mean_entropy, mean_top_rate, mean_n_stroke,
+         mean_regularity, mean_log_freq, pct_model_correct) %>%
+  mutate(across(where(is.numeric), ~ round(.x, 3)))
+
+kable(all_desc, caption = "Quadrant Properties Across All Datasets", row.names = FALSE)
+```
+
+## 7.4 Cross-Dataset: Top-N vs All Mean Comparison (p-values)
+```{r cross-pvalue-table}
+cor_vars <- c("entropy", "top_rate", "n_stroke", "regularity",
+              "log_freq", "aoa", "context_familiarity")
+
+quad_types <- c("Q1: Easy-Easy",
+                "Q2: Model Easy, Human Hard",
+                "Q3: Model Hard, Human Easy",
+                "Q4: Hard-Hard")
+
+datasets <- list(
+  Huang      = huang_qq,
+  `Wang Small` = ws_qq,
+  `Wang Full`  = wf_qq
+)
+
+for (q_name in quad_types) {
+  
+  pval_table <- data.frame(Variable = cor_vars, stringsAsFactors = FALSE)
+  
+  for (ds_name in names(datasets)) {
+    qq <- datasets[[ds_name]]
+    df_all <- qq$full %>% select(Character, all_of(cor_vars)) %>% drop_na()
+    q_chars <- qq$top_n %>% filter(type == q_name) %>% pull(Character)
+    q_data  <- df_all %>% filter(Character %in% q_chars)
+    
+    pvals <- sapply(cor_vars, function(v) {
+      mu_all <- mean(df_all[[v]], na.rm = TRUE)
+      if (length(unique(q_data[[v]])) < 2) return(NA)
+      tt <- t.test(q_data[[v]], mu = mu_all)
+      tt$p.value
+    })
+    
+    pval_table[[ds_name]] <- pvals
+  }
+  
+  pval_display <- pval_table
+  pval_display[, -1] <- lapply(pval_display[, -1], function(x) {
+    ifelse(is.na(x), "NA",
+    ifelse(x < 0.001, sprintf("%.2e ***", x),
+    ifelse(x < 0.01,  sprintf("%.4f **", x),
+    ifelse(x < 0.05,  sprintf("%.4f *", x),
+                       sprintf("%.4f", x)))))
+  })
+  
+  kable(pval_display,
+        caption = paste(q_name, "— Top-N vs All Characters: p-values (one-sample t-test)"),
+        row.names = FALSE) %>% print()
+  cat("\n")
+}
+```
+
+# 8. Save Results
+
+```{r save}
+# CHANGE: Save 4-quadrant top-N tables (replaces old 2-case files)
+write.csv(huang_qq$top_n, file.path(OUTPUT_DIR, "quadrant_huang_topN.csv"), row.names = FALSE)
+write.csv(ws_qq$top_n, file.path(OUTPUT_DIR, "quadrant_wang_small_topN.csv"), row.names = FALSE)
+write.csv(wf_qq$top_n, file.path(OUTPUT_DIR, "quadrant_wang_full_topN.csv"), row.names = FALSE)
+
+# Full classified data (all characters with quadrant labels)
+write.csv(huang_qq$full, file.path(OUTPUT_DIR, "classified_huang_full.csv"), row.names = FALSE)
+write.csv(ws_qq$full, file.path(OUTPUT_DIR, "classified_wang_small_full.csv"), row.names = FALSE)
+write.csv(wf_qq$full, file.path(OUTPUT_DIR, "classified_wang_full_full.csv"), row.names = FALSE)
+
+# Descriptive summaries
+write.csv(all_desc, file.path(OUTPUT_DIR, "quadrant_group_descriptives.csv"), row.names = FALSE)
+
+# Scatter plots
+ggsave(file.path(OUTPUT_DIR, "quadrant_scatter_huang.png"),
+       plot_quadrant_scatter(huang_qq, "Huang"), width = 10, height = 8, dpi = 300)
+ggsave(file.path(OUTPUT_DIR, "quadrant_scatter_wang_small.png"),
+       plot_quadrant_scatter(ws_qq, "Wang Small"), width = 10, height = 8, dpi = 300)
+ggsave(file.path(OUTPUT_DIR, "quadrant_scatter_wang_full.png"),
+       plot_quadrant_scatter(wf_qq, "Wang Full"), width = 10, height = 8, dpi = 300)
+
+cat("\nAll results saved to:", OUTPUT_DIR, "\n")
+```
+
+# Session Info
+
+```{r session-info}
+sessionInfo()
+```

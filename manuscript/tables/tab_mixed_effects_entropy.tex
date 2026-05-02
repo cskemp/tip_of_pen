@@ -1,0 +1,32 @@
+\begin{tabular}{l rrrr rrrr rrrr rrrr rrrr rrrr}
+\hline
+ & \multicolumn{8}{c}{Huang} & \multicolumn{8}{c}{Wang Small} & \multicolumn{8}{c}{Wang Full} \\
+\cmidrule(lr){2-9} \cmidrule(lr){10-17} \cmidrule(lr){18-25}
+ & \multicolumn{4}{c}{TOP rate} & \multicolumn{4}{c}{Latency}
+ & \multicolumn{4}{c}{TOP rate} & \multicolumn{4}{c}{Latency}
+ & \multicolumn{4}{c}{TOP rate} & \multicolumn{4}{c}{Latency} \\
+\cmidrule(lr){2-5}   \cmidrule(lr){6-9}
+\cmidrule(lr){10-13} \cmidrule(lr){14-17}
+\cmidrule(lr){18-21} \cmidrule(lr){22-25}
+Predictor
+  & $\beta$ & $SE$ & $z$ & $p$
+  & $\beta$ & $SE$ & $t$ & $p$
+  & $\beta$ & $SE$ & $z$ & $p$
+  & $\beta$ & $SE$ & $t$ & $p$
+  & $\beta$ & $SE$ & $z$ & $p$
+  & $\beta$ & $SE$ & $t$ & $p$ \\
+\hline
+(Intercept) & -1.69 & 0.15 & -10.93 & \textbf{$<$.001} & 7.53 & 0.05 & 140.59 & \textbf{$<$.001} & -0.76 & 0.10 & -7.65 & \textbf{$<$.001} & 7.17 & 0.03 & 205.27 & \textbf{$<$.001} & -4.53 & 0.10 & -45.38 & \textbf{$<$.001} & 6.54 & 0.03 & 250.88 & \textbf{$<$.001} \\
+Frequency & -0.35 & 0.17 & -2.04 & \textbf{.042} & -0.04 & 0.04 & -0.97 & .331 & -0.22 & 0.14 & -1.54 & .124 & -0.09 & 0.05 & -1.95 & .053 & -1.00 & 0.12 & -8.65 & \textbf{$<$.001} & -0.11 & 0.02 & -5.24 & \textbf{$<$.001} \\
+Age of acquisition & 0.20 & 0.05 & 4.25 & \textbf{$<$.001} & 0.03 & 0.01 & 2.66 & \textbf{.009} & 0.18 & 0.04 & 4.50 & \textbf{$<$.001} & 0.03 & 0.01 & 2.38 & \textbf{.019} & 0.33 & 0.03 & 10.83 & \textbf{$<$.001} & 0.05 & 0.01 & 9.59 & \textbf{$<$.001} \\
+Context familiarity & -0.69 & 0.18 & -3.82 & \textbf{$<$.001} & -0.22 & 0.04 & -5.10 & \textbf{$<$.001} & -0.50 & 0.15 & -3.28 & \textbf{.001} & -0.25 & 0.05 & -4.67 & \textbf{$<$.001} & -1.29 & 0.14 & -8.94 & \textbf{$<$.001} & -0.39 & 0.03 & -13.96 & \textbf{$<$.001} \\
+Phonetic radical order & 0.55 & 0.17 & 3.17 & \textbf{.002} & 0.04 & 0.04 & 1.02 & .308 & 0.47 & 0.14 & 3.32 & \textbf{$<$.001} & 0.05 & 0.05 & 1.06 & .292 & 0.49 & 0.12 & 4.02 & \textbf{$<$.001} & 0.10 & 0.02 & 4.56 & \textbf{$<$.001} \\
+Spelling regularity & -0.26 & 0.09 & -2.82 & \textbf{.005} & -0.03 & 0.02 & -1.42 & .158 & -0.13 & 0.08 & -1.74 & .082 & -0.07 & 0.03 & -2.52 & \textbf{.013} & -0.20 & 0.06 & -3.41 & \textbf{$<$.001} & -0.03 & 0.01 & -2.62 & \textbf{.009} \\
+No.\ of strokes & 0.08 & 0.02 & 3.56 & \textbf{$<$.001} & 0.00 & 0.01 & 0.81 & .418 & 0.06 & 0.02 & 3.14 & \textbf{.002} & 0.01 & 0.01 & 0.81 & .419 & 0.10 & 0.02 & 6.75 & \textbf{$<$.001} & 0.01 & 0.00 & 4.21 & \textbf{$<$.001} \\
+Entropy & 0.24 & 0.07 & 3.31 & \textbf{$<$.001} & 0.04 & 0.02 & 2.46 & \textbf{.015} & 0.15 & 0.06 & 2.54 & \textbf{.011} & 0.06 & 0.02 & 2.89 & \textbf{.004} & 0.26 & 0.05 & 4.97 & \textbf{$<$.001} & 0.07 & 0.01 & 7.17 & \textbf{$<$.001} \\
+\hline
+\multicolumn{25}{l}{\textit{Model comparison (LRT: Base vs.\ Entropy model)}} \\[2pt]
+$\Delta\chi^2(1)$ & \multicolumn{4}{c}{10.70} & \multicolumn{4}{c}{5.97} & \multicolumn{4}{c}{6.27} & \multicolumn{4}{c}{8.21} & \multicolumn{4}{c}{24.26} & \multicolumn{4}{c}{50.51} \\
+$p$ & \multicolumn{4}{c}{\textbf{.001}} & \multicolumn{4}{c}{\textbf{.015}} & \multicolumn{4}{c}{\textbf{.012}} & \multicolumn{4}{c}{\textbf{.004}} & \multicolumn{4}{c}{\textbf{$<$.001}} & \multicolumn{4}{c}{\textbf{$<$.001}} \\
+\hline
+\end{tabular}

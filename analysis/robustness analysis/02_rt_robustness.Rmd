@@ -1,0 +1,573 @@
+---
+title: "RT Analysis: Mixed-Effects Models"
+author: "tip_of_pen project"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    code_folding: show
+    theme: cosmo
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = TRUE, message = FALSE)
+```
+
+# Overview
+
+This script fits mixed-effects linear regression models to predict writing
+latency (log RT) from model entropy and crowdedness measures, controlling for
+traditional lexical predictors from Huang et al. (2021).
+
+RT analysis includes only **correct writing (CW) trials** with Latency > 0.
+
+**Models:**
+
+- **Base**: Traditional lexical predictors only
+- **Model 1**: Base + entropy
+- **Model 2**: Base + type_frequency + crowdedness + interaction
+- **Model 3**: Base + type_frequency + crowdedness + interaction + entropy
+
+All models are run on three datasets: Huang (200 chars), Wang small (200 chars), Wang full (1600 chars).
+
+# 1. Setup
+
+```{r packages}
+library(here)
+library(lme4)
+library(lmerTest)
+library(marginaleffects)
+library(performance)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(knitr)
+```
+
+```{r configuration}
+# ==========================================
+# CONFIGURATION
+# ==========================================
+HUANG_FILE      <- here("data", "processed", "huang_trials.csv")
+WANG_SMALL_FILE <- here("data", "processed", "wang_small_trials.csv")
+WANG_FULL_FILE  <- here("data", "processed", "wang_full_trials.csv")
+
+OUTPUT_DIR <- here("results", "rt_robustness")
+dir.create(OUTPUT_DIR, recursive = TRUE, showWarnings = FALSE)
+
+LMER_CONTROL <- lmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 2e5))
+```
+
+
+# 2. Helper Functions
+
+```{r helper-functions}
+# --------------------------------------------------
+# Prepare data: filter to RT-eligible, center/scale
+# --------------------------------------------------
+prepare_rt_data <- function(df) {
+  df$top_eligible <- as.logical(df$top_eligible)
+  df$rt_eligible  <- as.logical(df$rt_eligible)
+  
+  # Filter to RT-eligible trials (CW only, Latency > 0)
+  df <- df %>% filter(rt_eligible == TRUE)
+  
+  # Remove RT outliers > 10s (following Wang et al., 2020)
+  n_before <- nrow(df)
+  df <- df %>% filter(rt <= 10000)
+  n_outlier <- n_before - nrow(df)
+  if (n_outlier > 0) {
+    cat(sprintf("  Removed %d trials (%.2f%%) with RT > 10s.\n",
+                n_outlier, 100 * n_outlier / n_before))
+  }
+  
+  n_entropy_na <- sum(is.na(df$entropy_rt))
+  if (n_entropy_na > 0) {
+    warning(sprintf("  %d / %d trials missing entropy (%.1f%%).",
+                    n_entropy_na, nrow(df), 100 * n_entropy_na / nrow(df)))
+  }
+  
+  # Center numeric predictors
+  center_vars <- c("log_freq", "aoa", "context_familiarity", "regularity",
+                    "n_stroke", "entropy_rt")
+  for (v in center_vars) {
+    if (v %in% names(df))
+      df[[paste0(v, "_c")]] <- df[[v]] - mean(df[[v]], na.rm = TRUE)
+  }
+  
+  # Z-score crowdedness and type_frequency
+  scale_vars <- c("log_sem_crowdedness", "log_sound_crowdedness", "log_type_frequency")
+  for (v in scale_vars) {
+    if (v %in% names(df))
+      df[[paste0(v, "_z")]] <- as.numeric(scale(df[[v]]))
+  }
+  
+  # Contrast code categorical
+  df$radical_order_c <- ifelse(df$phonetic_radical_order == 1, 0.5, -0.5)
+
+  df$subject <- as.factor(df$subject)
+  df$item    <- as.factor(df$item)
+  return(df)
+}
+
+# --------------------------------------------------
+# Fit all 4 models (lmer for continuous DV)
+# --------------------------------------------------
+fit_all_models <- function(df, dataset_name) {
+  cat("\n", strrep("=", 60), "\n")
+  cat("Dataset:", dataset_name, "\n")
+  cat("  RT trials:", nrow(df), "\n")
+  cat("  Mean RT:", round(mean(df$rt), 1), "ms\n")
+  cat("  Mean log(RT):", round(mean(df$log_rt), 3), "\n")
+  cat("  Subjects:", n_distinct(df$subject), "\n")
+  cat("  Items:", n_distinct(df$item), "\n")
+  cat(strrep("=", 60), "\n")
+  
+  has_entropy     <- "entropy_rt_c" %in% names(df) && any(!is.na(df$entropy_rt_c))
+  has_crowdedness <- "log_sem_crowdedness_z" %in% names(df) && any(!is.na(df$log_sem_crowdedness_z))
+  
+  if (!has_entropy)     cat("  WARNING: entropy not available\n")
+  if (!has_crowdedness) cat("  WARNING: crowdedness not available\n")
+  
+  # Filter to complete cases for valid LRT
+  required_cols <- c("log_rt", "log_freq_c", "aoa_c", "context_familiarity_c",
+                     "radical_order_c", "regularity_c", "n_stroke_c")
+  if (has_entropy)     required_cols <- c(required_cols, "entropy_rt_c")
+  if (has_crowdedness) required_cols <- c(required_cols, "log_type_frequency_z",
+                                          "log_sem_crowdedness_z", "log_sound_crowdedness_z")
+  
+  df_fit <- df %>% filter(if_all(all_of(required_cols), ~ !is.na(.)))
+  cat("  Rows for fitting:", nrow(df_fit),
+      "(dropped", nrow(df) - nrow(df_fit), ")\n")
+  
+  # --- Base model ---
+  cat("\nFitting Base model...\n")
+  base <- lmer(
+    log_rt ~ log_freq_c + aoa_c + context_familiarity_c +
+      radical_order_c + regularity_c + n_stroke_c  +
+      (1 | subject) + (1 | item),
+    data = df_fit, REML = FALSE, control = LMER_CONTROL)
+  
+  # --- Model 1: + entropy ---
+  model1 <- NULL
+  if (has_entropy) {
+    cat("Fitting Model 1 (+ entropy)...\n")
+    model1 <- lmer(
+      log_rt ~ log_freq_c + aoa_c + context_familiarity_c +
+        radical_order_c + regularity_c + n_stroke_c +
+        entropy_rt_c +
+        (1 | subject) + (1 | item),
+      data = df_fit, REML = FALSE, control = LMER_CONTROL)
+  }
+  
+  # --- Model 2: + crowdedness ---
+  model2 <- NULL
+  if (has_crowdedness) {
+    cat("Fitting Model 2 (+ crowdedness)...\n")
+    model2 <- lmer(
+      log_rt ~ log_freq_c + aoa_c + context_familiarity_c +
+        radical_order_c + regularity_c + n_stroke_c +
+        log_type_frequency_z + log_sem_crowdedness_z + log_sound_crowdedness_z +
+        log_sem_crowdedness_z:log_sound_crowdedness_z +
+        (1 | subject) + (1 | item),
+      data = df_fit, REML = FALSE, control = LMER_CONTROL)
+  }
+  
+  # --- Model 3: + crowdedness + entropy ---
+  model3 <- NULL
+  if (has_entropy && has_crowdedness) {
+    cat("Fitting Model 3 (+ crowdedness + entropy)...\n")
+    model3 <- lmer(
+      log_rt ~ log_freq_c + aoa_c + context_familiarity_c +
+        radical_order_c + regularity_c + n_stroke_c +
+        log_type_frequency_z + log_sem_crowdedness_z + log_sound_crowdedness_z +
+        log_sem_crowdedness_z:log_sound_crowdedness_z +
+        entropy_rt_c +
+        (1 | subject) + (1 | item),
+      data = df_fit, REML = FALSE, control = LMER_CONTROL)
+  }
+  
+  return(list(base = base, model1 = model1, model2 = model2, model3 = model3,
+              dataset_name = dataset_name))
+}
+
+# --------------------------------------------------
+# LRT comparisons
+# --------------------------------------------------
+compare_models <- function(models) {
+  cat("\n--- Model Comparisons:", models$dataset_name, "---\n\n")
+  comparisons <- list(
+    "Base vs M1 (+ entropy)"     = list(models$base,   models$model1),
+    "Base vs M2 (+ crowdedness)" = list(models$base,   models$model2),
+    "M2 vs M3 (+ entropy)"      = list(models$model2, models$model3),
+    "M1 vs M3 (+ crowdedness)"  = list(models$model1, models$model3))
+  
+  results <- data.frame()
+  for (name in names(comparisons)) {
+    pair <- comparisons[[name]]
+    if (is.null(pair[[1]]) || is.null(pair[[2]])) {
+      cat("  SKIP:", name, "\n"); next
+    }
+    lrt <- anova(pair[[1]], pair[[2]])
+    results <- rbind(results, data.frame(
+      Comparison = name,
+      Chi_sq = round(lrt$Chisq[2], 3), df = lrt$`Df`[2],
+      p_value = format.pval(lrt$`Pr(>Chisq)`[2], digits = 3),
+      Delta_AIC = round(AIC(pair[[2]]) - AIC(pair[[1]]), 1),
+      stringsAsFactors = FALSE))
+  }
+  if (nrow(results) > 0) print(kable(results, row.names = FALSE, caption = paste("LRT:", models$dataset_name)))
+  return(results)
+}
+
+# --------------------------------------------------
+# Marginal effects of entropy on log_rt
+# --------------------------------------------------
+compute_marginal_effects <- function(models) {
+  cat("\n--- Marginal Effects of Entropy on log(RT):", models$dataset_name, "---\n\n")
+  results <- list()
+  if (!is.null(models$model1)) {
+    cat("Model 1:\n")
+    results$model1 <- avg_slopes(models$model1, variables = "entropy_rt_c")
+    print(results$model1)
+  }
+  if (!is.null(models$model3)) {
+    cat("\nModel 3:\n")
+    results$model3 <- avg_slopes(models$model3, variables = "entropy_rt_c")
+    print(results$model3)
+  }
+  return(results)
+}
+
+# --------------------------------------------------
+# Wide coefficient table (models as columns)
+# --------------------------------------------------
+build_coef_table <- function(models) {
+  model_list <- list(Base = models$base, M1 = models$model1,
+                     M2 = models$model2, M3 = models$model3)
+  model_list <- model_list[!sapply(model_list, is.null)]
+  
+  all_rows <- data.frame()
+  for (mname in names(model_list)) {
+    s <- summary(model_list[[mname]])$coefficients
+    df_s <- data.frame(
+      Predictor = rownames(s),
+      val = sprintf("%.4f %s", s[, "Estimate"],
+                    ifelse(s[, "Pr(>|t|)"] < 0.001, "***",
+                    ifelse(s[, "Pr(>|t|)"] < 0.01, "**",
+                    ifelse(s[, "Pr(>|t|)"] < 0.05, "*",
+                    ifelse(s[, "Pr(>|t|)"] < 0.1, ".", ""))))),
+      stringsAsFactors = FALSE)
+    names(df_s)[2] <- mname
+    if (nrow(all_rows) == 0) all_rows <- df_s
+    else all_rows <- merge(all_rows, df_s, by = "Predictor", all = TRUE)
+  }
+  
+  # Add AIC row
+  aic_row <- data.frame(Predictor = "AIC", stringsAsFactors = FALSE)
+  for (mname in names(model_list))
+    aic_row[[mname]] <- as.character(round(AIC(model_list[[mname]]), 1))
+  all_rows <- rbind(all_rows, aic_row)
+  
+  pred_order <- c("(Intercept)", "log_freq_c", "aoa_c", "context_familiarity_c",
+                  "radical_order_c", "regularity_c", "n_stroke_c",
+                  "entropy_rt_c", "log_type_frequency_z",
+                  "log_sem_crowdedness_z", "log_sound_crowdedness_z",
+                  "log_sem_crowdedness_z:log_sound_crowdedness_z", "AIC")
+  all_rows$sort <- match(all_rows$Predictor, pred_order)
+  all_rows$sort[is.na(all_rows$sort)] <- 99
+  all_rows <- all_rows[order(all_rows$sort), ]
+  all_rows$sort <- NULL
+  
+  all_rows$Predictor <- gsub("_c$", "", all_rows$Predictor)
+  all_rows$Predictor <- gsub("_z$", " (z)", all_rows$Predictor)
+  all_rows$Predictor <- gsub("log_sem_crowdedness \\(z\\):log_sound_crowdedness \\(z\\)",
+                             "sem_crowd x sound_crowd", all_rows$Predictor)
+  return(all_rows)
+}
+
+# --------------------------------------------------
+# Predicted RT plot across entropy
+# --------------------------------------------------
+plot_entropy_effect <- function(models, dataset_name) {
+  if (is.null(models$model1)) return(NULL)
+  plot_predictions(models$model1, condition = "entropy_rt_c") +
+    labs(title = paste("Predicted log(RT) by Entropy -", dataset_name),
+         x = "Entropy (centered)", y = "Predicted log(RT)") +
+    theme_minimal(base_size = 12)
+}
+```
+
+# 3. Load and Prepare Data
+
+```{r load-data}
+df_huang      <- read.csv(HUANG_FILE)
+df_wang_small <- read.csv(WANG_SMALL_FILE)
+df_wang_full  <- read.csv(WANG_FULL_FILE)
+
+cat("Raw trial counts:\n")
+cat("  Huang:      ", nrow(df_huang), "\n")
+cat("  Wang small: ", nrow(df_wang_small), "\n")
+cat("  Wang full:  ", nrow(df_wang_full), "\n")
+```
+
+```{r prepare-data}
+df_huang_rt      <- prepare_rt_data(df_huang)
+df_wang_small_rt <- prepare_rt_data(df_wang_small)
+df_wang_full_rt  <- prepare_rt_data(df_wang_full)
+
+cat("\nAfter filtering (RT-eligible: CW + Latency > 0):\n")
+cat("  Huang:      ", nrow(df_huang_rt), "trials,",
+    "Mean RT =", round(mean(df_huang_rt$rt), 1), "ms,",
+    "Mean log(RT) =", round(mean(df_huang_rt$log_rt), 3), "\n")
+cat("  Wang small: ", nrow(df_wang_small_rt), "trials,",
+    "Mean RT =", round(mean(df_wang_small_rt$rt), 1), "ms,",
+    "Mean log(RT) =", round(mean(df_wang_small_rt$log_rt), 3), "\n")
+cat("  Wang full:  ", nrow(df_wang_full_rt), "trials,",
+    "Mean RT =", round(mean(df_wang_full_rt$rt), 1), "ms,",
+    "Mean log(RT) =", round(mean(df_wang_full_rt$log_rt), 3), "\n")
+```
+
+# 4. Huang Analysis (200 chars)
+
+## 4.1 Fit Models
+```{r huang-fit}
+huang_models <- fit_all_models(df_huang_rt, "Huang (200 chars)")
+```
+
+## 4.2 Model Summaries
+```{r huang-base}
+cat("=== Base Model ===\n"); summary(huang_models$base)
+```
+```{r huang-m1}
+if (!is.null(huang_models$model1)) { cat("=== Model 1: + Entropy ===\n"); summary(huang_models$model1) }
+```
+```{r huang-m2}
+if (!is.null(huang_models$model2)) { cat("=== Model 2: + Crowdedness ===\n"); summary(huang_models$model2) }
+```
+```{r huang-m3}
+if (!is.null(huang_models$model3)) { cat("=== Model 3: + Crowdedness + Entropy ===\n"); summary(huang_models$model3) }
+```
+
+## 4.3 Coefficient Table
+```{r huang-coef}
+huang_coef <- build_coef_table(huang_models)
+kable(huang_coef, caption = "Huang: Fixed Effects Across Models (RT)", row.names = FALSE)
+```
+
+## 4.4 LRT Comparisons
+```{r huang-lrt}
+huang_lrt <- compare_models(huang_models)
+```
+
+## 4.5 Marginal Effects
+```{r huang-me}
+huang_me <- compute_marginal_effects(huang_models)
+```
+
+## 4.6 Predicted RT Plot
+```{r huang-plot, fig.width=8, fig.height=5}
+plot_entropy_effect(huang_models, "Huang")
+```
+
+# 5. Wang Small Analysis (200 chars)
+
+## 5.1 Fit Models
+```{r ws-fit}
+wang_small_models <- fit_all_models(df_wang_small_rt, "Wang Small (200 chars)")
+```
+
+## 5.2 Model Summaries
+```{r ws-base}
+summary(wang_small_models$base)
+```
+```{r ws-m1}
+if (!is.null(wang_small_models$model1)) summary(wang_small_models$model1)
+```
+```{r ws-m2}
+if (!is.null(wang_small_models$model2)) summary(wang_small_models$model2)
+```
+```{r ws-m3}
+if (!is.null(wang_small_models$model3)) summary(wang_small_models$model3)
+```
+
+## 5.3 Coefficient Table
+```{r ws-coef}
+wang_small_coef <- build_coef_table(wang_small_models)
+kable(wang_small_coef, caption = "Wang Small: Fixed Effects Across Models (RT)", row.names = FALSE)
+```
+
+## 5.4 LRT Comparisons
+```{r ws-lrt}
+wang_small_lrt <- compare_models(wang_small_models)
+```
+
+## 5.5 Marginal Effects
+```{r ws-me}
+wang_small_me <- compute_marginal_effects(wang_small_models)
+```
+
+## 5.6 Predicted RT Plot
+```{r ws-plot, fig.width=8, fig.height=5}
+plot_entropy_effect(wang_small_models, "Wang Small")
+```
+
+# 6. Wang Full Analysis (1600 chars)
+
+## 6.1 Fit Models
+```{r wf-fit}
+wang_full_models <- fit_all_models(df_wang_full_rt, "Wang Full (1600 chars)")
+```
+
+## 6.2 Model Summaries
+```{r wf-base}
+summary(wang_full_models$base)
+```
+```{r wf-m1}
+if (!is.null(wang_full_models$model1)) summary(wang_full_models$model1)
+```
+```{r wf-m2}
+if (!is.null(wang_full_models$model2)) summary(wang_full_models$model2)
+```
+```{r wf-m3}
+if (!is.null(wang_full_models$model3)) summary(wang_full_models$model3)
+```
+
+## 6.3 Coefficient Table
+```{r wf-coef}
+wang_full_coef <- build_coef_table(wang_full_models)
+kable(wang_full_coef, caption = "Wang Full: Fixed Effects Across Models (RT)", row.names = FALSE)
+```
+
+## 6.4 LRT Comparisons
+```{r wf-lrt}
+wang_full_lrt <- compare_models(wang_full_models)
+```
+
+## 6.5 Marginal Effects
+```{r wf-me}
+wang_full_me <- compute_marginal_effects(wang_full_models)
+```
+
+## 6.6 Predicted RT Plot
+```{r wf-plot, fig.width=8, fig.height=5}
+plot_entropy_effect(wang_full_models, "Wang Full")
+```
+
+# 7. Cross-Dataset Summary
+
+## 7.1 LRT Summary (datasets as columns)
+
+```{r cross-lrt}
+all_lrt <- rbind(
+  if (nrow(huang_lrt) > 0) huang_lrt %>% mutate(Dataset = "Huang") else NULL,
+  if (nrow(wang_small_lrt) > 0) wang_small_lrt %>% mutate(Dataset = "Wang Small") else NULL,
+  if (nrow(wang_full_lrt) > 0) wang_full_lrt %>% mutate(Dataset = "Wang Full") else NULL
+)
+
+if (!is.null(all_lrt) && nrow(all_lrt) > 0) {
+  lrt_wide <- all_lrt %>%
+    mutate(value = sprintf("chi2(%d)=%.1f, p=%s, dAIC=%.1f", df, Chi_sq, p_value, Delta_AIC)) %>%
+    select(Comparison, Dataset, value) %>%
+    pivot_wider(names_from = Dataset, values_from = value)
+  kable(lrt_wide, caption = "RT: LRT Comparisons Across Datasets")
+}
+```
+
+## 7.2 Marginal Effects Summary (datasets as columns)
+
+```{r cross-me}
+me_rows <- list()
+for (info in list(
+  list(me = huang_me, name = "Huang"),
+  list(me = wang_small_me, name = "Wang Small"),
+  list(me = wang_full_me, name = "Wang Full")
+)) {
+  for (mtype in c("model1", "model3")) {
+    if (!is.null(info$me[[mtype]])) {
+      me_rows <- c(me_rows, list(data.frame(
+        Dataset = info$name,
+        Model = ifelse(mtype == "model1", "M1 (+ entropy)", "M3 (+ crowd + entropy)"),
+        value = sprintf("%.4f [%.4f, %.4f], p=%s",
+                        info$me[[mtype]]$estimate,
+                        info$me[[mtype]]$conf.low,
+                        info$me[[mtype]]$conf.high,
+                        format.pval(info$me[[mtype]]$p.value, digits = 3)),
+        stringsAsFactors = FALSE)))
+    }
+  }
+}
+if (length(me_rows) > 0) {
+  me_wide <- bind_rows(me_rows) %>%
+    pivot_wider(names_from = Dataset, values_from = value)
+  kable(me_wide, caption = "RT: Average Marginal Effect of Entropy on log(RT)")
+}
+```
+
+## 7.3 Combined Coefficient Table (4 models x 3 datasets)
+
+```{r cross-coef}
+combine_coef_tables <- function(h_coef, ws_coef, wf_coef) {
+  h <- h_coef;   names(h)[names(h)   != "Predictor"] <- paste0("H_",  names(h)[names(h)   != "Predictor"])
+  ws <- ws_coef;  names(ws)[names(ws) != "Predictor"] <- paste0("WS_", names(ws)[names(ws) != "Predictor"])
+  wf <- wf_coef;  names(wf)[names(wf) != "Predictor"] <- paste0("WF_", names(wf)[names(wf) != "Predictor"])
+  
+  combined <- merge(h, ws, by = "Predictor", all = TRUE)
+  combined <- merge(combined, wf, by = "Predictor", all = TRUE)
+  
+  pred_order <- c("(Intercept)", "log_freq", "aoa", "context_familiarity",
+                  "radical_order", "regularity", "n_stroke",
+                  "entropy", "log_type_frequency (z)",
+                  "log_sem_crowdedness (z)", "log_sound_crowdedness (z)",
+                  "sem_crowd x sound_crowd", "AIC")
+  combined$sort <- match(combined$Predictor, pred_order)
+  combined$sort[is.na(combined$sort)] <- 99
+  combined <- combined[order(combined$sort), ]
+  combined$sort <- NULL
+  
+  col_order <- "Predictor"
+  for (prefix in c("H_", "WS_", "WF_"))
+    for (model in c("Base", "M1", "M2", "M3")) {
+      cn <- paste0(prefix, model)
+      if (cn %in% names(combined)) col_order <- c(col_order, cn)
+    }
+  combined <- combined[, col_order[col_order %in% names(combined)]]
+  return(combined)
+}
+
+mega_table <- combine_coef_tables(huang_coef, wang_small_coef, wang_full_coef)
+kable(mega_table, caption = "RT: All Models x All Datasets (H=Huang, WS=Wang Small, WF=Wang Full)",
+      row.names = FALSE)
+```
+
+# 8. Save Results
+
+```{r save}
+write.csv(huang_coef, file.path(OUTPUT_DIR, "rt_coef_huang.csv"), row.names = FALSE)
+write.csv(wang_small_coef, file.path(OUTPUT_DIR, "rt_coef_wang_small.csv"), row.names = FALSE)
+write.csv(wang_full_coef, file.path(OUTPUT_DIR, "rt_coef_wang_full.csv"), row.names = FALSE)
+write.csv(mega_table, file.path(OUTPUT_DIR, "rt_coef_all_datasets.csv"), row.names = FALSE)
+
+if (!is.null(all_lrt) && nrow(all_lrt) > 0)
+  write.csv(all_lrt, file.path(OUTPUT_DIR, "rt_lrt.csv"), row.names = FALSE)
+
+for (info in list(
+  list(models = huang_models, name = "huang"),
+  list(models = wang_small_models, name = "wang_small"),
+  list(models = wang_full_models, name = "wang_full")
+)) {
+  p <- plot_entropy_effect(info$models, info$name)
+  if (!is.null(p))
+    ggsave(file.path(OUTPUT_DIR, paste0("rt_entropy_", info$name, ".png")),
+           p, width = 8, height = 5, dpi = 300)
+}
+
+cat("\nAll results saved to:", OUTPUT_DIR, "\n")
+```
+
+# Session Info
+
+```{r session-info}
+sessionInfo()
+```

@@ -1,0 +1,23 @@
+\begin{tabular}{l rrr rrr rrr rrr rrr rrr}
+\hline
+ & \multicolumn{6}{c}{Huang} & \multicolumn{6}{c}{Wang Small} & \multicolumn{6}{c}{Wang Full} \\
+\cmidrule(lr){2-7} \cmidrule(lr){8-13} \cmidrule(lr){14-19}
+ & \multicolumn{3}{c}{TOP rate} & \multicolumn{3}{c}{Latency}
+ & \multicolumn{3}{c}{TOP rate} & \multicolumn{3}{c}{Latency}
+ & \multicolumn{3}{c}{TOP rate} & \multicolumn{3}{c}{Latency} \\
+\cmidrule(lr){2-4}   \cmidrule(lr){5-7}
+\cmidrule(lr){8-10}  \cmidrule(lr){11-13}
+\cmidrule(lr){14-16} \cmidrule(lr){17-19}
+Model
+  & $\chi^2$ & $p$ & AIC
+  & $\chi^2$ & $p$ & AIC
+  & $\chi^2$ & $p$ & AIC
+  & $\chi^2$ & $p$ & AIC
+  & $\chi^2$ & $p$ & AIC
+  & $\chi^2$ & $p$ & AIC \\
+\hline
+Full (M+P) & 10.70 & \textbf{.001} & 7835.4 & 5.97 & \textbf{.015} & 15605.0 & 6.27 & \textbf{.012} & 4874.4 & 8.21 & \textbf{.004} & 6194.8 & 24.26 & \textbf{$<$.001} & 11666.8 & 50.51 & \textbf{$<$.001} & 75674.0 \\
+Meaning-only & 10.60 & \textbf{.001} & 7835.5 & 7.84 & \textbf{.005} & 15603.2 & 3.02 & .082 & 4877.7 & 17.52 & \textbf{$<$.001} & 6185.4 & 25.19 & \textbf{$<$.001} & 11665.9 & 42.55 & \textbf{$<$.001} & 75681.9 \\
+Sound-only & 0.54 & .463 & 7845.5 & 0.61 & .435 & 15610.4 & 0.39 & .535 & 4880.3 & 2.48 & .115 & 6200.5 & 2.34 & .126 & 11688.8 & 16.20 & \textbf{$<$.001} & 75708.3 \\
+\hline
+\end{tabular}

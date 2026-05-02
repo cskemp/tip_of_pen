@@ -1,4 +1,3 @@
 {
-    "python.REPL.enableREPLSmartSend": true,
     "r.lsp.promptToInstall": false
 }

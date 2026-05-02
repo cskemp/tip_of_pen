@@ -1,54 +1,0 @@
-The following modules were not unloaded:
-  (Use "module --force purge" to unload all):
-
-  1) slurm/default   2) spartan/rhel9
-Job started on spartan-gpgpu119.hpc.unimelb.edu.au at Mon 19 Jan 2026 23:25:38 AEDT
-Python path:/home/wlin11965/.conda/envs/nlp/bin/python
-GPU info:
-Mon Jan 19 23:25:38 2026       
-+-----------------------------------------------------------------------------------------+
-| NVIDIA-SMI 550.144.03             Driver Version: 550.144.03     CUDA Version: 12.4     |
-|-----------------------------------------+------------------------+----------------------+
-| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
-| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
-|                                         |                        |               MIG M. |
-|=========================================+========================+======================|
-|   0  NVIDIA A100 80GB PCIe          On  |   00000000:E3:00.0 Off |                    0 |
-| N/A   26C    P0             51W /  300W |       1MiB /  81920MiB |      0%      Default |
-|                                         |                        |             Disabled |
-+-----------------------------------------+------------------------+----------------------+
-                                                                                         
-+-----------------------------------------------------------------------------------------+
-| Processes:                                                                              |
-|  GPU   GI   CI        PID   Type   Process name                              GPU Memory |
-|        ID   ID                                                               Usage      |
-|=========================================================================================|
-|  No running processes found                                                             |
-+-----------------------------------------------------------------------------------------+
-Starting training...
-   - Total Character Samples: 106844
-   - Unique Characters (Classes): 4677
-💾 Saved vocabulary mapping to: /data/gpfs/projects/punim2845/CLD_simple_ep5_min1/char_to_id.json
-   - Min Weight (Smoothed): 0.042432
-   - Scaling Factor: 23.57
-   - Rarest Word Repeats: 1 (It should be : 1)
-   - Most Frequent Word Repeats: 75160
-   - Total Expanded Samples for One Epoch: 8415840
-
---- Starting Training Loop ---
-Epoch 1/5:   0%|          | 0/16438 [00:00<?, ?batch/s]Epoch 1/5:  24%|██▍       | 3931/16438 [00:30<01:35, 131.01batch/s]Epoch 1/5:  24%|██▍       | 3931/16438 [00:50<01:35, 131.01batch/s]Epoch 1/5:  51%|█████     | 8424/16438 [01:00<00:56, 142.03batch/s]Epoch 1/5:  51%|█████     | 8424/16438 [01:20<00:56, 142.03batch/s]Epoch 1/5:  79%|███████▊  | 12925/16438 [01:30<00:24, 145.67batch/s]Epoch 1/5:  79%|███████▊  | 12925/16438 [01:50<00:24, 145.67batch/s]Epoch 1/5: 100%|██████████| 16438/16438 [01:53<00:00, 145.07batch/s]
-Epoch [1/5], Loss: 0.0486
-💾 Checkpoint saved: CLD_simple_ep1_min1.pth
-Epoch 2/5:   0%|          | 0/16438 [00:00<?, ?batch/s]Epoch 2/5:  28%|██▊       | 4562/16438 [00:30<01:18, 152.06batch/s]Epoch 2/5:  28%|██▊       | 4562/16438 [00:43<01:18, 152.06batch/s]Epoch 2/5:  56%|█████▌    | 9129/16438 [01:00<00:48, 152.15batch/s]Epoch 2/5:  56%|█████▌    | 9129/16438 [01:13<00:48, 152.15batch/s]Epoch 2/5:  83%|████████▎ | 13666/16438 [01:30<00:18, 151.73batch/s]Epoch 2/5:  83%|████████▎ | 13666/16438 [01:43<00:18, 151.73batch/s]Epoch 2/5: 100%|██████████| 16438/16438 [01:48<00:00, 152.03batch/s]
-Epoch [2/5], Loss: 0.0102
-💾 Checkpoint saved: CLD_simple_ep2_min1.pth
-Epoch 3/5:   0%|          | 0/16438 [00:00<?, ?batch/s]Epoch 3/5:  28%|██▊       | 4521/16438 [00:30<01:19, 150.68batch/s]Epoch 3/5:  28%|██▊       | 4521/16438 [00:42<01:19, 150.68batch/s]Epoch 3/5:  55%|█████▌    | 9053/16438 [01:00<00:48, 150.89batch/s]Epoch 3/5:  55%|█████▌    | 9053/16438 [01:12<00:48, 150.89batch/s]Epoch 3/5:  83%|████████▎ | 13603/16438 [01:30<00:18, 151.24batch/s]Epoch 3/5:  83%|████████▎ | 13603/16438 [01:42<00:18, 151.24batch/s]Epoch 3/5: 100%|██████████| 16438/16438 [01:48<00:00, 151.33batch/s]
-Epoch [3/5], Loss: 0.0110
-💾 Checkpoint saved: CLD_simple_ep3_min1.pth
-Epoch 4/5:   0%|          | 0/16438 [00:00<?, ?batch/s]Epoch 4/5:  28%|██▊       | 4556/16438 [00:30<01:18, 151.84batch/s]Epoch 4/5:  28%|██▊       | 4556/16438 [00:41<01:18, 151.84batch/s]Epoch 4/5:  55%|█████▌    | 9092/16438 [01:00<00:48, 151.45batch/s]Epoch 4/5:  55%|█████▌    | 9092/16438 [01:11<00:48, 151.45batch/s]Epoch 4/5:  83%|████████▎ | 13677/16438 [01:30<00:18, 152.08batch/s]Epoch 4/5:  83%|████████▎ | 13677/16438 [01:41<00:18, 152.08batch/s]Epoch 4/5: 100%|██████████| 16438/16438 [01:48<00:00, 151.49batch/s]
-Epoch [4/5], Loss: 0.0115
-💾 Checkpoint saved: CLD_simple_ep4_min1.pth
-Epoch 5/5:   0%|          | 0/16438 [00:00<?, ?batch/s]Epoch 5/5:  27%|██▋       | 4509/16438 [00:30<01:19, 150.30batch/s]Epoch 5/5:  27%|██▋       | 4509/16438 [00:40<01:19, 150.30batch/s]Epoch 5/5:  55%|█████▍    | 9034/16438 [01:00<00:49, 150.60batch/s]Epoch 5/5:  55%|█████▍    | 9034/16438 [01:20<00:49, 150.60batch/s]Epoch 5/5:  83%|████████▎ | 13588/16438 [01:30<00:18, 151.14batch/s]Epoch 5/5: 100%|██████████| 16438/16438 [01:48<00:00, 151.12batch/s]
-Epoch [5/5], Loss: 0.0116
-💾 Checkpoint saved: CLD_simple_ep5_min1.pth
-Training finished at Mon 19 Jan 2026 23:36:46 AEDT
