@@ -1,34 +1,11 @@
-# Get-ChildItem -File -Recurse | Where-Object { $_.Length -gt 50MB } | ForEach-Object { $_.FullName.Replace($PWD.Path + '\', '').Replace('\', '/') } | Out-File -Append -FilePath .gitignore -Encoding utf8
 
-data/embeddings/word_meaning_embeddings.pt
-data/embeddings/word_pinyin_embeddings.pt
-data/raw/CLD_chineselexicaldatabase/chineselexicaldatabase2.1.txt
-models/evaluation_CLD_meaning-only_ep20_hidden22.csv
-models/evaluation_CLD_sound-only_ep20_hidden22.csv
-models/checkpoint/evaluation_CLD_simple_ep20_min1_lr4_hidden128.csv
-models/checkpoint/evaluation_CLD_simple_ep20_min1_lr4_hidden16.csv
-models/checkpoint/evaluation_CLD_simple_ep20_min1_lr4_hidden20.csv
-models/checkpoint/evaluation_CLD_simple_ep20_min1_lr4_hidden22.csv
-models/checkpoint/evaluation_CLD_simple_ep20_min1_lr4_hidden24.csv
-models/checkpoint/evaluation_CLD_simple_ep20_min1_lr4_hidden256.csv
-models/checkpoint/evaluation_CLD_simple_ep20_min1_lr4_hidden26.csv
-models/checkpoint/evaluation_CLD_simple_ep20_min1_lr4_hidden28.csv
-models/checkpoint/evaluation_CLD_simple_ep20_min1_lr4_hidden32.csv
-models/checkpoint/evaluation_CLD_simple_ep20_min1_lr4_hidden4.csv
-models/checkpoint/evaluation_CLD_simple_ep20_min1_lr4_hidden64.csv
-models/checkpoint/evaluation_CLD_simple_ep20_min1_lr4_hidden8.csv
-models/checkpoint_onehidden/evaluation_CLD_simple_ep20_min1_lr4_hidden10.csv
-models/checkpoint_onehidden/evaluation_CLD_simple_ep20_min1_lr4_hidden12.csv
-models/checkpoint_onehidden/evaluation_CLD_simple_ep20_min1_lr4_hidden128.csv
-models/checkpoint_onehidden/evaluation_CLD_simple_ep20_min1_lr4_hidden14.csv
-models/checkpoint_onehidden/evaluation_CLD_simple_ep20_min1_lr4_hidden16.csv
-models/checkpoint_onehidden/evaluation_CLD_simple_ep20_min1_lr4_hidden20.csv
-models/checkpoint_onehidden/evaluation_CLD_simple_ep20_min1_lr4_hidden22.csv
-models/checkpoint_onehidden/evaluation_CLD_simple_ep20_min1_lr4_hidden24.csv
-models/checkpoint_onehidden/evaluation_CLD_simple_ep20_min1_lr4_hidden256.csv
-models/checkpoint_onehidden/evaluation_CLD_simple_ep20_min1_lr4_hidden26.csv
-models/checkpoint_onehidden/evaluation_CLD_simple_ep20_min1_lr4_hidden28.csv
-models/checkpoint_onehidden/evaluation_CLD_simple_ep20_min1_lr4_hidden32.csv
-models/checkpoint_onehidden/evaluation_CLD_simple_ep20_min1_lr4_hidden4.csv
-models/checkpoint_onehidden/evaluation_CLD_simple_ep20_min1_lr4_hidden64.csv
-models/checkpoint_onehidden/evaluation_CLD_simple_ep20_min1_lr4_hidden8.csv
+# Large generated outputs (regenerable from scripts)
+models/*/checkpoint/
+data/embeddings/
+
+# Large intermediate CSVs in analysis (regenerable from scripts)
+analysis/**/output/*.csv
+
+# Not for public repo
+literature_review/
+for_reviewers/

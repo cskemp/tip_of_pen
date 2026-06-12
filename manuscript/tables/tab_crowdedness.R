@@ -4,8 +4,9 @@
 #
 # Purpose: Generate LaTeX table of crowdedness analysis results.
 #          Two panels: raw crowdedness and frequency-weighted crowdedness.
-#          For each: crowdedness model and crowdedness + entropy model,
-#          showing only crowdedness-related predictors.
+#          For each: base model, crowdedness model, and crowdedness + entropy model,
+#          showing type frequency in the base model and only crowdedness-related
+#          predictors in the crowdedness models.
 #
 # Prerequisite: Run merge_crowdedness_freq.py first so that trial data
 #               contains log_sem_crowdedness_freq etc.
@@ -23,9 +24,9 @@ library(dplyr)
 # ── Configuration ──────────────────────────────────────────────────────────────
 
 DATA_FILES <- list(
-  huang      = here("data", "processed", "huang_trials.csv"),
-  wang_small = here("data", "processed", "wang_small_trials.csv"),
-  wang_full  = here("data", "processed", "wang_full_trials.csv")
+  huang      = here("data", "processed", "huang_trials_with_entropy_crowdedness.csv"),
+  wang_small = here("data", "processed", "wang_small_trials_with_entropy_crowdedness.csv"),
+  wang_full  = here("data", "processed", "wang_full_trials_with_entropy_crowdedness.csv")
 )
 
 OUTPUT_FILE <- here("manuscript", "tables", "tab_crowdedness.tex")
@@ -90,12 +91,16 @@ prepare_data <- function(trial_file, dv = c("top", "rt"),
 fit_crowdedness_models <- function(df, dv = c("top", "rt")) {
   dv <- match.arg(dv)
 
+  # Base model includes traditional lexical predictors plus type frequency.
+  # The crowdedness model then adds only the three crowdedness-related terms:
+  # semantic crowdedness, sound crowdedness, and their interaction.
   base_rhs <- "log_freq_c + aoa_c + context_familiarity_c +
     radical_order_c + regularity_c + n_stroke_c +
+    log_type_frequency_z +
     (1 | subject) + (1 | item)"
 
   crowd_rhs <- paste(base_rhs, "+
-    log_type_frequency_z + log_sem_crowdedness_z + log_sound_crowdedness_z +
+    log_sem_crowdedness_z + log_sound_crowdedness_z +
     log_sem_crowdedness_z:log_sound_crowdedness_z")
 
   crowd_ent_rhs <- paste(crowd_rhs, "+ entropy_c")
@@ -171,6 +176,7 @@ build_panel <- function(crowd_type, panel_label) {
                 "wang_small_top", "wang_small_rt",
                 "wang_full_top", "wang_full_rt")
 
+  all_coefs_base      <- list()
   all_coefs_crowd     <- list()
   all_coefs_crowd_ent <- list()
   all_lrt_base_crowd  <- list()
@@ -184,13 +190,22 @@ build_panel <- function(crowd_type, panel_label) {
       df_prep <- prepare_data(DATA_FILES[[dataset]], dv, crowd_type)
       models  <- fit_crowdedness_models(df_prep, dv)
 
+      all_coefs_base[[key]] <- extract_coefs(
+        models$base, dv,
+        predictors = "log_type_frequency_z")
+
       all_coefs_crowd[[key]] <- extract_coefs(
         models$crowd, dv,
-        predictors = setdiff(names(CROWD_PREDICTORS), "entropy_c"))
+        predictors = c("log_sem_crowdedness_z",
+                       "log_sound_crowdedness_z",
+                       "log_sem_crowdedness_z:log_sound_crowdedness_z"))
 
       all_coefs_crowd_ent[[key]] <- extract_coefs(
         models$crowd_ent, dv,
-        predictors = names(CROWD_PREDICTORS))
+        predictors = c("log_sem_crowdedness_z",
+                       "log_sound_crowdedness_z",
+                       "log_sem_crowdedness_z:log_sound_crowdedness_z",
+                       "entropy_c"))
 
       all_lrt_base_crowd[[key]] <- extract_lrt(models$base, models$crowd)
       all_lrt_crowd_ent[[key]]  <- extract_lrt(models$crowd, models$crowd_ent)
@@ -203,11 +218,15 @@ build_panel <- function(crowd_type, panel_label) {
   lines <- c(lines,
              paste0("\\multicolumn{25}{l}{\\textit{", panel_label, "}} \\\\[4pt]"))
 
+
   # -- Crowdedness model --
   lines <- c(lines,
+             "[4pt]",
              "\\multicolumn{25}{l}{\\textit{Crowdedness model}} \\\\[2pt]")
 
-  crowd_preds <- setdiff(names(CROWD_PREDICTORS), "entropy_c")
+  crowd_preds <- c("log_sem_crowdedness_z",
+                   "log_sound_crowdedness_z",
+                   "log_sem_crowdedness_z:log_sound_crowdedness_z")
   for (pred in crowd_preds) {
     cells <- c(CROWD_PREDICTORS[pred])
     for (key in col_keys) {
@@ -227,7 +246,11 @@ build_panel <- function(crowd_type, panel_label) {
              "[4pt]",
              "\\multicolumn{25}{l}{\\textit{Crowdedness + entropy model}} \\\\[2pt]")
 
-  for (pred in names(CROWD_PREDICTORS)) {
+  crowd_ent_preds <- c("log_sem_crowdedness_z",
+                       "log_sound_crowdedness_z",
+                       "log_sem_crowdedness_z:log_sound_crowdedness_z",
+                       "entropy_c")
+  for (pred in crowd_ent_preds) {
     cells <- c(CROWD_PREDICTORS[pred])
     for (key in col_keys) {
       row <- all_coefs_crowd_ent[[key]][all_coefs_crowd_ent[[key]]$term == pred, ]

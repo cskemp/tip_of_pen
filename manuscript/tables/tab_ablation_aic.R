@@ -24,11 +24,11 @@ DATA_FILES <- list(
 )
 
 # Ablation entropy files
-EVAL_FULL_FILE    <- here("data/ablation", "full_hidden22_ep5.csv")
-EVAL_MEANING_FILE <- here("data/ablation", "meaning_hidden22_ep5.csv")
-EVAL_SOUND_FILE   <- here("data/ablation", "sound_hidden22_ep5.csv")
+EVAL_FULL_FILE    <- here("data/ablation", "full_hidden22_ep11.csv")
+EVAL_MEANING_FILE <- here("data/ablation", "meaning_hidden22_ep11.csv")
+EVAL_SOUND_FILE   <- here("data/ablation", "sound_hidden22_ep11.csv")
 
-OUTPUT_FILE <- here("manuscript", "tables", "tab_ablation.tex")
+OUTPUT_FILE <- here("manuscript", "tables", "tab_ablation_aic.tex")
 dir.create(dirname(OUTPUT_FILE), recursive = TRUE, showWarnings = FALSE)
 
 GLMER_CONTROL <- glmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 2e5))

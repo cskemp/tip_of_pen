@@ -19,12 +19,12 @@ library(patchwork)
 # ── Configuration ──────────────────────────────────────────────────────────────
 
 DATA_FILES <- list(
-  Huang        = here("data", "processed", "huang_trials.csv"),
-  `Wang Small` = here("data", "processed", "wang_small_trials.csv"),
-  `Wang Full`  = here("data", "processed", "wang_full_trials.csv")
+  Huang        = here("data", "processed", "huang_trials_with_entropy.csv"),
+  `Wang Small` = here("data", "processed", "wang_small_trials_with_entropy.csv"),
+  `Wang Full`  = here("data", "processed", "wang_full_trials_with_entropy.csv")
 )
 
-OUTPUT_FILE <- here("manuscript", "figures", "fig_entropy_correlation.pdf")
+OUTPUT_FILE <- here("manuscript", "figures", "fig_entropy_correlation_v2.pdf")
 dir.create(dirname(OUTPUT_FILE), recursive = TRUE, showWarnings = FALSE)
 
 # ── Aggregate to character level ──────────────────────────────────────────────

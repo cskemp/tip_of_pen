@@ -1,0 +1,1191 @@
+卷 OS 的文件夹 PATH 列表
+卷序列号为 00000027 E875:E5ED
+C:.
+│  .gitignore
+│  .Rprofile
+│  happy.txt
+│  README.md
+│  renv.lock
+│  tree.txt
+│  
+├─.vscode
+│      settings.json
+│      
+├─analysis
+│  ├─crowdedness_analysis
+│  │  │  01_extract_wang_1400.py
+│  │  │  02_compute_type_frequency.py
+│  │  │  03_compute_crowdedness.py
+│  │  │  04_partial_correlation and_plot_lambda_sweep.py
+│  │  │  05_merge_crowdedness_typefreq.py
+│  │  │  
+│  │  └─output
+│  │          crowdedness_all_lambdas.csv
+│  │          crowdedness_optimal_lambda.csv
+│  │          crowdedness_optimal_lambda_summary.csv
+│  │          crowdedness_sweep_latency.csv
+│  │          lambda_sensitivity_sweep.png
+│  │          wang_1400_characters.csv
+│  │          wang_1400_log_latency.png
+│  │          
+│  ├─error_analysis
+│  │      .Rhistory
+│  │      01_classify_and_rank.R
+│  │      classified_huang.csv
+│  │      classified_wang_full.csv
+│  │      classified_wang_small.csv
+│  │      log_01.txt
+│  │      
+│  ├─glmer_sensitivity_onelayer
+│  │  │  01_extract_entropy_for_glmer.py
+│  │  │  02_sensitivity_glmer.R
+│  │  │  03_glmer_sensitivity_heatmap.py
+│  │  │  run_sensitivity_glmer.sh
+│  │  │  
+│  │  ├─heatmap
+│  │  │      heatmap_glmer_beta_huang_seed123.pdf
+│  │  │      heatmap_glmer_beta_huang_seed123_01.png
+│  │  │      heatmap_glmer_beta_huang_seed42.pdf
+│  │  │      heatmap_glmer_beta_huang_seed42_01.png
+│  │  │      heatmap_glmer_beta_huang_seed456.pdf
+│  │  │      heatmap_glmer_beta_huang_seed456_01.png
+│  │  │      heatmap_glmer_beta_wang_small_seed123.pdf
+│  │  │      heatmap_glmer_beta_wang_small_seed123_01.png
+│  │  │      heatmap_glmer_beta_wang_small_seed42.pdf
+│  │  │      heatmap_glmer_beta_wang_small_seed42_01.png
+│  │  │      heatmap_glmer_beta_wang_small_seed456.pdf
+│  │  │      heatmap_glmer_beta_wang_small_seed456_01.png
+│  │  │      
+│  │  └─output
+│  │          huang_trials_seed123.csv
+│  │          huang_trials_seed42.csv
+│  │          huang_trials_seed456.csv
+│  │          sensitivity_glmer_results_onelayer_seed123.csv
+│  │          sensitivity_glmer_results_onelayer_seed42.csv
+│  │          sensitivity_glmer_results_onelayer_seed456.csv
+│  │          wang_small_trials_seed123.csv
+│  │          wang_small_trials_seed42.csv
+│  │          wang_small_trials_seed456.csv
+│  │          
+│  ├─glmer_sensitivity_onelayer_averaged10seeds
+│  │  │  01_extract_averaged_entropy.py
+│  │  │  02_sensitivity_glmer_averaged.R
+│  │  │  03_glmer_sensitivity_averaged_heatmap.py
+│  │  │  run_sensitivity_glmer_averaged.sh
+│  │  │  
+│  │  ├─heatmap
+│  │  │      heatmap_glmer_beta_rt_huang_averaged.pdf
+│  │  │      heatmap_glmer_beta_rt_wang_small_averaged.pdf
+│  │  │      heatmap_glmer_beta_top_huang_averaged.pdf
+│  │  │      heatmap_glmer_beta_top_wang_small_averaged.pdf
+│  │  │      
+│  │  └─output
+│  │          huang_trials_averaged.csv
+│  │          sensitivity_glmer_results_averaged.csv
+│  │          wang_small_trials_averaged.csv
+│  │          
+│  ├─glmer_sensitivity_onelayer_averaged3seeds
+│  │  │  01_extract_averaged_entropy.py
+│  │  │  02_sensitivity_glmer_averaged.R
+│  │  │  03_glmer_sensitivity_averaged_heatmap.py
+│  │  │  run_sensitivity_glmer_averaged.sh
+│  │  │  
+│  │  ├─heatmap
+│  │  │      heatmap_glmer_beta_rt_huang_averaged.pdf
+│  │  │      heatmap_glmer_beta_rt_huang_averaged_01.png
+│  │  │      heatmap_glmer_beta_rt_wang_small_averaged.pdf
+│  │  │      heatmap_glmer_beta_rt_wang_small_averaged_01.png
+│  │  │      heatmap_glmer_beta_top_huang_averaged.pdf
+│  │  │      heatmap_glmer_beta_top_huang_averaged_01.png
+│  │  │      heatmap_glmer_beta_top_wang_small_averaged.pdf
+│  │  │      heatmap_glmer_beta_top_wang_small_averaged_01.png
+│  │  │      onehidden_combined_beta_TOP_focused_DESC.png
+│  │  │      
+│  │  └─output
+│  │          huang_trials_averaged.csv
+│  │          sensitivity_glmer_results_averaged.csv
+│  │          wang_small_trials_averaged.csv
+│  │          
+│  ├─glmer_sensitivity_twolayers
+│  │  │  01_extract_entropy_for_glmer.py
+│  │  │  02_sensitivity_glmer.R
+│  │  │  03_glmer_sensitivity_heatmap.py
+│  │  │  run_sensitivity_glmer.sh
+│  │  │  
+│  │  ├─heatmap
+│  │  │      heatmap_glmer_beta_huang_seed123.pdf
+│  │  │      heatmap_glmer_beta_huang_seed123_01.png
+│  │  │      heatmap_glmer_beta_huang_seed42.pdf
+│  │  │      heatmap_glmer_beta_huang_seed42_01.png
+│  │  │      heatmap_glmer_beta_huang_seed456.pdf
+│  │  │      heatmap_glmer_beta_huang_seed456_01.png
+│  │  │      heatmap_glmer_beta_wang_small_seed123.pdf
+│  │  │      heatmap_glmer_beta_wang_small_seed123_01.png
+│  │  │      heatmap_glmer_beta_wang_small_seed42.pdf
+│  │  │      heatmap_glmer_beta_wang_small_seed42_01.png
+│  │  │      heatmap_glmer_beta_wang_small_seed456.pdf
+│  │  │      heatmap_glmer_beta_wang_small_seed456_01.png
+│  │  │      
+│  │  └─output
+│  │          huang_trials_seed123.csv
+│  │          huang_trials_seed42.csv
+│  │          huang_trials_seed456.csv
+│  │          sensitivity_glmer_results_twolayers_seed123.csv
+│  │          sensitivity_glmer_results_twolayers_seed42.csv
+│  │          sensitivity_glmer_results_twolayers_seed456.csv
+│  │          wang_small_trials_seed123.csv
+│  │          wang_small_trials_seed42.csv
+│  │          wang_small_trials_seed456.csv
+│  │          
+│  ├─glmer_sensitivity_twolayers_averaged10seeds
+│  │  │  01_extract_averaged_entropy.py
+│  │  │  02_sensitivity_glmer_averaged.R
+│  │  │  03_glmer_sensitivity_averaged_heatmap.py
+│  │  │  run_sensitivity_glmer_averaged.sh
+│  │  │  
+│  │  ├─heatmap
+│  │  │      heatmap_glmer_beta_rt_huang_averaged.pdf
+│  │  │      heatmap_glmer_beta_rt_wang_small_averaged.pdf
+│  │  │      heatmap_glmer_beta_top_huang_averaged.pdf
+│  │  │      heatmap_glmer_beta_top_wang_small_averaged.pdf
+│  │  │      
+│  │  └─output
+│  │          huang_trials_averaged.csv
+│  │          sensitivity_glmer_results_averaged.csv
+│  │          wang_small_trials_averaged.csv
+│  │          
+│  ├─glmer_sensitivity_twolayers_averaged3seeds
+│  │  │  01_extract_averaged_entropy.py
+│  │  │  02_sensitivity_glmer_averaged.R
+│  │  │  03_glmer_sensitivity_averaged_heatmap.py
+│  │  │  run_sensitivity_glmer_averaged.sh
+│  │  │  
+│  │  ├─heatmap
+│  │  │      combined_beta_effect_size_focused.png
+│  │  │      heatmap_glmer_beta_rt_huang_averaged.pdf
+│  │  │      heatmap_glmer_beta_rt_huang_averaged_01.png
+│  │  │      heatmap_glmer_beta_rt_wang_small_averaged.pdf
+│  │  │      heatmap_glmer_beta_rt_wang_small_averaged_01.png
+│  │  │      heatmap_glmer_beta_top_huang_averaged.pdf
+│  │  │      heatmap_glmer_beta_top_huang_averaged_01.png
+│  │  │      heatmap_glmer_beta_top_wang_small_averaged.pdf
+│  │  │      heatmap_glmer_beta_top_wang_small_averaged_01.png
+│  │  │      
+│  │  └─output
+│  │          huang_trials_averaged.csv
+│  │          sensitivity_glmer_results_averaged.csv
+│  │          wang_small_trials_averaged.csv
+│  │          
+│  ├─sensitivity_onelayer_random10
+│  │  │  01_extract_wang_1400.py
+│  │  │  02a_extract_entropy_wang1400_and_model_acc.py
+│  │  │  02b_merge_covariates_wang1400.py
+│  │  │  03_sensitivity_heatmaps.py
+│  │  │  04_averaged_partial_correlation_heatmap.py
+│  │  │  05_dotplot_optimal_cell.py
+│  │  │  
+│  │  ├─heatmap
+│  │  └─output
+│  │          delta_acc_all.csv
+│  │          dotplot_partial_corr_optimal_seeds.csv
+│  │          dotplot_partial_corr_optimal_seeds.pdf
+│  │          dotplot_partial_corr_optimal_seeds.png
+│  │          heatmap_partial_corr_latency_wang1400_averaged ACCbar.pdf
+│  │          heatmap_partial_corr_latency_wang1400_averaged.pdf
+│  │          heatmap_partial_corr_latency_wang1400_averaged.png
+│  │          optimal_parameters.csv
+│  │          wang_1400_characters.csv
+│  │          wang_1400_entropy_all.csv
+│  │          wang_1400_entropy_with_covariates.csv
+│  │          wang_1400_latency_distribution.png
+│  │          wang_1400_top_distribution.png
+│  │          
+│  ├─sensitivity_onelayer_random3
+│  │  │  01_extract_wang_1400.py
+│  │  │  02a_extract_entropy_wang1400_and_model_acc.py
+│  │  │  02b_merge_covariates_wang1400.py
+│  │  │  03_sensitivity_heatmaps.py
+│  │  │  04_averaged_partial_correlation_heatmap.py
+│  │  │  
+│  │  ├─heatmap
+│  │  │      heatmap_partial_corr_latency_wang1400_seed123.pdf
+│  │  │      heatmap_partial_corr_latency_wang1400_seed123_01.png
+│  │  │      heatmap_partial_corr_latency_wang1400_seed42.pdf
+│  │  │      heatmap_partial_corr_latency_wang1400_seed42_01.png
+│  │  │      heatmap_partial_corr_latency_wang1400_seed456.pdf
+│  │  │      heatmap_partial_corr_latency_wang1400_seed456_01.png
+│  │  │      heatmap_partial_corr_top_wang1400_seed123.pdf
+│  │  │      heatmap_partial_corr_top_wang1400_seed42.pdf
+│  │  │      heatmap_partial_corr_top_wang1400_seed456.pdf
+│  │  │      heatmap_simple_corr_latency_wang1400_seed123.pdf
+│  │  │      heatmap_simple_corr_latency_wang1400_seed42.pdf
+│  │  │      heatmap_simple_corr_latency_wang1400_seed456.pdf
+│  │  │      heatmap_simple_corr_top_wang1400_seed123.pdf
+│  │  │      heatmap_simple_corr_top_wang1400_seed42.pdf
+│  │  │      heatmap_simple_corr_top_wang1400_seed456.pdf
+│  │  │      
+│  │  └─output
+│  │          delta_acc_all.csv
+│  │          heatmap_partial_corr_latency_wang1400_averaged.pdf
+│  │          heatmap_partial_corr_latency_wang1400_averaged.png
+│  │          optimal_parameters.csv
+│  │          wang_1400_characters.csv
+│  │          wang_1400_entropy_all.csv
+│  │          wang_1400_entropy_with_covariates.csv
+│  │          wang_1400_latency_distribution.png
+│  │          wang_1400_top_distribution.png
+│  │          
+│  ├─sensitivity_onelayer_random7
+│  │  │  01_extract_wang_1400.py
+│  │  │  02a_extract_entropy_wang1400_and_model_acc.py
+│  │  │  02b_merge_covariates_wang1400.py
+│  │  │  03_sensitivity_heatmaps.py
+│  │  │  04_averaged_partial_correlation_heatmap.py
+│  │  │  
+│  │  ├─heatmap
+│  │  │      heatmap_partial_corr_latency_wang1400_seed200.pdf
+│  │  │      heatmap_partial_corr_latency_wang1400_seed314.pdf
+│  │  │      heatmap_partial_corr_latency_wang1400_seed555.pdf
+│  │  │      heatmap_partial_corr_latency_wang1400_seed7.pdf
+│  │  │      heatmap_partial_corr_latency_wang1400_seed789.pdf
+│  │  │      heatmap_partial_corr_latency_wang1400_seed88.pdf
+│  │  │      heatmap_partial_corr_latency_wang1400_seed999.pdf
+│  │  │      heatmap_partial_corr_top_wang1400_seed200.pdf
+│  │  │      heatmap_partial_corr_top_wang1400_seed314.pdf
+│  │  │      heatmap_partial_corr_top_wang1400_seed555.pdf
+│  │  │      heatmap_partial_corr_top_wang1400_seed7.pdf
+│  │  │      heatmap_partial_corr_top_wang1400_seed789.pdf
+│  │  │      heatmap_partial_corr_top_wang1400_seed88.pdf
+│  │  │      heatmap_partial_corr_top_wang1400_seed999.pdf
+│  │  │      heatmap_simple_corr_latency_wang1400_seed200.pdf
+│  │  │      heatmap_simple_corr_latency_wang1400_seed314.pdf
+│  │  │      heatmap_simple_corr_latency_wang1400_seed555.pdf
+│  │  │      heatmap_simple_corr_latency_wang1400_seed7.pdf
+│  │  │      heatmap_simple_corr_latency_wang1400_seed789.pdf
+│  │  │      heatmap_simple_corr_latency_wang1400_seed88.pdf
+│  │  │      heatmap_simple_corr_latency_wang1400_seed999.pdf
+│  │  │      heatmap_simple_corr_top_wang1400_seed200.pdf
+│  │  │      heatmap_simple_corr_top_wang1400_seed314.pdf
+│  │  │      heatmap_simple_corr_top_wang1400_seed555.pdf
+│  │  │      heatmap_simple_corr_top_wang1400_seed7.pdf
+│  │  │      heatmap_simple_corr_top_wang1400_seed789.pdf
+│  │  │      heatmap_simple_corr_top_wang1400_seed88.pdf
+│  │  │      heatmap_simple_corr_top_wang1400_seed999.pdf
+│  │  │      
+│  │  └─output
+│  │          delta_acc_all.csv
+│  │          heatmap_partial_corr_latency_wang1400_averaged.pdf
+│  │          heatmap_partial_corr_latency_wang1400_averaged.png
+│  │          optimal_parameters.csv
+│  │          wang_1400_characters.csv
+│  │          wang_1400_entropy_all.csv
+│  │          wang_1400_entropy_with_covariates.csv
+│  │          wang_1400_latency_distribution.png
+│  │          wang_1400_top_distribution.png
+│  │          
+│  ├─sensitivity_twolayers_random10
+│  │  │  01_extract_wang_1400.py
+│  │  │  02a_extract_entropy_wang1400_and_model_acc.py
+│  │  │  02b_merge_covariates_wang1400.py
+│  │  │  03_sensitivity_heatmaps.py
+│  │  │  04_averaged_partial_correlation_heatmap.py
+│  │  │  05_dotplot_optimal_cell.py
+│  │  │  
+│  │  ├─heatmap
+│  │  └─output
+│  │          delta_acc_all.csv
+│  │          dotplot_partial_corr_optimal_seeds.csv
+│  │          dotplot_partial_corr_optimal_seeds.pdf
+│  │          dotplot_partial_corr_optimal_seeds.png
+│  │          heatmap_partial_corr_latency_wang1400_averaged ACCbar.pdf
+│  │          heatmap_partial_corr_latency_wang1400_averaged.pdf
+│  │          heatmap_partial_corr_latency_wang1400_averaged.png
+│  │          optimal_parameters.csv
+│  │          wang_1400_characters.csv
+│  │          wang_1400_entropy_all.csv
+│  │          wang_1400_entropy_with_covariates.csv
+│  │          wang_1400_latency_distribution.png
+│  │          wang_1400_top_distribution.png
+│  │          
+│  ├─sensitivity_twolayers_random3
+│  │  │  01_extract_wang_1400.py
+│  │  │  02a_extract_entropy_wang1400_and_model_acc.py
+│  │  │  02b_merge_covariates_wang1400.py
+│  │  │  03_sensitivity_heatmaps.py
+│  │  │  04_averaged_partial_correlation_heatmap.py
+│  │  │  
+│  │  ├─heatmap
+│  │  │      heatmap_partial_corr_latency_wang1400_seed123.pdf
+│  │  │      heatmap_partial_corr_latency_wang1400_seed123_01.png
+│  │  │      heatmap_partial_corr_latency_wang1400_seed42.pdf
+│  │  │      heatmap_partial_corr_latency_wang1400_seed42_01.png
+│  │  │      heatmap_partial_corr_latency_wang1400_seed456.pdf
+│  │  │      heatmap_partial_corr_latency_wang1400_seed456_01.png
+│  │  │      heatmap_partial_corr_top_wang1400_seed123.pdf
+│  │  │      heatmap_partial_corr_top_wang1400_seed42.pdf
+│  │  │      heatmap_partial_corr_top_wang1400_seed456.pdf
+│  │  │      heatmap_simple_corr_latency_wang1400_seed123.pdf
+│  │  │      heatmap_simple_corr_latency_wang1400_seed42.pdf
+│  │  │      heatmap_simple_corr_latency_wang1400_seed456.pdf
+│  │  │      heatmap_simple_corr_top_wang1400_seed123.pdf
+│  │  │      heatmap_simple_corr_top_wang1400_seed42.pdf
+│  │  │      heatmap_simple_corr_top_wang1400_seed456.pdf
+│  │  │      
+│  │  └─output
+│  │          delta_acc_all.csv
+│  │          heatmap_partial_corr_latency_wang1400_averaged.pdf
+│  │          heatmap_partial_corr_latency_wang1400_averaged.png
+│  │          optimal_parameters.csv
+│  │          wang_1400_characters.csv
+│  │          wang_1400_entropy_all.csv
+│  │          wang_1400_entropy_with_covariates.csv
+│  │          wang_1400_latency_distribution.png
+│  │          wang_1400_top_distribution.png
+│  │          
+│  └─sensitivity_twolayers_random7
+│      │  01_extract_wang_1400.py
+│      │  02a_extract_entropy_wang1400_and_model_acc.py
+│      │  02b_merge_covariates_wang1400.py
+│      │  03_sensitivity_heatmaps.py
+│      │  04_averaged_partial_correlation_heatmap.py
+│      │  
+│      ├─heatmap
+│      │      heatmap_partial_corr_latency_wang1400_seed200.pdf
+│      │      heatmap_partial_corr_latency_wang1400_seed314.pdf
+│      │      heatmap_partial_corr_latency_wang1400_seed555.pdf
+│      │      heatmap_partial_corr_latency_wang1400_seed7.pdf
+│      │      heatmap_partial_corr_latency_wang1400_seed789.pdf
+│      │      heatmap_partial_corr_latency_wang1400_seed88.pdf
+│      │      heatmap_partial_corr_latency_wang1400_seed999.pdf
+│      │      heatmap_partial_corr_top_wang1400_seed200.pdf
+│      │      heatmap_partial_corr_top_wang1400_seed314.pdf
+│      │      heatmap_partial_corr_top_wang1400_seed555.pdf
+│      │      heatmap_partial_corr_top_wang1400_seed7.pdf
+│      │      heatmap_partial_corr_top_wang1400_seed789.pdf
+│      │      heatmap_partial_corr_top_wang1400_seed88.pdf
+│      │      heatmap_partial_corr_top_wang1400_seed999.pdf
+│      │      heatmap_simple_corr_latency_wang1400_seed200.pdf
+│      │      heatmap_simple_corr_latency_wang1400_seed314.pdf
+│      │      heatmap_simple_corr_latency_wang1400_seed555.pdf
+│      │      heatmap_simple_corr_latency_wang1400_seed7.pdf
+│      │      heatmap_simple_corr_latency_wang1400_seed789.pdf
+│      │      heatmap_simple_corr_latency_wang1400_seed88.pdf
+│      │      heatmap_simple_corr_latency_wang1400_seed999.pdf
+│      │      heatmap_simple_corr_top_wang1400_seed200.pdf
+│      │      heatmap_simple_corr_top_wang1400_seed314.pdf
+│      │      heatmap_simple_corr_top_wang1400_seed555.pdf
+│      │      heatmap_simple_corr_top_wang1400_seed7.pdf
+│      │      heatmap_simple_corr_top_wang1400_seed789.pdf
+│      │      heatmap_simple_corr_top_wang1400_seed88.pdf
+│      │      heatmap_simple_corr_top_wang1400_seed999.pdf
+│      │      
+│      └─output
+│              delta_acc_all.csv
+│              heatmap_partial_corr_latency_wang1400_averaged.pdf
+│              heatmap_partial_corr_latency_wang1400_averaged.png
+│              optimal_parameters.csv
+│              wang_1400_characters.csv
+│              wang_1400_entropy_all.csv
+│              wang_1400_entropy_with_covariates.csv
+│              wang_1400_latency_distribution.png
+│              wang_1400_top_distribution.png
+│              
+├─data
+│  ├─ablation
+│  │      full_hidden22_ep11.csv
+│  │      meaning_hidden22_ep11.csv
+│  │      sound_hidden22_ep11.csv
+│  │      
+│  ├─embeddings
+│  │      word_meaning_embeddings.pt
+│  │      word_pinyin_embeddings.pt
+│  │      
+│  ├─processed
+│  │      huang_trials.csv
+│  │      huang_trials_with_entropy.csv
+│  │      huang_trials_with_entropy_crowdedness.csv
+│  │      tokens_CLD.csv
+│  │      tokens_CLD_clean.csv
+│  │      type_frequency.csv
+│  │      wang_full_trials.csv
+│  │      wang_full_trials_with_entropy.csv
+│  │      wang_full_trials_with_entropy_crowdedness.csv
+│  │      wang_small_trials.csv
+│  │      wang_small_trials_with_entropy.csv
+│  │      wang_small_trials_with_entropy_crowdedness.csv
+│  │      word_centric_dict.json
+│  │      
+│  └─raw
+│      │  README.md
+│      │  
+│      ├─CLD_chineselexicaldatabase
+│      │      chineselexicaldatabase2.1.csv
+│      │      chineselexicaldatabase2.1.txt
+│      │      
+│      ├─huang2021
+│      │      huanglxwc_tip_of_pen.txt
+│      │      huanglxwc_tip_of_pen.xlsx
+│      │      huanglxwc_tip_of_pen_partial_recall.xlsx
+│      │      huang_tip_of_pen_character-id.xlsx
+│      │      README.md
+│      │      
+│      ├─SUBTLEX-CH
+│      │      SUBTLEX-CH-CHR.xlsx
+│      │      SUBTLEX-CH-WF.xlsx
+│      │      
+│      └─wang2020
+│              1.Latency & Duration & ACC.xlsx
+│              11.Context Word Familiarity.xlsx
+│              2.SUBTLEX-CH-CHR & SUBTLEX-CH-WF.xlsx
+│              3.Age of Acquisition.xlsx
+│              6.Phonogram & Sound Radical Order.xlsx
+│              7.Spelling Regularity.xlsx
+│              9.Number of Strokes & Number of Radical.xlsx
+│              Database.xlsx
+│              
+├─for_reviewers
+│      potential_questions_from_reviewer.md
+│      
+├─literature_review
+│  │  computational model in Chinese.md
+│  │  Computational Models of Chinese Word an...on_ A Research Survey and Gap Analysis.pdf
+│  │  first_distributed_models_four_exemplars.html
+│  │  framing_note.md
+│  │  framing_note_update_claude_0506.md
+│  │  中文单字口语与书写产生的计算模型现状_gpt.pdf
+│  │  
+│  └─literature_review_LLMs
+│          claude_literature_review.md
+│          Computational Models Predicting Human L... Gaps for Chinese Handwriting Research claude.pdf
+│          literature_review_prompt.md
+│          LLMs and Neural Models Predicting Language Production Behavioral Data from perplexity.pdf
+│          note.md
+│          
+├─manuscript
+│  │  Manuscript_revision_guide_20260601-claude.md
+│  │  
+│  ├─figures
+│  │  │  .Rhistory
+│  │  │  fig_entropy_correlation_v2.pdf
+│  │  │  fig_entropy_correlation_v2.R
+│  │  │  
+│  │  └─ppt
+│  │          figures_in_manuscript.pptx
+│  │          fig_crowdedness.pdf
+│  │          fig_crowdedness.pptx
+│  │          fig_error.pdf
+│  │          fig_error.pptx
+│  │          fig_model_summary.pdf
+│  │          fig_orthoNet_architecture.pdf
+│  │          fig_panelA.pdf
+│  │          fig_panelA.pptx
+│  │          fig_panelB.pdf
+│  │          fig_panelB.pptx
+│  │          
+│  └─tables
+│          .Rhistory
+│          tab_ablation_aic.R
+│          tab_ablation_aic.tex
+│          tab_crowdedness.R
+│          tab_crowdedness.tex
+│          tab_error_analysis.R
+│          tab_error_analysis.tex
+│          tab_error_analysis_compare_rest.R
+│          tab_error_analysis_compare_rest.tex
+│          tab_mixed_effects_entropy.tex
+│          tab_mixed_effect_entropy.R
+│          
+├─models
+│  ├─ablation_10-random-seeds
+│  │  ├─checkpoint
+│  │  │      evaluation_CLD_meaning_hidden22_seed123.csv
+│  │  │      evaluation_CLD_meaning_hidden22_seed200.csv
+│  │  │      evaluation_CLD_meaning_hidden22_seed314.csv
+│  │  │      evaluation_CLD_meaning_hidden22_seed42.csv
+│  │  │      evaluation_CLD_meaning_hidden22_seed456.csv
+│  │  │      evaluation_CLD_meaning_hidden22_seed555.csv
+│  │  │      evaluation_CLD_meaning_hidden22_seed7.csv
+│  │  │      evaluation_CLD_meaning_hidden22_seed789.csv
+│  │  │      evaluation_CLD_meaning_hidden22_seed88.csv
+│  │  │      evaluation_CLD_meaning_hidden22_seed999.csv
+│  │  │      evaluation_CLD_sound_hidden22_seed123.csv
+│  │  │      evaluation_CLD_sound_hidden22_seed200.csv
+│  │  │      evaluation_CLD_sound_hidden22_seed314.csv
+│  │  │      evaluation_CLD_sound_hidden22_seed42.csv
+│  │  │      evaluation_CLD_sound_hidden22_seed456.csv
+│  │  │      evaluation_CLD_sound_hidden22_seed555.csv
+│  │  │      evaluation_CLD_sound_hidden22_seed7.csv
+│  │  │      evaluation_CLD_sound_hidden22_seed789.csv
+│  │  │      evaluation_CLD_sound_hidden22_seed88.csv
+│  │  │      evaluation_CLD_sound_hidden22_seed999.csv
+│  │  │      
+│  │  ├─evaluation
+│  │  │      evaluate_ablation.py
+│  │  │      eval_ablation_all.sh
+│  │  │      
+│  │  └─training
+│  │          submit_ablation.sh
+│  │          train_ablation.py
+│  │          
+│  ├─onelayer_10-random-seeds
+│  │  └─checkpoint
+│  │          evaluation_CLD_onelayer_hidden10_seed123.csv
+│  │          evaluation_CLD_onelayer_hidden10_seed200.csv
+│  │          evaluation_CLD_onelayer_hidden10_seed314.csv
+│  │          evaluation_CLD_onelayer_hidden10_seed42.csv
+│  │          evaluation_CLD_onelayer_hidden10_seed456.csv
+│  │          evaluation_CLD_onelayer_hidden10_seed555.csv
+│  │          evaluation_CLD_onelayer_hidden10_seed7.csv
+│  │          evaluation_CLD_onelayer_hidden10_seed789.csv
+│  │          evaluation_CLD_onelayer_hidden10_seed88.csv
+│  │          evaluation_CLD_onelayer_hidden10_seed999.csv
+│  │          evaluation_CLD_onelayer_hidden128_seed123.csv
+│  │          evaluation_CLD_onelayer_hidden128_seed200.csv
+│  │          evaluation_CLD_onelayer_hidden128_seed314.csv
+│  │          evaluation_CLD_onelayer_hidden128_seed42.csv
+│  │          evaluation_CLD_onelayer_hidden128_seed456.csv
+│  │          evaluation_CLD_onelayer_hidden128_seed555.csv
+│  │          evaluation_CLD_onelayer_hidden128_seed7.csv
+│  │          evaluation_CLD_onelayer_hidden128_seed789.csv
+│  │          evaluation_CLD_onelayer_hidden128_seed88.csv
+│  │          evaluation_CLD_onelayer_hidden128_seed999.csv
+│  │          evaluation_CLD_onelayer_hidden12_seed123.csv
+│  │          evaluation_CLD_onelayer_hidden12_seed200.csv
+│  │          evaluation_CLD_onelayer_hidden12_seed314.csv
+│  │          evaluation_CLD_onelayer_hidden12_seed42.csv
+│  │          evaluation_CLD_onelayer_hidden12_seed456.csv
+│  │          evaluation_CLD_onelayer_hidden12_seed555.csv
+│  │          evaluation_CLD_onelayer_hidden12_seed7.csv
+│  │          evaluation_CLD_onelayer_hidden12_seed789.csv
+│  │          evaluation_CLD_onelayer_hidden12_seed88.csv
+│  │          evaluation_CLD_onelayer_hidden12_seed999.csv
+│  │          evaluation_CLD_onelayer_hidden14_seed123.csv
+│  │          evaluation_CLD_onelayer_hidden14_seed200.csv
+│  │          evaluation_CLD_onelayer_hidden14_seed314.csv
+│  │          evaluation_CLD_onelayer_hidden14_seed42.csv
+│  │          evaluation_CLD_onelayer_hidden14_seed456.csv
+│  │          evaluation_CLD_onelayer_hidden14_seed555.csv
+│  │          evaluation_CLD_onelayer_hidden14_seed7.csv
+│  │          evaluation_CLD_onelayer_hidden14_seed789.csv
+│  │          evaluation_CLD_onelayer_hidden14_seed88.csv
+│  │          evaluation_CLD_onelayer_hidden14_seed999.csv
+│  │          evaluation_CLD_onelayer_hidden16_seed123.csv
+│  │          evaluation_CLD_onelayer_hidden16_seed200.csv
+│  │          evaluation_CLD_onelayer_hidden16_seed314.csv
+│  │          evaluation_CLD_onelayer_hidden16_seed42.csv
+│  │          evaluation_CLD_onelayer_hidden16_seed456.csv
+│  │          evaluation_CLD_onelayer_hidden16_seed555.csv
+│  │          evaluation_CLD_onelayer_hidden16_seed7.csv
+│  │          evaluation_CLD_onelayer_hidden16_seed789.csv
+│  │          evaluation_CLD_onelayer_hidden16_seed88.csv
+│  │          evaluation_CLD_onelayer_hidden16_seed999.csv
+│  │          evaluation_CLD_onelayer_hidden20_seed123.csv
+│  │          evaluation_CLD_onelayer_hidden20_seed200.csv
+│  │          evaluation_CLD_onelayer_hidden20_seed314.csv
+│  │          evaluation_CLD_onelayer_hidden20_seed42.csv
+│  │          evaluation_CLD_onelayer_hidden20_seed456.csv
+│  │          evaluation_CLD_onelayer_hidden20_seed555.csv
+│  │          evaluation_CLD_onelayer_hidden20_seed7.csv
+│  │          evaluation_CLD_onelayer_hidden20_seed789.csv
+│  │          evaluation_CLD_onelayer_hidden20_seed88.csv
+│  │          evaluation_CLD_onelayer_hidden20_seed999.csv
+│  │          evaluation_CLD_onelayer_hidden22_seed123.csv
+│  │          evaluation_CLD_onelayer_hidden22_seed200.csv
+│  │          evaluation_CLD_onelayer_hidden22_seed314.csv
+│  │          evaluation_CLD_onelayer_hidden22_seed42.csv
+│  │          evaluation_CLD_onelayer_hidden22_seed456.csv
+│  │          evaluation_CLD_onelayer_hidden22_seed555.csv
+│  │          evaluation_CLD_onelayer_hidden22_seed7.csv
+│  │          evaluation_CLD_onelayer_hidden22_seed789.csv
+│  │          evaluation_CLD_onelayer_hidden22_seed88.csv
+│  │          evaluation_CLD_onelayer_hidden22_seed999.csv
+│  │          evaluation_CLD_onelayer_hidden24_seed123.csv
+│  │          evaluation_CLD_onelayer_hidden24_seed200.csv
+│  │          evaluation_CLD_onelayer_hidden24_seed314.csv
+│  │          evaluation_CLD_onelayer_hidden24_seed42.csv
+│  │          evaluation_CLD_onelayer_hidden24_seed456.csv
+│  │          evaluation_CLD_onelayer_hidden24_seed555.csv
+│  │          evaluation_CLD_onelayer_hidden24_seed7.csv
+│  │          evaluation_CLD_onelayer_hidden24_seed789.csv
+│  │          evaluation_CLD_onelayer_hidden24_seed88.csv
+│  │          evaluation_CLD_onelayer_hidden24_seed999.csv
+│  │          evaluation_CLD_onelayer_hidden256_seed123.csv
+│  │          evaluation_CLD_onelayer_hidden256_seed200.csv
+│  │          evaluation_CLD_onelayer_hidden256_seed314.csv
+│  │          evaluation_CLD_onelayer_hidden256_seed42.csv
+│  │          evaluation_CLD_onelayer_hidden256_seed456.csv
+│  │          evaluation_CLD_onelayer_hidden256_seed555.csv
+│  │          evaluation_CLD_onelayer_hidden256_seed7.csv
+│  │          evaluation_CLD_onelayer_hidden256_seed789.csv
+│  │          evaluation_CLD_onelayer_hidden256_seed88.csv
+│  │          evaluation_CLD_onelayer_hidden256_seed999.csv
+│  │          evaluation_CLD_onelayer_hidden26_seed123.csv
+│  │          evaluation_CLD_onelayer_hidden26_seed200.csv
+│  │          evaluation_CLD_onelayer_hidden26_seed314.csv
+│  │          evaluation_CLD_onelayer_hidden26_seed42.csv
+│  │          evaluation_CLD_onelayer_hidden26_seed456.csv
+│  │          evaluation_CLD_onelayer_hidden26_seed555.csv
+│  │          evaluation_CLD_onelayer_hidden26_seed7.csv
+│  │          evaluation_CLD_onelayer_hidden26_seed789.csv
+│  │          evaluation_CLD_onelayer_hidden26_seed88.csv
+│  │          evaluation_CLD_onelayer_hidden26_seed999.csv
+│  │          evaluation_CLD_onelayer_hidden28_seed123.csv
+│  │          evaluation_CLD_onelayer_hidden28_seed200.csv
+│  │          evaluation_CLD_onelayer_hidden28_seed314.csv
+│  │          evaluation_CLD_onelayer_hidden28_seed42.csv
+│  │          evaluation_CLD_onelayer_hidden28_seed456.csv
+│  │          evaluation_CLD_onelayer_hidden28_seed555.csv
+│  │          evaluation_CLD_onelayer_hidden28_seed7.csv
+│  │          evaluation_CLD_onelayer_hidden28_seed789.csv
+│  │          evaluation_CLD_onelayer_hidden28_seed88.csv
+│  │          evaluation_CLD_onelayer_hidden28_seed999.csv
+│  │          evaluation_CLD_onelayer_hidden32_seed123.csv
+│  │          evaluation_CLD_onelayer_hidden32_seed200.csv
+│  │          evaluation_CLD_onelayer_hidden32_seed314.csv
+│  │          evaluation_CLD_onelayer_hidden32_seed42.csv
+│  │          evaluation_CLD_onelayer_hidden32_seed456.csv
+│  │          evaluation_CLD_onelayer_hidden32_seed555.csv
+│  │          evaluation_CLD_onelayer_hidden32_seed7.csv
+│  │          evaluation_CLD_onelayer_hidden32_seed789.csv
+│  │          evaluation_CLD_onelayer_hidden32_seed88.csv
+│  │          evaluation_CLD_onelayer_hidden32_seed999.csv
+│  │          evaluation_CLD_onelayer_hidden4_seed123.csv
+│  │          evaluation_CLD_onelayer_hidden4_seed200.csv
+│  │          evaluation_CLD_onelayer_hidden4_seed314.csv
+│  │          evaluation_CLD_onelayer_hidden4_seed42.csv
+│  │          evaluation_CLD_onelayer_hidden4_seed456.csv
+│  │          evaluation_CLD_onelayer_hidden4_seed555.csv
+│  │          evaluation_CLD_onelayer_hidden4_seed7.csv
+│  │          evaluation_CLD_onelayer_hidden4_seed789.csv
+│  │          evaluation_CLD_onelayer_hidden4_seed88.csv
+│  │          evaluation_CLD_onelayer_hidden4_seed999.csv
+│  │          evaluation_CLD_onelayer_hidden64_seed123.csv
+│  │          evaluation_CLD_onelayer_hidden64_seed200.csv
+│  │          evaluation_CLD_onelayer_hidden64_seed314.csv
+│  │          evaluation_CLD_onelayer_hidden64_seed42.csv
+│  │          evaluation_CLD_onelayer_hidden64_seed456.csv
+│  │          evaluation_CLD_onelayer_hidden64_seed555.csv
+│  │          evaluation_CLD_onelayer_hidden64_seed7.csv
+│  │          evaluation_CLD_onelayer_hidden64_seed789.csv
+│  │          evaluation_CLD_onelayer_hidden64_seed88.csv
+│  │          evaluation_CLD_onelayer_hidden64_seed999.csv
+│  │          evaluation_CLD_onelayer_hidden8_seed123.csv
+│  │          evaluation_CLD_onelayer_hidden8_seed200.csv
+│  │          evaluation_CLD_onelayer_hidden8_seed314.csv
+│  │          evaluation_CLD_onelayer_hidden8_seed42.csv
+│  │          evaluation_CLD_onelayer_hidden8_seed456.csv
+│  │          evaluation_CLD_onelayer_hidden8_seed555.csv
+│  │          evaluation_CLD_onelayer_hidden8_seed7.csv
+│  │          evaluation_CLD_onelayer_hidden8_seed789.csv
+│  │          evaluation_CLD_onelayer_hidden8_seed88.csv
+│  │          evaluation_CLD_onelayer_hidden8_seed999.csv
+│  │          
+│  ├─onelayer_3-random-seeds
+│  │  ├─checkpoint
+│  │  │      evaluation_CLD_onelayer_hidden10_seed123.csv
+│  │  │      evaluation_CLD_onelayer_hidden10_seed42.csv
+│  │  │      evaluation_CLD_onelayer_hidden10_seed456.csv
+│  │  │      evaluation_CLD_onelayer_hidden128_seed123.csv
+│  │  │      evaluation_CLD_onelayer_hidden128_seed42.csv
+│  │  │      evaluation_CLD_onelayer_hidden128_seed456.csv
+│  │  │      evaluation_CLD_onelayer_hidden12_seed123.csv
+│  │  │      evaluation_CLD_onelayer_hidden12_seed42.csv
+│  │  │      evaluation_CLD_onelayer_hidden12_seed456.csv
+│  │  │      evaluation_CLD_onelayer_hidden14_seed123.csv
+│  │  │      evaluation_CLD_onelayer_hidden14_seed42.csv
+│  │  │      evaluation_CLD_onelayer_hidden14_seed456.csv
+│  │  │      evaluation_CLD_onelayer_hidden16_seed123.csv
+│  │  │      evaluation_CLD_onelayer_hidden16_seed42.csv
+│  │  │      evaluation_CLD_onelayer_hidden16_seed456.csv
+│  │  │      evaluation_CLD_onelayer_hidden20_seed123.csv
+│  │  │      evaluation_CLD_onelayer_hidden20_seed42.csv
+│  │  │      evaluation_CLD_onelayer_hidden20_seed456.csv
+│  │  │      evaluation_CLD_onelayer_hidden22_seed123.csv
+│  │  │      evaluation_CLD_onelayer_hidden22_seed42.csv
+│  │  │      evaluation_CLD_onelayer_hidden22_seed456.csv
+│  │  │      evaluation_CLD_onelayer_hidden24_seed123.csv
+│  │  │      evaluation_CLD_onelayer_hidden24_seed42.csv
+│  │  │      evaluation_CLD_onelayer_hidden24_seed456.csv
+│  │  │      evaluation_CLD_onelayer_hidden256_seed123.csv
+│  │  │      evaluation_CLD_onelayer_hidden256_seed42.csv
+│  │  │      evaluation_CLD_onelayer_hidden256_seed456.csv
+│  │  │      evaluation_CLD_onelayer_hidden26_seed123.csv
+│  │  │      evaluation_CLD_onelayer_hidden26_seed42.csv
+│  │  │      evaluation_CLD_onelayer_hidden26_seed456.csv
+│  │  │      evaluation_CLD_onelayer_hidden28_seed123.csv
+│  │  │      evaluation_CLD_onelayer_hidden28_seed42.csv
+│  │  │      evaluation_CLD_onelayer_hidden28_seed456.csv
+│  │  │      evaluation_CLD_onelayer_hidden32_seed123.csv
+│  │  │      evaluation_CLD_onelayer_hidden32_seed42.csv
+│  │  │      evaluation_CLD_onelayer_hidden32_seed456.csv
+│  │  │      evaluation_CLD_onelayer_hidden4_seed123.csv
+│  │  │      evaluation_CLD_onelayer_hidden4_seed42.csv
+│  │  │      evaluation_CLD_onelayer_hidden4_seed456.csv
+│  │  │      evaluation_CLD_onelayer_hidden64_seed123.csv
+│  │  │      evaluation_CLD_onelayer_hidden64_seed42.csv
+│  │  │      evaluation_CLD_onelayer_hidden64_seed456.csv
+│  │  │      evaluation_CLD_onelayer_hidden8_seed123.csv
+│  │  │      evaluation_CLD_onelayer_hidden8_seed42.csv
+│  │  │      evaluation_CLD_onelayer_hidden8_seed456.csv
+│  │  │      
+│  │  ├─evaluation
+│  │  │      evaluate_onelayer.py
+│  │  │      eval_onelayer_all.sh
+│  │  │      
+│  │  └─training
+│  │          train_onelayer.py
+│  │          train_onelayer_all.sh
+│  │          
+│  ├─onelayer_7-random-seeds
+│  │  ├─checkpoint
+│  │  │      evaluation_CLD_onelayer_hidden10_seed200.csv
+│  │  │      evaluation_CLD_onelayer_hidden10_seed314.csv
+│  │  │      evaluation_CLD_onelayer_hidden10_seed555.csv
+│  │  │      evaluation_CLD_onelayer_hidden10_seed7.csv
+│  │  │      evaluation_CLD_onelayer_hidden10_seed789.csv
+│  │  │      evaluation_CLD_onelayer_hidden10_seed88.csv
+│  │  │      evaluation_CLD_onelayer_hidden10_seed999.csv
+│  │  │      evaluation_CLD_onelayer_hidden128_seed200.csv
+│  │  │      evaluation_CLD_onelayer_hidden128_seed314.csv
+│  │  │      evaluation_CLD_onelayer_hidden128_seed555.csv
+│  │  │      evaluation_CLD_onelayer_hidden128_seed7.csv
+│  │  │      evaluation_CLD_onelayer_hidden128_seed789.csv
+│  │  │      evaluation_CLD_onelayer_hidden128_seed88.csv
+│  │  │      evaluation_CLD_onelayer_hidden128_seed999.csv
+│  │  │      evaluation_CLD_onelayer_hidden12_seed200.csv
+│  │  │      evaluation_CLD_onelayer_hidden12_seed314.csv
+│  │  │      evaluation_CLD_onelayer_hidden12_seed555.csv
+│  │  │      evaluation_CLD_onelayer_hidden12_seed7.csv
+│  │  │      evaluation_CLD_onelayer_hidden12_seed789.csv
+│  │  │      evaluation_CLD_onelayer_hidden12_seed88.csv
+│  │  │      evaluation_CLD_onelayer_hidden12_seed999.csv
+│  │  │      evaluation_CLD_onelayer_hidden14_seed200.csv
+│  │  │      evaluation_CLD_onelayer_hidden14_seed314.csv
+│  │  │      evaluation_CLD_onelayer_hidden14_seed555.csv
+│  │  │      evaluation_CLD_onelayer_hidden14_seed7.csv
+│  │  │      evaluation_CLD_onelayer_hidden14_seed789.csv
+│  │  │      evaluation_CLD_onelayer_hidden14_seed88.csv
+│  │  │      evaluation_CLD_onelayer_hidden14_seed999.csv
+│  │  │      evaluation_CLD_onelayer_hidden16_seed200.csv
+│  │  │      evaluation_CLD_onelayer_hidden16_seed314.csv
+│  │  │      evaluation_CLD_onelayer_hidden16_seed555.csv
+│  │  │      evaluation_CLD_onelayer_hidden16_seed7.csv
+│  │  │      evaluation_CLD_onelayer_hidden16_seed789.csv
+│  │  │      evaluation_CLD_onelayer_hidden16_seed88.csv
+│  │  │      evaluation_CLD_onelayer_hidden16_seed999.csv
+│  │  │      evaluation_CLD_onelayer_hidden20_seed200.csv
+│  │  │      evaluation_CLD_onelayer_hidden20_seed314.csv
+│  │  │      evaluation_CLD_onelayer_hidden20_seed555.csv
+│  │  │      evaluation_CLD_onelayer_hidden20_seed7.csv
+│  │  │      evaluation_CLD_onelayer_hidden20_seed789.csv
+│  │  │      evaluation_CLD_onelayer_hidden20_seed88.csv
+│  │  │      evaluation_CLD_onelayer_hidden20_seed999.csv
+│  │  │      evaluation_CLD_onelayer_hidden22_seed200.csv
+│  │  │      evaluation_CLD_onelayer_hidden22_seed314.csv
+│  │  │      evaluation_CLD_onelayer_hidden22_seed555.csv
+│  │  │      evaluation_CLD_onelayer_hidden22_seed7.csv
+│  │  │      evaluation_CLD_onelayer_hidden22_seed789.csv
+│  │  │      evaluation_CLD_onelayer_hidden22_seed88.csv
+│  │  │      evaluation_CLD_onelayer_hidden22_seed999.csv
+│  │  │      evaluation_CLD_onelayer_hidden24_seed200.csv
+│  │  │      evaluation_CLD_onelayer_hidden24_seed314.csv
+│  │  │      evaluation_CLD_onelayer_hidden24_seed555.csv
+│  │  │      evaluation_CLD_onelayer_hidden24_seed7.csv
+│  │  │      evaluation_CLD_onelayer_hidden24_seed789.csv
+│  │  │      evaluation_CLD_onelayer_hidden24_seed88.csv
+│  │  │      evaluation_CLD_onelayer_hidden24_seed999.csv
+│  │  │      evaluation_CLD_onelayer_hidden256_seed200.csv
+│  │  │      evaluation_CLD_onelayer_hidden256_seed314.csv
+│  │  │      evaluation_CLD_onelayer_hidden256_seed555.csv
+│  │  │      evaluation_CLD_onelayer_hidden256_seed7.csv
+│  │  │      evaluation_CLD_onelayer_hidden256_seed789.csv
+│  │  │      evaluation_CLD_onelayer_hidden256_seed88.csv
+│  │  │      evaluation_CLD_onelayer_hidden256_seed999.csv
+│  │  │      evaluation_CLD_onelayer_hidden26_seed200.csv
+│  │  │      evaluation_CLD_onelayer_hidden26_seed314.csv
+│  │  │      evaluation_CLD_onelayer_hidden26_seed555.csv
+│  │  │      evaluation_CLD_onelayer_hidden26_seed7.csv
+│  │  │      evaluation_CLD_onelayer_hidden26_seed789.csv
+│  │  │      evaluation_CLD_onelayer_hidden26_seed88.csv
+│  │  │      evaluation_CLD_onelayer_hidden26_seed999.csv
+│  │  │      evaluation_CLD_onelayer_hidden28_seed200.csv
+│  │  │      evaluation_CLD_onelayer_hidden28_seed314.csv
+│  │  │      evaluation_CLD_onelayer_hidden28_seed555.csv
+│  │  │      evaluation_CLD_onelayer_hidden28_seed7.csv
+│  │  │      evaluation_CLD_onelayer_hidden28_seed789.csv
+│  │  │      evaluation_CLD_onelayer_hidden28_seed88.csv
+│  │  │      evaluation_CLD_onelayer_hidden28_seed999.csv
+│  │  │      evaluation_CLD_onelayer_hidden32_seed200.csv
+│  │  │      evaluation_CLD_onelayer_hidden32_seed314.csv
+│  │  │      evaluation_CLD_onelayer_hidden32_seed555.csv
+│  │  │      evaluation_CLD_onelayer_hidden32_seed7.csv
+│  │  │      evaluation_CLD_onelayer_hidden32_seed789.csv
+│  │  │      evaluation_CLD_onelayer_hidden32_seed88.csv
+│  │  │      evaluation_CLD_onelayer_hidden32_seed999.csv
+│  │  │      evaluation_CLD_onelayer_hidden4_seed200.csv
+│  │  │      evaluation_CLD_onelayer_hidden4_seed314.csv
+│  │  │      evaluation_CLD_onelayer_hidden4_seed555.csv
+│  │  │      evaluation_CLD_onelayer_hidden4_seed7.csv
+│  │  │      evaluation_CLD_onelayer_hidden4_seed789.csv
+│  │  │      evaluation_CLD_onelayer_hidden4_seed88.csv
+│  │  │      evaluation_CLD_onelayer_hidden4_seed999.csv
+│  │  │      evaluation_CLD_onelayer_hidden64_seed200.csv
+│  │  │      evaluation_CLD_onelayer_hidden64_seed314.csv
+│  │  │      evaluation_CLD_onelayer_hidden64_seed555.csv
+│  │  │      evaluation_CLD_onelayer_hidden64_seed7.csv
+│  │  │      evaluation_CLD_onelayer_hidden64_seed789.csv
+│  │  │      evaluation_CLD_onelayer_hidden64_seed88.csv
+│  │  │      evaluation_CLD_onelayer_hidden64_seed999.csv
+│  │  │      evaluation_CLD_onelayer_hidden8_seed200.csv
+│  │  │      evaluation_CLD_onelayer_hidden8_seed314.csv
+│  │  │      evaluation_CLD_onelayer_hidden8_seed555.csv
+│  │  │      evaluation_CLD_onelayer_hidden8_seed7.csv
+│  │  │      evaluation_CLD_onelayer_hidden8_seed789.csv
+│  │  │      evaluation_CLD_onelayer_hidden8_seed88.csv
+│  │  │      evaluation_CLD_onelayer_hidden8_seed999.csv
+│  │  │      
+│  │  ├─evaluation
+│  │  │      evaluate_onelayer.py
+│  │  │      eval_onelayer_all.sh
+│  │  │      
+│  │  └─training
+│  │          train_onelayer.py
+│  │          train_onelayer_all.sh
+│  │          
+│  ├─twolayers_10-random-seeds
+│  │  └─checkpoint
+│  │          evaluation_CLD_twolayers_hidden10_seed123.csv
+│  │          evaluation_CLD_twolayers_hidden10_seed200.csv
+│  │          evaluation_CLD_twolayers_hidden10_seed314.csv
+│  │          evaluation_CLD_twolayers_hidden10_seed42.csv
+│  │          evaluation_CLD_twolayers_hidden10_seed456.csv
+│  │          evaluation_CLD_twolayers_hidden10_seed555.csv
+│  │          evaluation_CLD_twolayers_hidden10_seed7.csv
+│  │          evaluation_CLD_twolayers_hidden10_seed789.csv
+│  │          evaluation_CLD_twolayers_hidden10_seed88.csv
+│  │          evaluation_CLD_twolayers_hidden10_seed999.csv
+│  │          evaluation_CLD_twolayers_hidden128_seed123.csv
+│  │          evaluation_CLD_twolayers_hidden128_seed200.csv
+│  │          evaluation_CLD_twolayers_hidden128_seed314.csv
+│  │          evaluation_CLD_twolayers_hidden128_seed42.csv
+│  │          evaluation_CLD_twolayers_hidden128_seed456.csv
+│  │          evaluation_CLD_twolayers_hidden128_seed555.csv
+│  │          evaluation_CLD_twolayers_hidden128_seed7.csv
+│  │          evaluation_CLD_twolayers_hidden128_seed789.csv
+│  │          evaluation_CLD_twolayers_hidden128_seed88.csv
+│  │          evaluation_CLD_twolayers_hidden128_seed999.csv
+│  │          evaluation_CLD_twolayers_hidden12_seed123.csv
+│  │          evaluation_CLD_twolayers_hidden12_seed200.csv
+│  │          evaluation_CLD_twolayers_hidden12_seed314.csv
+│  │          evaluation_CLD_twolayers_hidden12_seed42.csv
+│  │          evaluation_CLD_twolayers_hidden12_seed456.csv
+│  │          evaluation_CLD_twolayers_hidden12_seed555.csv
+│  │          evaluation_CLD_twolayers_hidden12_seed7.csv
+│  │          evaluation_CLD_twolayers_hidden12_seed789.csv
+│  │          evaluation_CLD_twolayers_hidden12_seed88.csv
+│  │          evaluation_CLD_twolayers_hidden12_seed999.csv
+│  │          evaluation_CLD_twolayers_hidden14_seed123.csv
+│  │          evaluation_CLD_twolayers_hidden14_seed200.csv
+│  │          evaluation_CLD_twolayers_hidden14_seed314.csv
+│  │          evaluation_CLD_twolayers_hidden14_seed42.csv
+│  │          evaluation_CLD_twolayers_hidden14_seed456.csv
+│  │          evaluation_CLD_twolayers_hidden14_seed555.csv
+│  │          evaluation_CLD_twolayers_hidden14_seed7.csv
+│  │          evaluation_CLD_twolayers_hidden14_seed789.csv
+│  │          evaluation_CLD_twolayers_hidden14_seed88.csv
+│  │          evaluation_CLD_twolayers_hidden14_seed999.csv
+│  │          evaluation_CLD_twolayers_hidden16_seed123.csv
+│  │          evaluation_CLD_twolayers_hidden16_seed200.csv
+│  │          evaluation_CLD_twolayers_hidden16_seed314.csv
+│  │          evaluation_CLD_twolayers_hidden16_seed42.csv
+│  │          evaluation_CLD_twolayers_hidden16_seed456.csv
+│  │          evaluation_CLD_twolayers_hidden16_seed555.csv
+│  │          evaluation_CLD_twolayers_hidden16_seed7.csv
+│  │          evaluation_CLD_twolayers_hidden16_seed789.csv
+│  │          evaluation_CLD_twolayers_hidden16_seed88.csv
+│  │          evaluation_CLD_twolayers_hidden16_seed999.csv
+│  │          evaluation_CLD_twolayers_hidden20_seed123.csv
+│  │          evaluation_CLD_twolayers_hidden20_seed200.csv
+│  │          evaluation_CLD_twolayers_hidden20_seed314.csv
+│  │          evaluation_CLD_twolayers_hidden20_seed42.csv
+│  │          evaluation_CLD_twolayers_hidden20_seed456.csv
+│  │          evaluation_CLD_twolayers_hidden20_seed555.csv
+│  │          evaluation_CLD_twolayers_hidden20_seed7.csv
+│  │          evaluation_CLD_twolayers_hidden20_seed789.csv
+│  │          evaluation_CLD_twolayers_hidden20_seed88.csv
+│  │          evaluation_CLD_twolayers_hidden20_seed999.csv
+│  │          evaluation_CLD_twolayers_hidden22_seed123.csv
+│  │          evaluation_CLD_twolayers_hidden22_seed200.csv
+│  │          evaluation_CLD_twolayers_hidden22_seed314.csv
+│  │          evaluation_CLD_twolayers_hidden22_seed42.csv
+│  │          evaluation_CLD_twolayers_hidden22_seed456.csv
+│  │          evaluation_CLD_twolayers_hidden22_seed555.csv
+│  │          evaluation_CLD_twolayers_hidden22_seed7.csv
+│  │          evaluation_CLD_twolayers_hidden22_seed789.csv
+│  │          evaluation_CLD_twolayers_hidden22_seed88.csv
+│  │          evaluation_CLD_twolayers_hidden22_seed999.csv
+│  │          evaluation_CLD_twolayers_hidden24_seed123.csv
+│  │          evaluation_CLD_twolayers_hidden24_seed200.csv
+│  │          evaluation_CLD_twolayers_hidden24_seed314.csv
+│  │          evaluation_CLD_twolayers_hidden24_seed42.csv
+│  │          evaluation_CLD_twolayers_hidden24_seed456.csv
+│  │          evaluation_CLD_twolayers_hidden24_seed555.csv
+│  │          evaluation_CLD_twolayers_hidden24_seed7.csv
+│  │          evaluation_CLD_twolayers_hidden24_seed789.csv
+│  │          evaluation_CLD_twolayers_hidden24_seed88.csv
+│  │          evaluation_CLD_twolayers_hidden24_seed999.csv
+│  │          evaluation_CLD_twolayers_hidden256_seed123.csv
+│  │          evaluation_CLD_twolayers_hidden256_seed200.csv
+│  │          evaluation_CLD_twolayers_hidden256_seed314.csv
+│  │          evaluation_CLD_twolayers_hidden256_seed42.csv
+│  │          evaluation_CLD_twolayers_hidden256_seed456.csv
+│  │          evaluation_CLD_twolayers_hidden256_seed555.csv
+│  │          evaluation_CLD_twolayers_hidden256_seed7.csv
+│  │          evaluation_CLD_twolayers_hidden256_seed789.csv
+│  │          evaluation_CLD_twolayers_hidden256_seed88.csv
+│  │          evaluation_CLD_twolayers_hidden256_seed999.csv
+│  │          evaluation_CLD_twolayers_hidden26_seed123.csv
+│  │          evaluation_CLD_twolayers_hidden26_seed200.csv
+│  │          evaluation_CLD_twolayers_hidden26_seed314.csv
+│  │          evaluation_CLD_twolayers_hidden26_seed42.csv
+│  │          evaluation_CLD_twolayers_hidden26_seed456.csv
+│  │          evaluation_CLD_twolayers_hidden26_seed555.csv
+│  │          evaluation_CLD_twolayers_hidden26_seed7.csv
+│  │          evaluation_CLD_twolayers_hidden26_seed789.csv
+│  │          evaluation_CLD_twolayers_hidden26_seed88.csv
+│  │          evaluation_CLD_twolayers_hidden26_seed999.csv
+│  │          evaluation_CLD_twolayers_hidden28_seed123.csv
+│  │          evaluation_CLD_twolayers_hidden28_seed200.csv
+│  │          evaluation_CLD_twolayers_hidden28_seed314.csv
+│  │          evaluation_CLD_twolayers_hidden28_seed42.csv
+│  │          evaluation_CLD_twolayers_hidden28_seed456.csv
+│  │          evaluation_CLD_twolayers_hidden28_seed555.csv
+│  │          evaluation_CLD_twolayers_hidden28_seed7.csv
+│  │          evaluation_CLD_twolayers_hidden28_seed789.csv
+│  │          evaluation_CLD_twolayers_hidden28_seed88.csv
+│  │          evaluation_CLD_twolayers_hidden28_seed999.csv
+│  │          evaluation_CLD_twolayers_hidden32_seed123.csv
+│  │          evaluation_CLD_twolayers_hidden32_seed200.csv
+│  │          evaluation_CLD_twolayers_hidden32_seed314.csv
+│  │          evaluation_CLD_twolayers_hidden32_seed42.csv
+│  │          evaluation_CLD_twolayers_hidden32_seed456.csv
+│  │          evaluation_CLD_twolayers_hidden32_seed555.csv
+│  │          evaluation_CLD_twolayers_hidden32_seed7.csv
+│  │          evaluation_CLD_twolayers_hidden32_seed789.csv
+│  │          evaluation_CLD_twolayers_hidden32_seed88.csv
+│  │          evaluation_CLD_twolayers_hidden32_seed999.csv
+│  │          evaluation_CLD_twolayers_hidden4_seed123.csv
+│  │          evaluation_CLD_twolayers_hidden4_seed200.csv
+│  │          evaluation_CLD_twolayers_hidden4_seed314.csv
+│  │          evaluation_CLD_twolayers_hidden4_seed42.csv
+│  │          evaluation_CLD_twolayers_hidden4_seed456.csv
+│  │          evaluation_CLD_twolayers_hidden4_seed555.csv
+│  │          evaluation_CLD_twolayers_hidden4_seed7.csv
+│  │          evaluation_CLD_twolayers_hidden4_seed789.csv
+│  │          evaluation_CLD_twolayers_hidden4_seed88.csv
+│  │          evaluation_CLD_twolayers_hidden4_seed999.csv
+│  │          evaluation_CLD_twolayers_hidden64_seed123.csv
+│  │          evaluation_CLD_twolayers_hidden64_seed200.csv
+│  │          evaluation_CLD_twolayers_hidden64_seed314.csv
+│  │          evaluation_CLD_twolayers_hidden64_seed42.csv
+│  │          evaluation_CLD_twolayers_hidden64_seed456.csv
+│  │          evaluation_CLD_twolayers_hidden64_seed555.csv
+│  │          evaluation_CLD_twolayers_hidden64_seed7.csv
+│  │          evaluation_CLD_twolayers_hidden64_seed789.csv
+│  │          evaluation_CLD_twolayers_hidden64_seed88.csv
+│  │          evaluation_CLD_twolayers_hidden64_seed999.csv
+│  │          evaluation_CLD_twolayers_hidden8_seed123.csv
+│  │          evaluation_CLD_twolayers_hidden8_seed200.csv
+│  │          evaluation_CLD_twolayers_hidden8_seed314.csv
+│  │          evaluation_CLD_twolayers_hidden8_seed42.csv
+│  │          evaluation_CLD_twolayers_hidden8_seed456.csv
+│  │          evaluation_CLD_twolayers_hidden8_seed555.csv
+│  │          evaluation_CLD_twolayers_hidden8_seed7.csv
+│  │          evaluation_CLD_twolayers_hidden8_seed789.csv
+│  │          evaluation_CLD_twolayers_hidden8_seed88.csv
+│  │          evaluation_CLD_twolayers_hidden8_seed999.csv
+│  │          
+│  ├─twolayers_3-random-seeds
+│  │  ├─checkpoint
+│  │  │      evaluation_CLD_twolayers_hidden10_seed123.csv
+│  │  │      evaluation_CLD_twolayers_hidden10_seed42.csv
+│  │  │      evaluation_CLD_twolayers_hidden10_seed456.csv
+│  │  │      evaluation_CLD_twolayers_hidden128_seed123.csv
+│  │  │      evaluation_CLD_twolayers_hidden128_seed42.csv
+│  │  │      evaluation_CLD_twolayers_hidden128_seed456.csv
+│  │  │      evaluation_CLD_twolayers_hidden12_seed123.csv
+│  │  │      evaluation_CLD_twolayers_hidden12_seed42.csv
+│  │  │      evaluation_CLD_twolayers_hidden12_seed456.csv
+│  │  │      evaluation_CLD_twolayers_hidden14_seed123.csv
+│  │  │      evaluation_CLD_twolayers_hidden14_seed42.csv
+│  │  │      evaluation_CLD_twolayers_hidden14_seed456.csv
+│  │  │      evaluation_CLD_twolayers_hidden16_seed123.csv
+│  │  │      evaluation_CLD_twolayers_hidden16_seed42.csv
+│  │  │      evaluation_CLD_twolayers_hidden16_seed456.csv
+│  │  │      evaluation_CLD_twolayers_hidden20_seed123.csv
+│  │  │      evaluation_CLD_twolayers_hidden20_seed42.csv
+│  │  │      evaluation_CLD_twolayers_hidden20_seed456.csv
+│  │  │      evaluation_CLD_twolayers_hidden22_seed123.csv
+│  │  │      evaluation_CLD_twolayers_hidden22_seed42.csv
+│  │  │      evaluation_CLD_twolayers_hidden22_seed456.csv
+│  │  │      evaluation_CLD_twolayers_hidden24_seed123.csv
+│  │  │      evaluation_CLD_twolayers_hidden24_seed42.csv
+│  │  │      evaluation_CLD_twolayers_hidden24_seed456.csv
+│  │  │      evaluation_CLD_twolayers_hidden256_seed123.csv
+│  │  │      evaluation_CLD_twolayers_hidden256_seed42.csv
+│  │  │      evaluation_CLD_twolayers_hidden256_seed456.csv
+│  │  │      evaluation_CLD_twolayers_hidden26_seed123.csv
+│  │  │      evaluation_CLD_twolayers_hidden26_seed42.csv
+│  │  │      evaluation_CLD_twolayers_hidden26_seed456.csv
+│  │  │      evaluation_CLD_twolayers_hidden28_seed123.csv
+│  │  │      evaluation_CLD_twolayers_hidden28_seed42.csv
+│  │  │      evaluation_CLD_twolayers_hidden28_seed456.csv
+│  │  │      evaluation_CLD_twolayers_hidden32_seed123.csv
+│  │  │      evaluation_CLD_twolayers_hidden32_seed42.csv
+│  │  │      evaluation_CLD_twolayers_hidden32_seed456.csv
+│  │  │      evaluation_CLD_twolayers_hidden4_seed123.csv
+│  │  │      evaluation_CLD_twolayers_hidden4_seed42.csv
+│  │  │      evaluation_CLD_twolayers_hidden4_seed456.csv
+│  │  │      evaluation_CLD_twolayers_hidden64_seed123.csv
+│  │  │      evaluation_CLD_twolayers_hidden64_seed42.csv
+│  │  │      evaluation_CLD_twolayers_hidden64_seed456.csv
+│  │  │      evaluation_CLD_twolayers_hidden8_seed123.csv
+│  │  │      evaluation_CLD_twolayers_hidden8_seed42.csv
+│  │  │      evaluation_CLD_twolayers_hidden8_seed456.csv
+│  │  │      
+│  │  ├─evaluation
+│  │  │      evaluate_twolayers.py
+│  │  │      eval_twolayers_all.sh
+│  │  │      
+│  │  └─training
+│  │          train_twolayers.py
+│  │          train_twolayers_all.sh
+│  │          
+│  └─twolayers_7-random-seeds
+│      ├─checkpoint
+│      │      evaluation_CLD_twolayers_hidden10_seed200.csv
+│      │      evaluation_CLD_twolayers_hidden10_seed314.csv
+│      │      evaluation_CLD_twolayers_hidden10_seed555.csv
+│      │      evaluation_CLD_twolayers_hidden10_seed7.csv
+│      │      evaluation_CLD_twolayers_hidden10_seed789.csv
+│      │      evaluation_CLD_twolayers_hidden10_seed88.csv
+│      │      evaluation_CLD_twolayers_hidden10_seed999.csv
+│      │      evaluation_CLD_twolayers_hidden128_seed200.csv
+│      │      evaluation_CLD_twolayers_hidden128_seed314.csv
+│      │      evaluation_CLD_twolayers_hidden128_seed555.csv
+│      │      evaluation_CLD_twolayers_hidden128_seed7.csv
+│      │      evaluation_CLD_twolayers_hidden128_seed789.csv
+│      │      evaluation_CLD_twolayers_hidden128_seed88.csv
+│      │      evaluation_CLD_twolayers_hidden128_seed999.csv
+│      │      evaluation_CLD_twolayers_hidden12_seed200.csv
+│      │      evaluation_CLD_twolayers_hidden12_seed314.csv
+│      │      evaluation_CLD_twolayers_hidden12_seed555.csv
+│      │      evaluation_CLD_twolayers_hidden12_seed7.csv
+│      │      evaluation_CLD_twolayers_hidden12_seed789.csv
+│      │      evaluation_CLD_twolayers_hidden12_seed88.csv
+│      │      evaluation_CLD_twolayers_hidden12_seed999.csv
+│      │      evaluation_CLD_twolayers_hidden14_seed200.csv
+│      │      evaluation_CLD_twolayers_hidden14_seed314.csv
+│      │      evaluation_CLD_twolayers_hidden14_seed555.csv
+│      │      evaluation_CLD_twolayers_hidden14_seed7.csv
+│      │      evaluation_CLD_twolayers_hidden14_seed789.csv
+│      │      evaluation_CLD_twolayers_hidden14_seed88.csv
+│      │      evaluation_CLD_twolayers_hidden14_seed999.csv
+│      │      evaluation_CLD_twolayers_hidden16_seed200.csv
+│      │      evaluation_CLD_twolayers_hidden16_seed314.csv
+│      │      evaluation_CLD_twolayers_hidden16_seed555.csv
+│      │      evaluation_CLD_twolayers_hidden16_seed7.csv
+│      │      evaluation_CLD_twolayers_hidden16_seed789.csv
+│      │      evaluation_CLD_twolayers_hidden16_seed88.csv
+│      │      evaluation_CLD_twolayers_hidden16_seed999.csv
+│      │      evaluation_CLD_twolayers_hidden20_seed200.csv
+│      │      evaluation_CLD_twolayers_hidden20_seed314.csv
+│      │      evaluation_CLD_twolayers_hidden20_seed555.csv
+│      │      evaluation_CLD_twolayers_hidden20_seed7.csv
+│      │      evaluation_CLD_twolayers_hidden20_seed789.csv
+│      │      evaluation_CLD_twolayers_hidden20_seed88.csv
+│      │      evaluation_CLD_twolayers_hidden20_seed999.csv
+│      │      evaluation_CLD_twolayers_hidden22_seed200.csv
+│      │      evaluation_CLD_twolayers_hidden22_seed314.csv
+│      │      evaluation_CLD_twolayers_hidden22_seed555.csv
+│      │      evaluation_CLD_twolayers_hidden22_seed7.csv
+│      │      evaluation_CLD_twolayers_hidden22_seed789.csv
+│      │      evaluation_CLD_twolayers_hidden22_seed88.csv
+│      │      evaluation_CLD_twolayers_hidden22_seed999.csv
+│      │      evaluation_CLD_twolayers_hidden24_seed200.csv
+│      │      evaluation_CLD_twolayers_hidden24_seed314.csv
+│      │      evaluation_CLD_twolayers_hidden24_seed555.csv
+│      │      evaluation_CLD_twolayers_hidden24_seed7.csv
+│      │      evaluation_CLD_twolayers_hidden24_seed789.csv
+│      │      evaluation_CLD_twolayers_hidden24_seed88.csv
+│      │      evaluation_CLD_twolayers_hidden24_seed999.csv
+│      │      evaluation_CLD_twolayers_hidden256_seed200.csv
+│      │      evaluation_CLD_twolayers_hidden256_seed314.csv
+│      │      evaluation_CLD_twolayers_hidden256_seed555.csv
+│      │      evaluation_CLD_twolayers_hidden256_seed7.csv
+│      │      evaluation_CLD_twolayers_hidden256_seed789.csv
+│      │      evaluation_CLD_twolayers_hidden256_seed88.csv
+│      │      evaluation_CLD_twolayers_hidden256_seed999.csv
+│      │      evaluation_CLD_twolayers_hidden26_seed200.csv
+│      │      evaluation_CLD_twolayers_hidden26_seed314.csv
+│      │      evaluation_CLD_twolayers_hidden26_seed555.csv
+│      │      evaluation_CLD_twolayers_hidden26_seed7.csv
+│      │      evaluation_CLD_twolayers_hidden26_seed789.csv
+│      │      evaluation_CLD_twolayers_hidden26_seed88.csv
+│      │      evaluation_CLD_twolayers_hidden26_seed999.csv
+│      │      evaluation_CLD_twolayers_hidden28_seed200.csv
+│      │      evaluation_CLD_twolayers_hidden28_seed314.csv
+│      │      evaluation_CLD_twolayers_hidden28_seed555.csv
+│      │      evaluation_CLD_twolayers_hidden28_seed7.csv
+│      │      evaluation_CLD_twolayers_hidden28_seed789.csv
+│      │      evaluation_CLD_twolayers_hidden28_seed88.csv
+│      │      evaluation_CLD_twolayers_hidden28_seed999.csv
+│      │      evaluation_CLD_twolayers_hidden32_seed200.csv
+│      │      evaluation_CLD_twolayers_hidden32_seed314.csv
+│      │      evaluation_CLD_twolayers_hidden32_seed555.csv
+│      │      evaluation_CLD_twolayers_hidden32_seed7.csv
+│      │      evaluation_CLD_twolayers_hidden32_seed789.csv
+│      │      evaluation_CLD_twolayers_hidden32_seed88.csv
+│      │      evaluation_CLD_twolayers_hidden32_seed999.csv
+│      │      evaluation_CLD_twolayers_hidden4_seed200.csv
+│      │      evaluation_CLD_twolayers_hidden4_seed314.csv
+│      │      evaluation_CLD_twolayers_hidden4_seed555.csv
+│      │      evaluation_CLD_twolayers_hidden4_seed7.csv
+│      │      evaluation_CLD_twolayers_hidden4_seed789.csv
+│      │      evaluation_CLD_twolayers_hidden4_seed88.csv
+│      │      evaluation_CLD_twolayers_hidden4_seed999.csv
+│      │      evaluation_CLD_twolayers_hidden64_seed200.csv
+│      │      evaluation_CLD_twolayers_hidden64_seed314.csv
+│      │      evaluation_CLD_twolayers_hidden64_seed555.csv
+│      │      evaluation_CLD_twolayers_hidden64_seed7.csv
+│      │      evaluation_CLD_twolayers_hidden64_seed789.csv
+│      │      evaluation_CLD_twolayers_hidden64_seed88.csv
+│      │      evaluation_CLD_twolayers_hidden64_seed999.csv
+│      │      evaluation_CLD_twolayers_hidden8_seed200.csv
+│      │      evaluation_CLD_twolayers_hidden8_seed314.csv
+│      │      evaluation_CLD_twolayers_hidden8_seed555.csv
+│      │      evaluation_CLD_twolayers_hidden8_seed7.csv
+│      │      evaluation_CLD_twolayers_hidden8_seed789.csv
+│      │      evaluation_CLD_twolayers_hidden8_seed88.csv
+│      │      evaluation_CLD_twolayers_hidden8_seed999.csv
+│      │      
+│      ├─evaluation
+│      │      evaluate_twolayers.py
+│      │      eval_twolayers_all.sh
+│      │      
+│      └─training
+│              train_twolayers.py
+│              train_twolayers_all.sh
+│              
+└─preprocessing
+    ├─after_training
+    │      average_ablation_entropy.py
+    │      
+    └─before_training
+            01_extract_CLD_tokens.py
+            02_build_word_dict.py
+            03_get_meaning_embeddings.py
+            04_get_pinyin_embeddings.py
+            05_prep_huang_trials.py
+            06_prep_wang_trials.py
+            
