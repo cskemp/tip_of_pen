@@ -24,7 +24,7 @@ DATA_FILES <- list(
   `Wang Full`  = here("data", "processed", "wang_full_trials_with_entropy.csv")
 )
 
-OUTPUT_FILE <- here("manuscript", "figures", "fig_entropy_correlation_v2.pdf")
+OUTPUT_FILE <- here("manuscript", "figures", "fig_entropy_correlation_v3.pdf")
 dir.create(dirname(OUTPUT_FILE), recursive = TRUE, showWarnings = FALSE)
 
 # ── Aggregate to character level ──────────────────────────────────────────────
@@ -85,6 +85,19 @@ theme_scatter <- function() {
     )
 }
 
+# ── Logit transform with zero/one handling ────────────────────────────────────
+
+logit_transform_vec <- function(p) {
+  # Replace exact 0s with half the smallest non-zero value in this group
+  # Replace exact 1s with midpoint between largest non-one value and 1
+  p_nonzero <- p[p > 0 & !is.na(p)]
+  p_nonone  <- p[p < 1 & !is.na(p)]
+  floor_val <- min(p_nonzero) / 2
+  ceil_val  <- (max(p_nonone) + 1) / 2
+  p_adj <- ifelse(p == 0, floor_val, ifelse(p == 1, ceil_val, p))
+  log(p_adj / (1 - p_adj))
+}
+
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 cat("Aggregating character-level data...\n")
@@ -93,22 +106,28 @@ all_chars <- bind_rows(lapply(names(DATA_FILES), function(name) {
   aggregate_characters(DATA_FILES[[name]], name)
 }))
 
+# Apply logit transform to TOP rate (per dataset for correct zero handling)
+all_chars <- all_chars %>%
+  group_by(dataset) %>%
+  mutate(logit_top = ifelse(!is.na(top_rate), logit_transform_vec(top_rate), NA)) %>%
+  ungroup()
+
 cat("Generating figure...\n")
 
 # ── Left column: TOP rate ─────────────────────────────────────────────────────
 
-cor_top <- add_cor_labels(all_chars %>% filter(!is.na(top_rate)),
-                          "entropy", "top_rate")
+cor_top <- add_cor_labels(all_chars %>% filter(!is.na(logit_top)),
+                          "entropy", "logit_top")
 
-p_top <- ggplot(all_chars %>% filter(!is.na(top_rate)),
-                aes(x = entropy, y = top_rate)) +
+p_top <- ggplot(all_chars %>% filter(!is.na(logit_top)),
+                aes(x = entropy, y = logit_top)) +
   geom_point(alpha = 0.35, size = 1.3, color = "#34495e") +
   geom_smooth(method = "lm", color = "#c0392b", fill = "#c0392b",
               alpha = 0.12, linewidth = 0.7) +
   geom_text(data = cor_top, aes(x = x, y = y, label = label),
             hjust = 0, size = 3, color = "#222222", fontface = "italic") +
   facet_wrap(~ dataset, ncol = 1, scales = "free") +
-  labs(title = "TOP rate", x = "Entropy", y = "TOP rate") +
+  labs(title = "TOP rate", x = "Entropy", y = "Logit TOP rate") +
   theme_scatter()
 
 # ── Right column: Writing latency ─────────────────────────────────────────────

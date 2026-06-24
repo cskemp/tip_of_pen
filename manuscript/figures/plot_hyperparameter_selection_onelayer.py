@@ -192,9 +192,9 @@ print(f"  → Saved {out_path}")
 
 
 # ============================================================
-# 4. Plot: Per-seed dot plot at optimal cell
+# 4. Plot: Box plot of per-seed partial correlations at optimal cell
 # ============================================================
-print("\nGenerating dotplot...")
+print("\nGenerating boxplot...")
 
 records = []
 for seed in SEEDS:
@@ -209,32 +209,41 @@ mean_r = df_seeds["r"].mean()
 sd_r = df_seeds["r"].std(ddof=1)
 min_r, max_r = df_seeds["r"].min(), df_seeds["r"].max()
 
-x = np.arange(len(df_seeds))
-
 fig, ax = plt.subplots(figsize=(DOTPLOT_WIDTH, DOTPLOT_HEIGHT))
 
-# Mean ± 1 SD band
-ax.axhspan(mean_r - sd_r, mean_r + sd_r, color="#4a90d9", alpha=0.10,
+# Mean ± 1 SD band (draw first so it's behind everything)
+ax.axhspan(mean_r - sd_r, mean_r + sd_r, color="#4a90d9", alpha=0.08,
            zorder=0, label="mean ± 1 SD")
+
+# Box plot
+bp = ax.boxplot(df_seeds["r"], vert=True, widths=0.35, patch_artist=True,
+                boxprops=dict(facecolor="#4a90d9", alpha=0.15, edgecolor="#4a90d9"),
+                medianprops=dict(color="#4a90d9", linewidth=1.0),
+                whiskerprops=dict(color="#4a90d9", linewidth=0.8),
+                capprops=dict(color="#4a90d9", linewidth=0.8),
+                flierprops=dict(marker="none"))
+
+# Overlay individual seed points with jitter
+np.random.seed(42)
+jitter = np.random.uniform(-0.06, 0.06, size=len(df_seeds))
+ax.scatter(np.ones(len(df_seeds)) + jitter, df_seeds["r"],
+           s=35, color="#4a90d9", edgecolor="white", linewidth=0.8, zorder=3)
+
+# Mean line
 ax.axhline(mean_r, color="#e74c3c", linestyle="--", linewidth=1.0,
            zorder=1, label=f"mean = {mean_r:.3f}")
 
-# Per-seed points
-ax.scatter(x, df_seeds["r"], s=40, color="#4a90d9",
-           edgecolor="white", linewidth=0.8, zorder=3)
-
-# Y range: zoom on data with padding
-span = max(max_r - min_r, 1e-3)
-pad = span * 0.6 + 0.005
+# Expand Y range to reduce visual exaggeration of spread
+span = max_r - min_r
+pad = span * 0.6 + 0.01
 ax.set_ylim(min_r - pad, max_r + pad)
 
-ax.set_xlim(-0.6, len(df_seeds) - 0.4)
-ax.set_xticks(x)
-ax.set_xticklabels([str(int(s)) for s in df_seeds["Seed"]])
-ax.set_xlabel("Random seed")
+ax.set_xlim(0.4, 1.6)
+ax.set_xticklabels([])
+ax.set_xlabel("")
 ax.set_ylabel("Partial r (Entropy, Log Latency | covariates)")
 
-# Summary stats box
+# Summary stats box (bottom right, away from data)
 ax.text(0.97, 0.03,
         f"mean = {mean_r:.4f}\nSD = {sd_r:.4f}\n"
         f"range = [{min_r:.4f}, {max_r:.4f}]",
@@ -243,11 +252,12 @@ ax.text(0.97, 0.03,
         bbox=dict(boxstyle="round,pad=0.3", facecolor="white",
                   edgecolor="#cccccc", alpha=0.9))
 
+# Legend (upper right, away from data points)
 ax.legend(loc="upper right", frameon=True)
 
 plt.tight_layout()
 out_path = os.path.join(OUTPUT_DIR,
-                        "dotplot_partial_corr_optimal_seeds_onelayer.pdf")
+                        "boxplot_partial_corr_optimal_seeds_onelayer.pdf")
 plt.savefig(out_path, dpi=300, bbox_inches="tight")
 plt.close()
 print(f"  → Saved {out_path}")

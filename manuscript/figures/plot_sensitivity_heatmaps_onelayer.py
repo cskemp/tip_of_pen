@@ -110,14 +110,16 @@ def plot_sensitivity_heatmap(df_sub, filename):
     cbar.set_label("Entropy β", fontsize=FONT_CBAR_LABEL)
     cbar.ax.tick_params(labelsize=FONT_TICK_LABEL)
 
-    # Grey out cells where CI includes zero
+    # Grey out cells where CI includes zero; add black border to significant cells
     for idx, h in enumerate(hidden_dims):
         for j, ep in enumerate(epochs):
             ci_excl = pivot_ci.loc[h, ep] if h in pivot_ci.index and ep in pivot_ci.columns else False
-            if not ci_excl:
+            if ci_excl:
+                # Significant: black border
                 ax.add_patch(plt.Rectangle(
                     (j, idx), 1, 1,
-                    facecolor="white", alpha=0.6, zorder=3
+                    facecolor="none", edgecolor="black",
+                    linewidth=1.0, zorder=4
                 ))
 
     # Y-axis: subset of labels
