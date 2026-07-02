@@ -227,7 +227,7 @@ bp = ax.boxplot(df_seeds["r"], vert=True, widths=0.35, patch_artist=True,
 np.random.seed(42)
 jitter = np.random.uniform(-0.06, 0.06, size=len(df_seeds))
 ax.scatter(np.ones(len(df_seeds)) + jitter, df_seeds["r"],
-           s=35, color="#4a90d9", edgecolor="white", linewidth=0.8, zorder=3)
+           s=35, color="#4a90d9", edgecolor="none", alpha=0.7, zorder=3)
 
 # Mean line
 ax.axhline(mean_r, color="#e74c3c", linestyle="--", linewidth=1.0,
