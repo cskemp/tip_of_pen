@@ -9,3 +9,4 @@ analysis/**/output/*.csv
 # Not for public repo
 literature_review/
 for_reviewers/
+.Rproj.user
