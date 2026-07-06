@@ -110,6 +110,6 @@ The following large files are excluded from the repository via `.gitignore` and 
 
 ## Software Versions
 
-- **Python:** 3.x with PyTorch, Transformers, NumPy, Pandas, Matplotlib, Seaborn
-- **R:** See `renv.lock` for exact package versions (key packages: lme4, lmerTest)
+- **Python:** 3.x with PyTorch, Transformers, NumPy, Pandas, Matplotlib, Seaborn (see `requirements.txt`)
+- **R:** See `renv.lock` for exact package versions (key packages: lme4, lmerTest) 
 - **HPC:** SLURM job scheduler (scripts written for University of Melbourne Spartan cluster)
