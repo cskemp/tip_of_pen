@@ -1,0 +1,79 @@
+{
+  "hidden_dim": 22,
+  "epoch": 11,
+  "seeds": [
+    7,
+    42,
+    88,
+    123,
+    200,
+    314,
+    456,
+    555,
+    789,
+    999
+  ],
+  "aggregation": "Within seed: repeated positions within Character-Word, then equal-weight mean across ALL CLD words for each character; finally equal-weight mean across 10 seeds.",
+  "top_denominator": "Only top_eligible canonical trials; pool events and denominators within each character separately for each dataset.",
+  "candidate": "Maximum over all output characters, including incorrect predictions; not target logit.",
+  "model_contexts": "All evaluated CLD contexts, not only experimental cue words; no frequency weighting.",
+  "inference": "Descriptive associations only; datasets overlap and Wang Full includes model-selection data. Raw logit height is parameterization dependent.",
+  "inputs": [
+    {
+      "path": "C:\\Users\\yoka2\\Desktop\\git\\tip_of_the_pen\\models\\twolayers_10-random-seeds\\checkpoint\\evaluation_CLD_twolayers_hidden22_seed7.csv",
+      "bytes": 232086961,
+      "modified_ns": 1780125693318737700
+    },
+    {
+      "path": "C:\\Users\\yoka2\\Desktop\\git\\tip_of_the_pen\\models\\twolayers_10-random-seeds\\checkpoint\\evaluation_CLD_twolayers_hidden22_seed42.csv",
+      "bytes": 232840250,
+      "modified_ns": 1779772319645836300
+    },
+    {
+      "path": "C:\\Users\\yoka2\\Desktop\\git\\tip_of_the_pen\\models\\twolayers_10-random-seeds\\checkpoint\\evaluation_CLD_twolayers_hidden22_seed88.csv",
+      "bytes": 232168561,
+      "modified_ns": 1780125494312293800
+    },
+    {
+      "path": "C:\\Users\\yoka2\\Desktop\\git\\tip_of_the_pen\\models\\twolayers_10-random-seeds\\checkpoint\\evaluation_CLD_twolayers_hidden22_seed123.csv",
+      "bytes": 231080735,
+      "modified_ns": 1779772353080409800
+    },
+    {
+      "path": "C:\\Users\\yoka2\\Desktop\\git\\tip_of_the_pen\\models\\twolayers_10-random-seeds\\checkpoint\\evaluation_CLD_twolayers_hidden22_seed200.csv",
+      "bytes": 232144081,
+      "modified_ns": 1780126023129061800
+    },
+    {
+      "path": "C:\\Users\\yoka2\\Desktop\\git\\tip_of_the_pen\\models\\twolayers_10-random-seeds\\checkpoint\\evaluation_CLD_twolayers_hidden22_seed314.csv",
+      "bytes": 231760440,
+      "modified_ns": 1780125906279864700
+    },
+    {
+      "path": "C:\\Users\\yoka2\\Desktop\\git\\tip_of_the_pen\\models\\twolayers_10-random-seeds\\checkpoint\\evaluation_CLD_twolayers_hidden22_seed456.csv",
+      "bytes": 233118934,
+      "modified_ns": 1779772286675319300
+    },
+    {
+      "path": "C:\\Users\\yoka2\\Desktop\\git\\tip_of_the_pen\\models\\twolayers_10-random-seeds\\checkpoint\\evaluation_CLD_twolayers_hidden22_seed555.csv",
+      "bytes": 232416569,
+      "modified_ns": 1780125792691069300
+    },
+    {
+      "path": "C:\\Users\\yoka2\\Desktop\\git\\tip_of_the_pen\\models\\twolayers_10-random-seeds\\checkpoint\\evaluation_CLD_twolayers_hidden22_seed789.csv",
+      "bytes": 232841151,
+      "modified_ns": 1780125592974329100
+    },
+    {
+      "path": "C:\\Users\\yoka2\\Desktop\\git\\tip_of_the_pen\\models\\twolayers_10-random-seeds\\checkpoint\\evaluation_CLD_twolayers_hidden22_seed999.csv",
+      "bytes": 233385313,
+      "modified_ns": 1780125391401538900
+    }
+  ],
+  "n_model_characters": 4677,
+  "versions": {
+    "pandas": "2.3.3",
+    "numpy": "2.3.3",
+    "matplotlib": "3.10.7"
+  }
+}

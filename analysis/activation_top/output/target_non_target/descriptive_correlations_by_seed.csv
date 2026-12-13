@@ -1,0 +1,181 @@
+unit,dataset,metric,seed,pearson_r,spearman_rho
+character_word,Huang,target_logit,7,0.03682470679424231,0.012684849896131828
+character_word,Huang,target_logit,42,0.16345594687141846,0.15033075366477153
+character_word,Huang,target_logit,88,0.11308426424793643,0.06970442025764069
+character_word,Huang,target_logit,123,0.02987634063097596,0.03592890726847841
+character_word,Huang,target_logit,200,0.096755462539205,0.11799565581301863
+character_word,Huang,target_logit,314,0.14974055720903842,0.15464311122485644
+character_word,Huang,target_logit,456,0.015934467145656366,0.032572069571407125
+character_word,Huang,target_logit,555,0.06132323963543896,0.03141810504075036
+character_word,Huang,target_logit,789,0.18491759343691913,0.16437801347189374
+character_word,Huang,target_logit,999,0.0007066998479550927,-0.03939638959285267
+character_word,Huang,max_non_target_logit,7,0.09209080248052737,0.05860217639750922
+character_word,Huang,max_non_target_logit,42,0.19656981890409705,0.2073461423744307
+character_word,Huang,max_non_target_logit,88,0.12995175618234278,0.10789772924303147
+character_word,Huang,max_non_target_logit,123,0.07520953700829736,0.07287788288243571
+character_word,Huang,max_non_target_logit,200,0.14868031081855068,0.13376921265524025
+character_word,Huang,max_non_target_logit,314,0.20962932772493392,0.2169272843193921
+character_word,Huang,max_non_target_logit,456,0.04765045189620023,0.06193467290224567
+character_word,Huang,max_non_target_logit,555,0.09442060269887942,0.06101133781344911
+character_word,Huang,max_non_target_logit,789,0.21310988185472082,0.1892069270310028
+character_word,Huang,max_non_target_logit,999,0.06936318639336832,0.04947106460496494
+character_word,Huang,target_margin,7,-0.1539676411595217,-0.11521896977260472
+character_word,Huang,target_margin,42,-0.11059592789166355,-0.132058348025801
+character_word,Huang,target_margin,88,-0.052699393240278454,-0.12262721613164528
+character_word,Huang,target_margin,123,-0.10030235388266318,-0.1439923976176502
+character_word,Huang,target_margin,200,-0.14033492402950498,-0.14293557680972388
+character_word,Huang,target_margin,314,-0.1577897447883295,-0.15238621001048436
+character_word,Huang,target_margin,456,-0.11978924817964604,-0.0999756984599813
+character_word,Huang,target_margin,555,-0.09926228680884269,-0.1308001877759739
+character_word,Huang,target_margin,789,-0.07270532203597324,-0.08992130852606785
+character_word,Huang,target_margin,999,-0.18336631030022926,-0.18264548740876052
+character_word,Wang Small,target_logit,7,-0.012766904582491762,-0.017325475172442355
+character_word,Wang Small,target_logit,42,0.09888623679670759,0.1343891414832063
+character_word,Wang Small,target_logit,88,0.06986588898864364,0.05160731952508485
+character_word,Wang Small,target_logit,123,0.03343432006330898,0.08493639027986635
+character_word,Wang Small,target_logit,200,0.07534614577487743,0.08795375674490329
+character_word,Wang Small,target_logit,314,0.0815812539703335,0.09468919088789225
+character_word,Wang Small,target_logit,456,0.039228404312072265,0.06862410678219984
+character_word,Wang Small,target_logit,555,0.08057638703642742,0.06271050790960667
+character_word,Wang Small,target_logit,789,0.12331096438970938,0.13549115755471577
+character_word,Wang Small,target_logit,999,-0.04583487157256557,-0.06207882651637914
+character_word,Wang Small,max_non_target_logit,7,0.06526071551626632,0.0755556965258082
+character_word,Wang Small,max_non_target_logit,42,0.1594215881806631,0.23549187369682525
+character_word,Wang Small,max_non_target_logit,88,0.11530065372632622,0.12163242789071095
+character_word,Wang Small,max_non_target_logit,123,0.12691368433064026,0.18188823090882064
+character_word,Wang Small,max_non_target_logit,200,0.15724180637983542,0.17726615363604772
+character_word,Wang Small,max_non_target_logit,314,0.15573088271609375,0.17481219895998215
+character_word,Wang Small,max_non_target_logit,456,0.09034055834472796,0.13498293721982782
+character_word,Wang Small,max_non_target_logit,555,0.13233125692391937,0.12385681664477226
+character_word,Wang Small,max_non_target_logit,789,0.16920170526531444,0.18227534207141613
+character_word,Wang Small,max_non_target_logit,999,0.05154181207922809,0.04670991318899306
+character_word,Wang Small,target_margin,7,-0.203388391351958,-0.226171197177278
+character_word,Wang Small,target_margin,42,-0.16671374163790967,-0.17615958587475247
+character_word,Wang Small,target_margin,88,-0.12247796534063134,-0.2054464958852229
+character_word,Wang Small,target_margin,123,-0.20295892614531186,-0.24942787555026288
+character_word,Wang Small,target_margin,200,-0.21354333374814974,-0.23586022947363605
+character_word,Wang Small,target_margin,314,-0.18062727834185427,-0.18593189208399444
+character_word,Wang Small,target_margin,456,-0.19732964939991926,-0.20271421128411288
+character_word,Wang Small,target_margin,555,-0.15348581236526748,-0.19904723290008758
+character_word,Wang Small,target_margin,789,-0.12448777448374457,-0.16262613558659067
+character_word,Wang Small,target_margin,999,-0.25553257914860955,-0.23452559622119928
+character_word,Wang Full,target_logit,7,0.2014871483527501,0.27308397723263333
+character_word,Wang Full,target_logit,42,0.22253564072962892,0.2975711918131814
+character_word,Wang Full,target_logit,88,0.2409886076483825,0.293182661941396
+character_word,Wang Full,target_logit,123,0.15810505865213026,0.1983261457410246
+character_word,Wang Full,target_logit,200,0.19732490499065986,0.24508112894331166
+character_word,Wang Full,target_logit,314,0.19157267840509498,0.24209103893766973
+character_word,Wang Full,target_logit,456,0.24040421849833563,0.3098357293175875
+character_word,Wang Full,target_logit,555,0.25731983148377646,0.32421315801120515
+character_word,Wang Full,target_logit,789,0.27230740869882425,0.3401295036293596
+character_word,Wang Full,target_logit,999,0.2583558168609935,0.3387401045865079
+character_word,Wang Full,max_non_target_logit,7,0.3210883805520895,0.4420430881797819
+character_word,Wang Full,max_non_target_logit,42,0.3173127720962214,0.43293810181040915
+character_word,Wang Full,max_non_target_logit,88,0.3439009840718425,0.4575475037079014
+character_word,Wang Full,max_non_target_logit,123,0.3105998838946716,0.40955528377660905
+character_word,Wang Full,max_non_target_logit,200,0.32318824668038887,0.4264379638787261
+character_word,Wang Full,max_non_target_logit,314,0.3190226047065748,0.4237896378146184
+character_word,Wang Full,max_non_target_logit,456,0.3218646392722307,0.4261360543850552
+character_word,Wang Full,max_non_target_logit,555,0.3458695002758066,0.4539849454913441
+character_word,Wang Full,max_non_target_logit,789,0.35961339982620716,0.4778795576602105
+character_word,Wang Full,max_non_target_logit,999,0.3399968247697828,0.45611724996738595
+character_word,Wang Full,target_margin,7,-0.4058020620231745,-0.5710024640671814
+character_word,Wang Full,target_margin,42,-0.3934916826510597,-0.5390956473592254
+character_word,Wang Full,target_margin,88,-0.40285125688807505,-0.5655444646428103
+character_word,Wang Full,target_margin,123,-0.4140217156337326,-0.5555967883200018
+character_word,Wang Full,target_margin,200,-0.40825384708024715,-0.5566315560136453
+character_word,Wang Full,target_margin,314,-0.4031499582797572,-0.5533026068165144
+character_word,Wang Full,target_margin,456,-0.38996609638949054,-0.5417199386581272
+character_word,Wang Full,target_margin,555,-0.395484969831801,-0.5480961196937802
+character_word,Wang Full,target_margin,789,-0.4169405754056523,-0.5770858679954651
+character_word,Wang Full,target_margin,999,-0.4017314356529738,-0.5556877225048297
+character_all_contexts,Huang,target_logit,7,-0.02615645510879259,-0.021695203597777504
+character_all_contexts,Huang,target_logit,42,0.08152576950894071,0.06117259861806526
+character_all_contexts,Huang,target_logit,88,0.04365133161331206,0.016914383278599152
+character_all_contexts,Huang,target_logit,123,-0.009502682226337572,-0.005056838812660879
+character_all_contexts,Huang,target_logit,200,0.023322962409296138,0.026195505121949157
+character_all_contexts,Huang,target_logit,314,0.10724172617893053,0.10776347024756035
+character_all_contexts,Huang,target_logit,456,-0.054323093598053256,-0.009519637824131101
+character_all_contexts,Huang,target_logit,555,0.03437706390092601,0.011835042958317415
+character_all_contexts,Huang,target_logit,789,0.11578333234204283,0.0936287732103912
+character_all_contexts,Huang,target_logit,999,-0.056024485936403155,-0.10515329536354077
+character_all_contexts,Huang,max_non_target_logit,7,0.019008387025071856,-0.00825280294507678
+character_all_contexts,Huang,max_non_target_logit,42,0.11353908414912108,0.10422098289778321
+character_all_contexts,Huang,max_non_target_logit,88,0.07149693577675646,0.06017053147868304
+character_all_contexts,Huang,max_non_target_logit,123,0.03005135790339572,0.06005052343803846
+character_all_contexts,Huang,max_non_target_logit,200,0.08588244221142509,0.0665617096932608
+character_all_contexts,Huang,max_non_target_logit,314,0.1336432170963736,0.15019606326872081
+character_all_contexts,Huang,max_non_target_logit,456,-0.019424849510558926,0.0049953346918305335
+character_all_contexts,Huang,max_non_target_logit,555,0.0840184726144965,0.05098166581657855
+character_all_contexts,Huang,max_non_target_logit,789,0.13635038305821018,0.12054807682747798
+character_all_contexts,Huang,max_non_target_logit,999,0.0307875837714429,-0.01787594770426383
+character_all_contexts,Huang,target_margin,7,-0.10877854730004045,-0.10198808329154005
+character_all_contexts,Huang,target_margin,42,-0.08497561090678185,-0.1475948889877496
+character_all_contexts,Huang,target_margin,88,-0.06363163902630858,-0.10443024691865721
+character_all_contexts,Huang,target_margin,123,-0.08216308289207261,-0.15383830730228373
+character_all_contexts,Huang,target_margin,200,-0.1645357473635125,-0.15328552026506467
+character_all_contexts,Huang,target_margin,314,-0.06424718874159836,-0.10262862620848048
+character_all_contexts,Huang,target_margin,456,-0.10722325088094138,-0.0677122867829407
+character_all_contexts,Huang,target_margin,555,-0.12902216075589854,-0.15165716116356853
+character_all_contexts,Huang,target_margin,789,-0.05201253760490172,-0.08457191639299576
+character_all_contexts,Huang,target_margin,999,-0.22720833989662423,-0.20732964126884204
+character_all_contexts,Wang Small,target_logit,7,-0.037393869915366945,-0.012456577022743259
+character_all_contexts,Wang Small,target_logit,42,0.05623290749737721,0.07261860311192961
+character_all_contexts,Wang Small,target_logit,88,0.04285547452971312,0.040398350764737516
+character_all_contexts,Wang Small,target_logit,123,0.03162078268359737,0.08933865443124296
+character_all_contexts,Wang Small,target_logit,200,0.07160416715484441,0.08128809263703327
+character_all_contexts,Wang Small,target_logit,314,0.07519196701259508,0.08379906368588426
+character_all_contexts,Wang Small,target_logit,456,-0.012415837215182326,0.037383985161426124
+character_all_contexts,Wang Small,target_logit,555,0.09125066142917321,0.10222960618875909
+character_all_contexts,Wang Small,target_logit,789,0.10900950920643679,0.11549041415394877
+character_all_contexts,Wang Small,target_logit,999,-0.028015487800197813,-0.03211147110964103
+character_all_contexts,Wang Small,max_non_target_logit,7,0.024969980680042657,0.02687346696769973
+character_all_contexts,Wang Small,max_non_target_logit,42,0.0952856781962811,0.1476926613307876
+character_all_contexts,Wang Small,max_non_target_logit,88,0.0902847443068978,0.11505453898831317
+character_all_contexts,Wang Small,max_non_target_logit,123,0.09292156271668024,0.17439057788754286
+character_all_contexts,Wang Small,max_non_target_logit,200,0.14882246589272793,0.17257505654358726
+character_all_contexts,Wang Small,max_non_target_logit,314,0.10850971113695555,0.13434557859098842
+character_all_contexts,Wang Small,max_non_target_logit,456,0.03804624283613597,0.08494164178788606
+character_all_contexts,Wang Small,max_non_target_logit,555,0.13575486597329217,0.1332112528587319
+character_all_contexts,Wang Small,max_non_target_logit,789,0.1446532872385513,0.17083380652733893
+character_all_contexts,Wang Small,max_non_target_logit,999,0.06515267288593407,0.0539292362852264
+character_all_contexts,Wang Small,target_margin,7,-0.15005709222841634,-0.17352933057231104
+character_all_contexts,Wang Small,target_margin,42,-0.09894536477936434,-0.14373452471479184
+character_all_contexts,Wang Small,target_margin,88,-0.10830711610715776,-0.16920508882579863
+character_all_contexts,Wang Small,target_margin,123,-0.13052558681942597,-0.16939789419166498
+character_all_contexts,Wang Small,target_margin,200,-0.20829941508740804,-0.18442996079035845
+character_all_contexts,Wang Small,target_margin,314,-0.07760208498478888,-0.10905506618351445
+character_all_contexts,Wang Small,target_margin,456,-0.16987930117648675,-0.1638440493531099
+character_all_contexts,Wang Small,target_margin,555,-0.12065045273959098,-0.14208255033487852
+character_all_contexts,Wang Small,target_margin,789,-0.09419212839629412,-0.13302519943174798
+character_all_contexts,Wang Small,target_margin,999,-0.245204659223646,-0.19782130624060945
+character_all_contexts,Wang Full,target_logit,7,0.17201128341711927,0.23456538983843736
+character_all_contexts,Wang Full,target_logit,42,0.18981625710604072,0.25664841881184125
+character_all_contexts,Wang Full,target_logit,88,0.21406347556723007,0.25709228851860055
+character_all_contexts,Wang Full,target_logit,123,0.12994915399290155,0.16999306021628316
+character_all_contexts,Wang Full,target_logit,200,0.17002167710904978,0.21043483533840085
+character_all_contexts,Wang Full,target_logit,314,0.16093618821035452,0.21005992146525393
+character_all_contexts,Wang Full,target_logit,456,0.2107239411415819,0.27983541056545125
+character_all_contexts,Wang Full,target_logit,555,0.23009843361104526,0.2844157730761132
+character_all_contexts,Wang Full,target_logit,789,0.2545008619502206,0.3178695981125321
+character_all_contexts,Wang Full,target_logit,999,0.24974218743696308,0.32237470223422704
+character_all_contexts,Wang Full,max_non_target_logit,7,0.30391294448482153,0.41377414119611294
+character_all_contexts,Wang Full,max_non_target_logit,42,0.2990412791948227,0.41128604745674363
+character_all_contexts,Wang Full,max_non_target_logit,88,0.33350513593098763,0.44316633831608315
+character_all_contexts,Wang Full,max_non_target_logit,123,0.2927692148135793,0.3908765542939061
+character_all_contexts,Wang Full,max_non_target_logit,200,0.3095047589955275,0.4040437141543062
+character_all_contexts,Wang Full,max_non_target_logit,314,0.30468535957680837,0.4119917850729219
+character_all_contexts,Wang Full,max_non_target_logit,456,0.3044581484094496,0.40301760099502265
+character_all_contexts,Wang Full,max_non_target_logit,555,0.33763134298580505,0.43287611373586166
+character_all_contexts,Wang Full,max_non_target_logit,789,0.3521411598093081,0.46394308758403274
+character_all_contexts,Wang Full,max_non_target_logit,999,0.33909777801729646,0.45289216286484557
+character_all_contexts,Wang Full,target_margin,7,-0.402890379140879,-0.5587910827798256
+character_all_contexts,Wang Full,target_margin,42,-0.3907250418145645,-0.5371987873380533
+character_all_contexts,Wang Full,target_margin,88,-0.40834188916599523,-0.5672791043093629
+character_all_contexts,Wang Full,target_margin,123,-0.4009447456709153,-0.5422398094976283
+character_all_contexts,Wang Full,target_margin,200,-0.40806373301372145,-0.5575479947628572
+character_all_contexts,Wang Full,target_margin,314,-0.402546660224428,-0.5508812349806579
+character_all_contexts,Wang Full,target_margin,456,-0.3976164944908131,-0.5374230211546298
+character_all_contexts,Wang Full,target_margin,555,-0.4078856159244092,-0.5412998601074194
+character_all_contexts,Wang Full,target_margin,789,-0.41402132336391445,-0.5624236858738414
+character_all_contexts,Wang Full,target_margin,999,-0.4091787061818653,-0.55328305392148

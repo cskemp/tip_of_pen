@@ -6,7 +6,18 @@ data/embeddings/
 # Large intermediate CSVs in analysis (regenerable from scripts)
 analysis/**/output/*.csv
 
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Exceeds GitHub's 100 MB file limit
+data/logit_measures/position_metrics_by_seed.csv
+
 # Not for public repo
 literature_review/
-for_reviewers/
 .Rproj.user
+first_review/
+meeting_transcript/
+.Rhistory
+tmp/
+tmp_doc_review/

@@ -1,0 +1,68 @@
+Analysis run 20261018T144933.499758
+Preprocessing run 20261018T034651.320620Z 
+huang_top_base    
+huang_top_base ok    
+huang_top_target_logit_measure    
+huang_top_target_logit_measure ok    
+huang_top_deficit_measure    
+huang_top_deficit_measure ok    
+huang_top_blocking_measure    
+huang_top_blocking_measure ok    
+huang top target_logit_measure    
+huang top deficit_measure    
+huang top blocking_measure    
+huang_rt_base    
+huang_rt_base ok    
+huang_rt_target_logit_measure    
+huang_rt_target_logit_measure ok    
+huang_rt_deficit_measure    
+huang_rt_deficit_measure ok    
+huang_rt_blocking_measure    
+huang_rt_blocking_measure ok    
+huang rt target_logit_measure    
+huang rt deficit_measure    
+huang rt blocking_measure    
+wang_small_top_base    
+wang_small_top_base ok    
+wang_small_top_target_logit_measure    
+wang_small_top_target_logit_measure ok    
+wang_small_top_deficit_measure    
+wang_small_top_deficit_measure ok    
+wang_small_top_blocking_measure    
+wang_small_top_blocking_measure ok    
+wang_small top target_logit_measure    
+wang_small top deficit_measure    
+wang_small top blocking_measure    
+wang_small_rt_base    
+wang_small_rt_base ok    
+wang_small_rt_target_logit_measure    
+wang_small_rt_target_logit_measure ok    
+wang_small_rt_deficit_measure    
+wang_small_rt_deficit_measure ok    
+wang_small_rt_blocking_measure    
+wang_small_rt_blocking_measure ok    
+wang_small rt target_logit_measure    
+wang_small rt deficit_measure    
+wang_small rt blocking_measure    
+wang_full_top_base    
+wang_full_top_base ok    
+wang_full_top_target_logit_measure    
+wang_full_top_target_logit_measure ok    
+wang_full_top_deficit_measure    
+wang_full_top_deficit_measure ok    
+wang_full_top_blocking_measure    
+wang_full_top_blocking_measure ok    
+wang_full top target_logit_measure    
+wang_full top deficit_measure    
+wang_full top blocking_measure    
+wang_full_rt_base    
+wang_full_rt_base ok    
+wang_full_rt_target_logit_measure    
+wang_full_rt_target_logit_measure ok    
+wang_full_rt_deficit_measure    
+wang_full_rt_deficit_measure ok    
+wang_full_rt_blocking_measure    
+wang_full_rt_blocking_measure ok    
+wang_full rt target_logit_measure    
+wang_full rt deficit_measure    
+wang_full rt blocking_measure    

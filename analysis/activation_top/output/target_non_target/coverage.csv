@@ -1,0 +1,7 @@
+unit,dataset,n_behavior_items,n_paired,n_missing_model,n_no_eligible_trials,n_top_trials
+character_word,Huang,200,200,0,0,9703
+character_word,Wang Small,200,200,0,0,4273
+character_word,Wang Full,1600,1592,8,0,37593
+character_all_contexts,Huang,200,200,0,0,9703
+character_all_contexts,Wang Small,200,200,0,0,4273
+character_all_contexts,Wang Full,1600,1600,0,0,37766

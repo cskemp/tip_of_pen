@@ -1,0 +1,5 @@
+"crowd_type","base_model","added_model","n_obs","trial_identity","common_columns","random_design","settings"
+"raw","base","crowd",37593,TRUE,TRUE,TRUE,TRUE
+"raw","crowd","crowd_ent",37593,TRUE,TRUE,TRUE,TRUE
+"freq","base","crowd",37593,TRUE,TRUE,TRUE,TRUE
+"freq","crowd","crowd_ent",37593,TRUE,TRUE,TRUE,TRUE

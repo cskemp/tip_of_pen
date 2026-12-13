@@ -1,123 +1,111 @@
+"""Average position-specific entropy within seed, then equally across seeds.
+Run from repository root: python preprocessing/after_training/average_ablation_entropy.py
+Reads existing hidden22 evaluation CSVs; validates all inputs before replacing
+three data/ablation CSVs. Old files and change reports are retained in backups/.
+No network training or evaluation is performed.
 """
-Step 02 (ablation): Average ep11 entropy across 10 seeds, per model_type
-========================================================================
-Produces the THREE standalone entropy files that tab_ablation.R consumes:
-    data/ablation/full_hidden22_ep11.csv
-    data/ablation/meaning_hidden22_ep11.csv
-    data/ablation/sound_hidden22_ep11.csv
+from datetime import datetime
+from pathlib import Path
+import shutil
 
-Each output has exactly the columns tab_ablation.R's load_entropy() reads:
-    "Target Char", "Context Word", "Entropy"
-where Entropy is the mean across seeds at the reported cell (hidden22, ep11).
+try:
+    import numpy as np
+    import pandas as pd
+except ImportError as error:
+    raise SystemExit(f"Missing dependency: {error.name}. Install it manually; nothing was installed.")
 
-This is NOT 01_extract_averaged_entropy.py. That one pivots to a wide
-entropy_h{dim}_ep{epoch} block and merges into the trial files (for the
-sensitivity heatmap). The ablation table instead wants one averaged value
-per (Character, Word) per model_type, in the raw eval column names, and joins
-them itself. So this script keeps the long format and does NOT touch trials.
-
-IMPORTANT: full / meaning / sound MUST be averaged over the SAME seed set, or
-the Full-vs-Meaning-vs-Sound comparison is not apples-to-apples. The per-type
-"seeds found" print below makes any mismatch loud (e.g. the older full-model
-eval only ran 7 seeds: 7, 88, 200, 314, 555, 789, 999).
-
-Usage:
-    python 02_average_ablation_entropy.py
-"""
-
-import os
-import pandas as pd
-import numpy as np
-
-# ── Configuration ────────────────────────────────────────────────────
-# full and the two ablations live in DIFFERENT checkpoint folders.
-# The full folder also contains every epoch (1..25); EPOCH filtering below
-# selects ep11, so the extra epochs are simply ignored.
-FULL_DIR     = "models/twolayers_10-random-seeds/checkpoint"
-ABLATION_DIR = "models/ablation_10-random-seeds/checkpoint"
-
+# ---- Configuration ----------------------------------------------------------
+ROOT = Path(__file__).resolve().parents[2]
 SEEDS = [7, 42, 88, 123, 200, 314, 456, 555, 789, 999]
 HIDDEN_DIM = 22
-EPOCH = 11                       # the reported cell
-
-# output model name -> (folder, filename token in evaluation_CLD_<token>_hidden..._seed....csv)
+EPOCH = 11
+TOLERANCE = 1e-10
+KEYS = ["Target Char", "Context Word"]
 MODEL_TYPES = {
-    "full":    {"dir": FULL_DIR,     "token": "twolayers"},
-    "meaning": {"dir": ABLATION_DIR, "token": "meaning"},
-    "sound":   {"dir": ABLATION_DIR, "token": "sound"},
+    "full": ("models/twolayers_10-random-seeds/checkpoint", "twolayers"),
+    "meaning": ("models/ablation_10-random-seeds/checkpoint", "meaning"),
+    "sound": ("models/ablation_10-random-seeds/checkpoint", "sound"),
 }
+OUTPUT_DIR = ROOT / "data/ablation"
+DATASETS = ["huang", "wang_small", "wang_full"]
 
-OUTPUT_DIR = "data/ablation"
-os.makedirs(OUTPUT_DIR, exist_ok=True)
-
-
-def average_one_model(eval_dir, token):
-    """Average ep11 entropy across all available seeds for one model_type."""
-    per_seed = []
-    seeds_found = []
-
+# ---- Preserve equal seed weights after averaging repeated positions ----------
+def average_one_model(directory, token):
+    frames = []
+    reference_counts = None
     for seed in SEEDS:
-        fp = os.path.join(eval_dir, f"evaluation_CLD_{token}_hidden{HIDDEN_DIM}_seed{seed}.csv")
-        if not os.path.exists(fp):
-            print(f"    WARNING: missing {os.path.basename(fp)} -> seed {seed} skipped")
-            continue
+        path = ROOT / directory / f"evaluation_CLD_{token}_hidden{HIDDEN_DIM}_seed{seed}.csv"
+        if not path.exists():
+            raise ValueError(f"Missing seed file: {path}")
+        frame = pd.read_csv(path, usecols=KEYS + ["Epoch", "Entropy"])
+        frame = frame.loc[frame["Epoch"] == EPOCH]
+        if frame.empty or frame[KEYS].isna().any().any():
+            raise ValueError(f"Missing epoch or character/word keys: {path}")
+        if not np.isfinite(frame["Entropy"]).all():
+            raise ValueError(f"Non-finite entropy: {path}")
+        counts = frame.groupby(KEYS).size().sort_index()
+        if reference_counts is None:
+            reference_counts = counts
+        elif not counts.equals(reference_counts):
+            raise ValueError(f"Key coverage or position counts differ across seeds: {path}")
+        frames.append(frame.groupby(KEYS)["Entropy"].mean().sort_index())
+        print(f"{token}: validated seed {seed}", flush=True)
+    # Each column is one seed, regardless of the number of positions in a word.
+    averaged = pd.concat(frames, axis=1).mean(axis=1).rename("Entropy").reset_index()
+    return averaged, reference_counts
 
-        df = pd.read_csv(fp, usecols=["Target Char", "Context Word", "Epoch", "Entropy"])
-        df = df[df["Epoch"] == EPOCH].copy()
-        if df.empty:
-            print(f"    WARNING: seed {seed} has no rows at epoch {EPOCH} -> skipped")
-            continue
+# ---- Compare full entropy with canonical main-analysis inputs ----------------
+def check_main_entropy(full):
+    for dataset in DATASETS:
+        path = ROOT / f"data/processed/{dataset}_trials_with_entropy.csv"
+        main = pd.read_csv(path, usecols=["Character", "Word", "entropy"])
+        main = main.rename(columns={"Character": KEYS[0], "Word": KEYS[1]})
+        joined = main.merge(full, on=KEYS, how="left", validate="many_to_one")
+        equal = np.isclose(joined["entropy"], joined["Entropy"], atol=TOLERANCE,
+                           rtol=0, equal_nan=True)
+        if not equal.all():
+            examples = joined.loc[~equal].drop_duplicates().head(10)
+            raise ValueError(f"Full entropy differs from {path}:\n{examples}")
+        print(f"Full entropy matches main analysis: {dataset}")
 
-        # match tab_ablation.R's distinct(.keep_all = TRUE): one row per (Char, Word)
-        df = df.drop_duplicates(subset=["Target Char", "Context Word"], keep="first")
-        df = df[["Target Char", "Context Word", "Entropy"]]
-        per_seed.append(df)
-        seeds_found.append(seed)
+# ---- Validate old/new changes before any output replacement ------------------
+def compare_old(path, new, counts):
+    if not path.exists():
+        raise ValueError(f"Missing prior entropy file needed for change audit: {path}")
+    old = pd.read_csv(path)
+    merged = old.merge(new, on=KEYS, how="outer", suffixes=("_old", "_new"),
+                       indicator=True, validate="one_to_one")
+    if not merged["_merge"].eq("both").all():
+        raise ValueError(f"Old/new character-word coverage differs: {path}")
+    merged = merged.merge(counts.rename("position_count").reset_index(), on=KEYS,
+                          validate="one_to_one")
+    merged["difference"] = merged["Entropy_new"] - merged["Entropy_old"]
+    changed = ~np.isclose(merged["Entropy_old"], merged["Entropy_new"],
+                          atol=TOLERANCE, rtol=0)
+    if (changed & merged["position_count"].eq(1)).any():
+        raise ValueError(f"Unexpected change in a single-position key: {path}")
+    return merged.loc[changed].drop(columns="_merge")
 
-    if not per_seed:
-        raise SystemExit(f"  No eval CSVs found for token '{token}' in {eval_dir}")
-
-    # average across the seeds that were found
-    stacked = pd.concat(per_seed, ignore_index=True)
-    avg = (stacked
-           .groupby(["Target Char", "Context Word"], as_index=False)["Entropy"]
-           .mean())
-
-    print(f"    seeds found ({len(seeds_found)}): {seeds_found}")
-    print(f"    rows after averaging: {len(avg):,}")
-    return avg, seeds_found
-
-
+# ---- Main: finish validation, back up all old files, then write ----------------
 def main():
-    print("Averaging ep11 entropy per model_type for the ablation table...\n")
-    summary = {}
-
-    for out_name, spec in MODEL_TYPES.items():
-        eval_dir, token = spec["dir"], spec["token"]
-        print(f"  [{out_name}]  {eval_dir}/evaluation_CLD_{token}_hidden{HIDDEN_DIM}_seed*.csv")
-        avg, seeds_found = average_one_model(eval_dir, token)
-
-        out_path = os.path.join(OUTPUT_DIR, f"{out_name}_hidden{HIDDEN_DIM}_ep{EPOCH}.csv")
-        avg.to_csv(out_path, index=False, encoding="utf-8-sig")
-        print(f"    -> saved {out_path}\n")
-        summary[out_name] = tuple(seeds_found)
-
-    # ── consistency check across the three model types ──────────────────────
-    print("=" * 60)
-    seed_sets = set(summary.values())
-    if len(seed_sets) == 1:
-        print(f"OK: full / meaning / sound all averaged over the SAME seeds "
-              f"({len(next(iter(seed_sets)))}).")
-    else:
-        print("!!! SEED MISMATCH across model types -- comparison NOT apples-to-apples:")
-        for k, v in summary.items():
-            print(f"      {k:8s}: {len(v)} seeds {list(v)}")
-        print("    Fix before running tab_ablation.R: complete the missing seeds, "
-              "or restrict SEEDS to the common set.")
-    print("=" * 60)
-    print("\nDone. In tab_ablation.R, change the three EVAL_*_FILE paths from "
-          "_ep5 to _ep11 (nothing else).")
-
+    results, counts, changes = {}, {}, {}
+    paths = {name: OUTPUT_DIR / f"{name}_hidden{HIDDEN_DIM}_ep{EPOCH}.csv"
+             for name in MODEL_TYPES}
+    for name, (directory, token) in MODEL_TYPES.items():
+        results[name], counts[name] = average_one_model(directory, token)
+        if not counts[name].equals(counts["full"]):
+            raise ValueError(f"Key coverage or position counts differ for {name}")
+        changes[name] = compare_old(paths[name], results[name], counts[name])
+    check_main_entropy(results["full"])
+    backup = OUTPUT_DIR / "backups" / datetime.now().strftime("%Y%m%dT%H%M%S%f")
+    backup.mkdir(parents=True)
+    for name, path in paths.items():
+        shutil.copy2(path, backup / path.name)
+        changes[name].to_csv(backup / f"{name}_changes.csv", index=False, encoding="utf-8-sig")
+    for name, path in paths.items():
+        results[name].to_csv(path, index=False, encoding="utf-8-sig")
+        print(f"Saved {path}; changed character-word keys: {len(changes[name])}")
+    print(f"Old inputs and change reports: {backup}")
 
 if __name__ == "__main__":
     main()

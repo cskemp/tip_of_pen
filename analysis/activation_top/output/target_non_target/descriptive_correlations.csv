@@ -1,0 +1,19 @@
+unit,dataset,metric,n_paired,pearson_r,spearman_rho
+character_word,Huang,target_logit,200,0.14296664568468376,0.08859143570433509
+character_word,Huang,max_non_target_logit,200,0.1900767273792241,0.1796677879002669
+character_word,Huang,target_margin,200,-0.1490785106374237,-0.15813234500659754
+character_word,Wang Small,target_logit,200,0.09236169522195462,0.10176522283673077
+character_word,Wang Small,max_non_target_logit,200,0.18415599165320873,0.2383621979373104
+character_word,Wang Small,target_margin,200,-0.2277689704952481,-0.2547491536050881
+character_word,Wang Full,target_logit,1592,0.31841364869356104,0.42602535875542397
+character_word,Wang Full,max_non_target_logit,1592,0.3961637123610258,0.5527127590883864
+character_word,Wang Full,target_margin,1592,-0.44335834414319136,-0.6110127311483056
+character_all_contexts,Huang,target_logit,200,0.0410260256576862,-0.004918079515665587
+character_all_contexts,Huang,max_non_target_logit,200,0.10501942399058398,0.09410055482017521
+character_all_contexts,Huang,target_margin,200,-0.13075120282834282,-0.13705368271763155
+character_all_contexts,Wang Small,target_logit,200,0.06877125911307815,0.11680329115887535
+character_all_contexts,Wang Small,max_non_target_logit,200,0.14936235175004764,0.22909178585166606
+character_all_contexts,Wang Small,target_margin,200,-0.16893039086383727,-0.1881307735133886
+character_all_contexts,Wang Full,target_logit,1600,0.29735938215131913,0.398477514425536
+character_all_contexts,Wang Full,max_non_target_logit,1600,0.38755248205230264,0.5475052924310839
+character_all_contexts,Wang Full,target_margin,1600,-0.4330201380443782,-0.5893482007167455

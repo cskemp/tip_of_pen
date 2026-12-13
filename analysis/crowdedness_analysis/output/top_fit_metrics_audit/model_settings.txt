@@ -1,0 +1,72 @@
+raw base
+top_binary ~ log_freq_c + aoa_c + context_familiarity_c + radical_order_c +      regularity_c + n_stroke_c + log_type_frequency_z + (1 | subject) +      (1 | item)
+List of 3
+ $ optimizer: chr "bobyqa"
+ $ control  :List of 4
+  ..$ maxfun: num 2e+05
+  ..$ rhobeg: num 2e-04
+  ..$ rhoend: num 2e-07
+  ..$ iprint: int 0
+ $ conv     :List of 2
+  ..$ opt : int 0
+  ..$ lme4: NULL
+raw crowd
+top_binary ~ log_freq_c + aoa_c + context_familiarity_c + radical_order_c +      regularity_c + n_stroke_c + log_type_frequency_z + log_sem_crowdedness_z +      log_sound_crowdedness_z + log_sem_crowdedness_z:log_sound_crowdedness_z +      (1 | subject) + (1 | item)
+List of 3
+ $ optimizer: chr "bobyqa"
+ $ control  :List of 4
+  ..$ maxfun: num 2e+05
+  ..$ rhobeg: num 2e-04
+  ..$ rhoend: num 2e-07
+  ..$ iprint: int 0
+ $ conv     :List of 2
+  ..$ opt : int 0
+  ..$ lme4: NULL
+raw crowd_ent
+top_binary ~ log_freq_c + aoa_c + context_familiarity_c + radical_order_c +      regularity_c + n_stroke_c + log_type_frequency_z + log_sem_crowdedness_z +      log_sound_crowdedness_z + log_sem_crowdedness_z:log_sound_crowdedness_z +      entropy_c + (1 | subject) + (1 | item)
+List of 3
+ $ optimizer: chr "bobyqa"
+ $ control  :List of 4
+  ..$ maxfun: num 2e+05
+  ..$ rhobeg: num 2e-04
+  ..$ rhoend: num 2e-07
+  ..$ iprint: int 0
+ $ conv     :List of 2
+  ..$ opt : int 0
+  ..$ lme4: NULL
+freq base
+top_binary ~ log_freq_c + aoa_c + context_familiarity_c + radical_order_c +      regularity_c + n_stroke_c + log_type_frequency_z + (1 | subject) +      (1 | item)
+List of 3
+ $ optimizer: chr "bobyqa"
+ $ control  :List of 4
+  ..$ maxfun: num 2e+05
+  ..$ rhobeg: num 2e-04
+  ..$ rhoend: num 2e-07
+  ..$ iprint: int 0
+ $ conv     :List of 2
+  ..$ opt : int 0
+  ..$ lme4: NULL
+freq crowd
+top_binary ~ log_freq_c + aoa_c + context_familiarity_c + radical_order_c +      regularity_c + n_stroke_c + log_type_frequency_z + log_sem_crowdedness_z +      log_sound_crowdedness_z + log_sem_crowdedness_z:log_sound_crowdedness_z +      (1 | subject) + (1 | item)
+List of 3
+ $ optimizer: chr "bobyqa"
+ $ control  :List of 4
+  ..$ maxfun: num 2e+05
+  ..$ rhobeg: num 2e-04
+  ..$ rhoend: num 2e-07
+  ..$ iprint: int 0
+ $ conv     :List of 2
+  ..$ opt : int 0
+  ..$ lme4: NULL
+freq crowd_ent
+top_binary ~ log_freq_c + aoa_c + context_familiarity_c + radical_order_c +      regularity_c + n_stroke_c + log_type_frequency_z + log_sem_crowdedness_z +      log_sound_crowdedness_z + log_sem_crowdedness_z:log_sound_crowdedness_z +      entropy_c + (1 | subject) + (1 | item)
+List of 3
+ $ optimizer: chr "bobyqa"
+ $ control  :List of 4
+  ..$ maxfun: num 2e+05
+  ..$ rhobeg: num 2e-04
+  ..$ rhoend: num 2e-07
+  ..$ iprint: int 0
+ $ conv     :List of 2
+  ..$ opt : int 0
+  ..$ lme4: NULL

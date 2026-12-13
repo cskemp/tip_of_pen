@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-13",
+  "files": 150,
+  "passed_files": 150,
+  "rows": 400665000.0,
+  "changed_old_rows": 0,
+  "all_passed": true,
+  "scope": "Complete 150-file two-hidden-layer grid; co-located ablation copies checked separately.",
+  "comparison": "Ordered SHA256 of all original CSV field text, removing Target Logit and normalizing line endings; every row included.",
+  "target_validation": "All rows finite/rank-order checked; rank1 and rank2 target logits equal the corresponding stored leading logits.",
+  "limits": "Rank>=3 targets are consistency-checked, not independently recomputed from .pth.",
+  "ablation_files": 20,
+  "ablation_byte_identical": 20
+}

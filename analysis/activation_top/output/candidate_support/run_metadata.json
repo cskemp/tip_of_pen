@@ -1,0 +1,36 @@
+{
+  "hidden_dim": 22,
+  "epoch": 11,
+  "seeds": [
+    7,
+    42,
+    88,
+    123,
+    200,
+    314,
+    456,
+    555,
+    789,
+    999
+  ],
+  "metrics": [
+    "top_one_logit",
+    "top_two_logit",
+    "gap",
+    "entropy",
+    "top_one_probability",
+    "top_two_probability",
+    "top_two_mass",
+    "tail_mass",
+    "correct_fraction"
+  ],
+  "rounding_tolerance": 0.0002,
+  "aggregation": "Derive gap/mass within each input row; average repeated positions within Character-Word, equally across all context words, then equally across seeds.",
+  "plot_unit": "Character averaged across all CLD contexts, not Character-Word",
+  "context_audit": "Context-level outputs and experimental context pairing retained separately; no new context-level plot or correlation here.",
+  "probability_rounding": "Stored probabilities have four decimal places; clip top-two mass to [0,1] only within allowed rounding tolerance.",
+  "eligibility": "Canonical top_eligible trials only; preserve missing context outputs rather than impute.",
+  "limitations": "Overlapping datasets; raw logits shift-dependent; averaging hides context/seed heterogeneity; no human mechanism identified.",
+  "n_characters": 4677,
+  "n_contexts": 105617
+}

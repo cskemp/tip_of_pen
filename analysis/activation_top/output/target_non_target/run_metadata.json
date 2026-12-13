@@ -1,0 +1,48 @@
+{
+  "date": "2026-10-13",
+  "hidden_dim": 22,
+  "epoch": 11,
+  "seeds": [
+    7,
+    42,
+    88,
+    123,
+    200,
+    314,
+    456,
+    555,
+    789,
+    999
+  ],
+  "units": {
+    "character_word": "One point: experimental Character-Word; averaged over 10 seeds",
+    "character_all_contexts": "One point: character; averaged over all CLD contexts and 10 seeds"
+  },
+  "metrics": {
+    "target_logit": "Mean target logit",
+    "max_non_target_logit": "Mean strongest non-target logit",
+    "target_margin": "Mean target minus strongest non-target logit"
+  },
+  "audit": {
+    "date": "2026-10-13",
+    "files": 150,
+    "passed_files": 150,
+    "rows": 400665000.0,
+    "changed_old_rows": 0,
+    "all_passed": true,
+    "scope": "Complete 150-file two-hidden-layer grid; co-located ablation copies checked separately.",
+    "comparison": "Ordered SHA256 of all original CSV field text, removing Target Logit and normalizing line endings; every row included.",
+    "target_validation": "All rows finite/rank-order checked; rank1 and rank2 target logits equal the corresponding stored leading logits.",
+    "limits": "Rank>=3 targets are consistency-checked, not independently recomputed from .pth.",
+    "ablation_files": 20,
+    "ablation_byte_identical": 20
+  },
+  "averaging": "Derive within input row; average repeated Character-Word positions, then equally over seeds. Character means also average equally over all CLD words.",
+  "eligibility": "Only canonical top_eligible trials; TOP events and denominators are pooled at each displayed unit.",
+  "limitations": "No significance tests or fitted behavioral models; overlapping datasets; raw logits shift-dependent; margin does not identify target weakness vs competitor strengthening.",
+  "versions": {
+    "pandas": "2.3.3",
+    "numpy": "2.3.3",
+    "matplotlib": "3.10.7"
+  }
+}

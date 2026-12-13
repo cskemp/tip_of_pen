@@ -1,0 +1,60 @@
+\begin{tabular}{l rrrr rrrr rrrr rrrr rrrr rrrr}
+\hline
+ & \multicolumn{8}{c}{Huang} & \multicolumn{8}{c}{Wang Small} & \multicolumn{8}{c}{Wang Full} \\
+\cmidrule(lr){2-9} \cmidrule(lr){10-17} \cmidrule(lr){18-25}
+ & \multicolumn{4}{c}{TOP rate} & \multicolumn{4}{c}{Latency} & \multicolumn{4}{c}{TOP rate} & \multicolumn{4}{c}{Latency} & \multicolumn{4}{c}{TOP rate} & \multicolumn{4}{c}{Latency} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9} \cmidrule(lr){10-13} \cmidrule(lr){14-17} \cmidrule(lr){18-21} \cmidrule(lr){22-25}
+Predictor & $\beta$ & $SE$ & $z$ & $p$ & $\beta$ & $SE$ & $t$ & $p$ & $\beta$ & $SE$ & $z$ & $p$ & $\beta$ & $SE$ & $t$ & $p$ & $\beta$ & $SE$ & $z$ & $p$ & $\beta$ & $SE$ & $t$ & $p$ \\
+\hline
+\multicolumn{25}{l}{\textit{Frequency-weighted crowdedness}} \\[2pt]
+\multicolumn{25}{l}{\textit{Base model}} \\[2pt]
+(Intercept) & -1.70 & 0.16 & -10.95 & \textbf{$<$.001} & 7.53 & 0.05 & 140.55 & \textbf{$<$.001} & -0.77 & 0.10 & -7.80 & \textbf{$<$.001} & 7.17 & 0.04 & 203.56 & \textbf{$<$.001} & -4.53 & 0.10 & -45.43 & \textbf{$<$.001} & 6.54 & 0.03 & 252.02 & \textbf{$<$.001} \\
+Frequency & -0.30 & 0.19 & -1.60 & .110 & -0.01 & 0.04 & -0.31 & .753 & -0.05 & 0.15 & -0.32 & .747 & -0.09 & 0.05 & -1.74 & .084 & -0.66 & 0.12 & -5.61 & \textbf{$<$.001} & -0.14 & 0.02 & -6.86 & \textbf{$<$.001} \\
+Age of acquisition & 0.20 & 0.05 & 4.11 & \textbf{$<$.001} & 0.03 & 0.01 & 2.47 & \textbf{.014} & 0.16 & 0.04 & 4.21 & \textbf{$<$.001} & 0.03 & 0.01 & 2.39 & \textbf{.018} & 0.27 & 0.03 & 8.58 & \textbf{$<$.001} & 0.05 & 0.01 & 8.59 & \textbf{$<$.001} \\
+Context familiarity & -0.75 & 0.18 & -4.08 & \textbf{$<$.001} & -0.23 & 0.04 & -5.39 & \textbf{$<$.001} & -0.53 & 0.15 & -3.58 & \textbf{$<$.001} & -0.26 & 0.05 & -4.89 & \textbf{$<$.001} & -1.26 & 0.14 & -9.09 & \textbf{$<$.001} & -0.41 & 0.03 & -14.54 & \textbf{$<$.001} \\
+Phonetic radical order & 0.50 & 0.17 & 2.87 & \textbf{.004} & 0.04 & 0.04 & 0.85 & .399 & 0.43 & 0.14 & 3.08 & \textbf{.002} & 0.05 & 0.05 & 0.88 & .382 & 0.47 & 0.12 & 4.00 & \textbf{$<$.001} & 0.09 & 0.02 & 4.38 & \textbf{$<$.001} \\
+Spelling regularity & -0.26 & 0.09 & -2.80 & \textbf{.005} & -0.04 & 0.02 & -1.63 & .106 & -0.17 & 0.08 & -2.19 & \textbf{.028} & -0.07 & 0.03 & -2.44 & \textbf{.016} & -0.23 & 0.06 & -3.99 & \textbf{$<$.001} & -0.02 & 0.01 & -2.35 & \textbf{.019} \\
+No.\ of strokes & 0.09 & 0.02 & 4.06 & \textbf{$<$.001} & 0.01 & 0.01 & 1.18 & .240 & 0.07 & 0.02 & 3.71 & \textbf{$<$.001} & 0.01 & 0.01 & 1.19 & .235 & 0.10 & 0.01 & 6.41 & \textbf{$<$.001} & 0.01 & 0.00 & 4.10 & \textbf{$<$.001} \\
+Type frequency & -0.21 & 0.09 & -2.38 & \textbf{.017} & -0.05 & 0.02 & -2.50 & \textbf{.013} & -0.25 & 0.07 & -3.57 & \textbf{$<$.001} & -0.04 & 0.03 & -1.60 & .111 & -0.76 & 0.09 & -8.54 & \textbf{$<$.001} & -0.05 & 0.01 & -3.83 & \textbf{$<$.001} \\
+Marginal $R^2$ & \multicolumn{4}{c}{0.086} & \multicolumn{4}{c}{0.027} & \multicolumn{4}{c}{0.059} & \multicolumn{4}{c}{0.042} & \multicolumn{4}{c}{0.389} & \multicolumn{4}{c}{0.137} \\
+\hline
+\multicolumn{25}{l}{\textit{Crowdedness model}} \\[2pt]
+(Intercept) & -1.70 & 0.15 & -11.01 & \textbf{$<$.001} & 7.53 & 0.05 & 140.79 & \textbf{$<$.001} & -0.77 & 0.10 & -7.83 & \textbf{$<$.001} & 7.17 & 0.03 & 205.88 & \textbf{$<$.001} & -4.53 & 0.10 & -45.40 & \textbf{$<$.001} & 6.54 & 0.03 & 252.78 & \textbf{$<$.001} \\
+Frequency & -0.27 & 0.19 & -1.43 & .151 & -0.01 & 0.04 & -0.32 & .751 & -0.04 & 0.15 & -0.27 & .787 & -0.10 & 0.05 & -1.87 & .064 & -0.65 & 0.12 & -5.50 & \textbf{$<$.001} & -0.13 & 0.02 & -6.40 & \textbf{$<$.001} \\
+Age of acquisition & 0.21 & 0.05 & 4.35 & \textbf{$<$.001} & 0.02 & 0.01 & 2.16 & \textbf{.032} & 0.17 & 0.04 & 4.38 & \textbf{$<$.001} & 0.03 & 0.01 & 2.03 & \textbf{.043} & 0.27 & 0.03 & 8.60 & \textbf{$<$.001} & 0.05 & 0.01 & 8.57 & \textbf{$<$.001} \\
+Context familiarity & -0.75 & 0.18 & -4.10 & \textbf{$<$.001} & -0.22 & 0.04 & -5.04 & \textbf{$<$.001} & -0.54 & 0.15 & -3.61 & \textbf{$<$.001} & -0.24 & 0.05 & -4.51 & \textbf{$<$.001} & -1.23 & 0.14 & -8.74 & \textbf{$<$.001} & -0.40 & 0.03 & -14.33 & \textbf{$<$.001} \\
+Phonetic radical order & 0.49 & 0.17 & 2.83 & \textbf{.005} & 0.03 & 0.04 & 0.82 & .411 & 0.42 & 0.14 & 3.02 & \textbf{.003} & 0.04 & 0.05 & 0.73 & .466 & 0.46 & 0.12 & 3.96 & \textbf{$<$.001} & 0.09 & 0.02 & 4.24 & \textbf{$<$.001} \\
+Spelling regularity & -0.25 & 0.09 & -2.73 & \textbf{.006} & -0.03 & 0.02 & -1.47 & .143 & -0.17 & 0.08 & -2.23 & \textbf{.026} & -0.07 & 0.03 & -2.42 & \textbf{.016} & -0.24 & 0.06 & -4.08 & \textbf{$<$.001} & -0.03 & 0.01 & -3.20 & \textbf{.001} \\
+No.\ of strokes & 0.08 & 0.02 & 3.78 & \textbf{$<$.001} & 0.01 & 0.01 & 1.29 & .200 & 0.06 & 0.02 & 3.57 & \textbf{$<$.001} & 0.01 & 0.01 & 1.50 & .136 & 0.10 & 0.02 & 6.47 & \textbf{$<$.001} & 0.01 & 0.00 & 4.68 & \textbf{$<$.001} \\
+Type frequency & -0.19 & 0.09 & -2.17 & \textbf{.030} & -0.05 & 0.02 & -2.21 & \textbf{.028} & -0.25 & 0.07 & -3.42 & \textbf{$<$.001} & -0.03 & 0.03 & -1.23 & .222 & -0.75 & 0.09 & -8.32 & \textbf{$<$.001} & -0.05 & 0.01 & -3.87 & \textbf{$<$.001} \\
+Sem.\ crowdedness & 0.06 & 0.07 & 0.87 & .384 & 0.02 & 0.02 & 1.36 & .176 & 0.02 & 0.06 & 0.29 & .774 & 0.03 & 0.02 & 1.47 & .143 & 0.05 & 0.04 & 1.19 & .236 & 0.03 & 0.01 & 3.11 & \textbf{.002} \\
+Sound crowdedness & -0.14 & 0.07 & -2.08 & \textbf{.038} & 0.02 & 0.02 & 1.52 & .131 & -0.07 & 0.06 & -1.28 & .199 & 0.05 & 0.02 & 2.24 & \textbf{.026} & 0.05 & 0.05 & 0.95 & .340 & 0.06 & 0.01 & 7.37 & \textbf{$<$.001} \\
+Sem.\ $\times$ Sound & 0.00 & 0.07 & 0.02 & .986 & 0.01 & 0.02 & 0.88 & .382 & -0.04 & 0.05 & -0.77 & .440 & -0.01 & 0.02 & -0.40 & .688 & -0.02 & 0.04 & -0.58 & .559 & -0.01 & 0.01 & -1.25 & .210 \\
+Marginal $R^2$ & \multicolumn{4}{c}{0.089} & \multicolumn{4}{c}{0.029} & \multicolumn{4}{c}{0.061} & \multicolumn{4}{c}{0.046} & \multicolumn{4}{c}{0.388} & \multicolumn{4}{c}{0.142} \\
+\hline
+\multicolumn{25}{l}{\textit{Crowdedness + entropy model}} \\[2pt]
+(Intercept) & -1.72 & 0.15 & -11.17 & \textbf{$<$.001} & 7.53 & 0.05 & 140.81 & \textbf{$<$.001} & -0.78 & 0.10 & -7.94 & \textbf{$<$.001} & 7.17 & 0.03 & 205.86 & \textbf{$<$.001} & -4.51 & 0.10 & -45.47 & \textbf{$<$.001} & 6.54 & 0.03 & 253.33 & \textbf{$<$.001} \\
+Frequency & -0.04 & 0.20 & -0.19 & .847 & 0.02 & 0.05 & 0.33 & .745 & 0.08 & 0.16 & 0.47 & .639 & -0.07 & 0.06 & -1.25 & .212 & -0.30 & 0.13 & -2.26 & \textbf{.024} & -0.05 & 0.02 & -2.09 & \textbf{.037} \\
+Age of acquisition & 0.19 & 0.05 & 4.07 & \textbf{$<$.001} & 0.02 & 0.01 & 2.00 & \textbf{.047} & 0.16 & 0.04 & 4.18 & \textbf{$<$.001} & 0.03 & 0.01 & 1.92 & .056 & 0.26 & 0.03 & 8.52 & \textbf{$<$.001} & 0.05 & 0.01 & 8.50 & \textbf{$<$.001} \\
+Context familiarity & -0.71 & 0.18 & -3.99 & \textbf{$<$.001} & -0.21 & 0.04 & -4.97 & \textbf{$<$.001} & -0.52 & 0.15 & -3.49 & \textbf{$<$.001} & -0.24 & 0.05 & -4.43 & \textbf{$<$.001} & -1.12 & 0.14 & -8.03 & \textbf{$<$.001} & -0.37 & 0.03 & -13.11 & \textbf{$<$.001} \\
+Phonetic radical order & 0.44 & 0.17 & 2.63 & \textbf{.009} & 0.03 & 0.04 & 0.70 & .486 & 0.40 & 0.14 & 2.86 & \textbf{.004} & 0.03 & 0.05 & 0.63 & .533 & 0.45 & 0.12 & 3.89 & \textbf{$<$.001} & 0.09 & 0.02 & 4.36 & \textbf{$<$.001} \\
+Spelling regularity & -0.29 & 0.09 & -3.14 & \textbf{.002} & -0.04 & 0.02 & -1.65 & .101 & -0.19 & 0.08 & -2.44 & \textbf{.015} & -0.07 & 0.03 & -2.55 & \textbf{.012} & -0.25 & 0.06 & -4.40 & \textbf{$<$.001} & -0.04 & 0.01 & -3.53 & \textbf{$<$.001} \\
+No.\ of strokes & 0.08 & 0.02 & 3.62 & \textbf{$<$.001} & 0.01 & 0.01 & 1.19 & .234 & 0.06 & 0.02 & 3.45 & \textbf{$<$.001} & 0.01 & 0.01 & 1.43 & .153 & 0.09 & 0.01 & 6.20 & \textbf{$<$.001} & 0.01 & 0.00 & 4.48 & \textbf{$<$.001} \\
+Type frequency & -0.15 & 0.09 & -1.72 & .086 & -0.04 & 0.02 & -1.94 & .053 & -0.22 & 0.07 & -3.09 & \textbf{.002} & -0.03 & 0.03 & -1.01 & .316 & -0.62 & 0.09 & -6.73 & \textbf{$<$.001} & -0.03 & 0.01 & -2.12 & \textbf{.034} \\
+Sem.\ crowdedness & 0.03 & 0.07 & 0.42 & .676 & 0.02 & 0.02 & 1.13 & .261 & 0.00 & 0.06 & 0.01 & .995 & 0.03 & 0.02 & 1.28 & .201 & 0.03 & 0.04 & 0.70 & .487 & 0.02 & 0.01 & 2.28 & \textbf{.023} \\
+Sound crowdedness & -0.20 & 0.07 & -2.84 & \textbf{.005} & 0.02 & 0.02 & 1.01 & .313 & -0.10 & 0.06 & -1.74 & .082 & 0.04 & 0.02 & 1.77 & .078 & -0.05 & 0.05 & -0.88 & .379 & 0.04 & 0.01 & 4.84 & \textbf{$<$.001} \\
+Sem.\ $\times$ Sound & 0.02 & 0.06 & 0.28 & .778 & 0.02 & 0.02 & 0.99 & .323 & -0.04 & 0.05 & -0.67 & .501 & -0.01 & 0.02 & -0.34 & .734 & -0.02 & 0.04 & -0.38 & .704 & -0.01 & 0.01 & -1.43 & .152 \\
+Entropy & 0.36 & 0.12 & 3.06 & \textbf{.002} & 0.04 & 0.03 & 1.60 & .111 & 0.19 & 0.10 & 1.95 & .051 & 0.04 & 0.03 & 1.29 & .200 & 0.47 & 0.08 & 5.64 & \textbf{$<$.001} & 0.11 & 0.02 & 6.90 & \textbf{$<$.001} \\
+Marginal $R^2$ & \multicolumn{4}{c}{0.097} & \multicolumn{4}{c}{0.030} & \multicolumn{4}{c}{0.063} & \multicolumn{4}{c}{0.047} & \multicolumn{4}{c}{0.386} & \multicolumn{4}{c}{0.145} \\
+\hline
+\multicolumn{25}{l}{\textit{Model comparison: Base model vs. Crowdedness model}} \\[2pt]
+$\Delta R_m^2$ & \multicolumn{4}{c}{0.004} & \multicolumn{4}{c}{0.002} & \multicolumn{4}{c}{0.002} & \multicolumn{4}{c}{0.004} & \multicolumn{4}{c}{-0.001} & \multicolumn{4}{c}{0.005} \\
+LRT $\chi^2(3)$ & \multicolumn{4}{c}{4.95} & \multicolumn{4}{c}{5.57} & \multicolumn{4}{c}{2.52} & \multicolumn{4}{c}{7.13} & \multicolumn{4}{c}{2.43} & \multicolumn{4}{c}{62.59} \\
+$p$ & \multicolumn{4}{c}{.175} & \multicolumn{4}{c}{.134} & \multicolumn{4}{c}{.472} & \multicolumn{4}{c}{.068} & \multicolumn{4}{c}{.488} & \multicolumn{4}{c}{\textbf{$<$.001}} \\
+\hline
+\multicolumn{25}{l}{\textit{Model comparison: Crowdedness model vs. Crowdedness + entropy model}} \\[2pt]
+$\Delta R_m^2$ & \multicolumn{4}{c}{0.008} & \multicolumn{4}{c}{0.001} & \multicolumn{4}{c}{0.003} & \multicolumn{4}{c}{0.001} & \multicolumn{4}{c}{-0.002} & \multicolumn{4}{c}{0.003} \\
+LRT $\chi^2(1)$ & \multicolumn{4}{c}{9.16} & \multicolumn{4}{c}{2.55} & \multicolumn{4}{c}{3.76} & \multicolumn{4}{c}{1.65} & \multicolumn{4}{c}{31.13} & \multicolumn{4}{c}{46.88} \\
+$p$ & \multicolumn{4}{c}{\textbf{.002}} & \multicolumn{4}{c}{.110} & \multicolumn{4}{c}{.053} & \multicolumn{4}{c}{.199} & \multicolumn{4}{c}{\textbf{$<$.001}} & \multicolumn{4}{c}{\textbf{$<$.001}} \\
+\hline
+\end{tabular}

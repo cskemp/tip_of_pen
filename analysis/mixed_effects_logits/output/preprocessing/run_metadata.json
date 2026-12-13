@@ -1,0 +1,40 @@
+{
+  "created_utc": "2026-10-15T06:38:51.903865+00:00",
+  "hidden_dim": 22,
+  "epoch": 11,
+  "seeds": [
+    7,
+    42,
+    88,
+    123,
+    200,
+    314,
+    456,
+    555,
+    789,
+    999
+  ],
+  "input_sha256": {
+    "models\\twolayers_10-random-seeds\\checkpoint\\evaluation_CLD_twolayers_hidden22_seed7.csv": "f48856f3e6977054ed5bac7bd773023c3f135aedb2c6422d6e340fb3c7156c73",
+    "models\\twolayers_10-random-seeds\\checkpoint\\evaluation_CLD_twolayers_hidden22_seed42.csv": "31b8b25128483ce7ada6d59d7d076160fe98bb2cf23a32797d270502eec175de",
+    "models\\twolayers_10-random-seeds\\checkpoint\\evaluation_CLD_twolayers_hidden22_seed88.csv": "7f09190c752294400a1ef1c91630972a6f30f20ff609a5ebea3d6b95428ddf73",
+    "models\\twolayers_10-random-seeds\\checkpoint\\evaluation_CLD_twolayers_hidden22_seed123.csv": "3de071c22ea2a2618d8f33b1f383bf83f6687ccdd407c608e871bface77f4b4d",
+    "models\\twolayers_10-random-seeds\\checkpoint\\evaluation_CLD_twolayers_hidden22_seed200.csv": "9538cc85ffb4da6a44baf21cfbb94ce989147b72d9933d3c2c3791a87794c964",
+    "models\\twolayers_10-random-seeds\\checkpoint\\evaluation_CLD_twolayers_hidden22_seed314.csv": "9c357f35a88988681c711cb54a05a65d7882e31c29deb8330e7c31a56cac51bf",
+    "models\\twolayers_10-random-seeds\\checkpoint\\evaluation_CLD_twolayers_hidden22_seed456.csv": "b287eed0f1743e0525b0c1aa2068bacfba7a03066b0315be7b416b279d9aba1a",
+    "models\\twolayers_10-random-seeds\\checkpoint\\evaluation_CLD_twolayers_hidden22_seed555.csv": "46fce35e505879820b83977dbb59ebe35f1e7235f93c58d0763b8c1fcb58971b",
+    "models\\twolayers_10-random-seeds\\checkpoint\\evaluation_CLD_twolayers_hidden22_seed789.csv": "638097b6568641442c39f11846394744ef1146ace72441e07e27d583991e9d8a",
+    "models\\twolayers_10-random-seeds\\checkpoint\\evaluation_CLD_twolayers_hidden22_seed999.csv": "62cb3561a298eb59dd31e3ac6b2c2f4c628b9f98b0f9f5aa946a9c5a0b90ef93",
+    "data\\processed\\huang_trials_with_entropy.csv": "07e6b792156688ebfed126179b8384be6ce55ac97b3b7069fdcde0eb982da9a4",
+    "data\\processed\\wang_small_trials_with_entropy.csv": "f68f87c942fb250679b3dacfcb31aaf8c990755ce6ae4ba79a4620acb78bd4a2",
+    "data\\processed\\wang_full_trials_with_entropy.csv": "daf0e958f046b71dea0d46e45e29d58e524154e3026853c62953bbe3be28ca82"
+  },
+  "aggregation": "Within Character-Word/seed over positions; then equal seed mean",
+  "logit_gap": "target_logit - max_non_target_logit",
+  "tolerance": 1e-10,
+  "output_sha256": {
+    "huang": "cb980a0e60f31b14da05c11dd51319ced1224ccbaabfd22d7fffb0afbbfa04d5",
+    "wang_small": "f588591d6fdf5fe4f2e60a06a728de0439b4ce76c12dc5ac44a12f0b1bf9ae19",
+    "wang_full": "d170c67e3eb1251dc292c57fa03f9a42a329c414bf5740ae063b27073c18fed5"
+  }
+}

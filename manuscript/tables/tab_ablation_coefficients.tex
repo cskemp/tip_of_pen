@@ -1,0 +1,40 @@
+\begin{tabular}{l rrrr rrrr rrrr rrrr rrrr rrrr}
+\hline
+ & \multicolumn{8}{c}{Huang} & \multicolumn{8}{c}{Wang Small} & \multicolumn{8}{c}{Wang Full} \\
+\cmidrule(lr){2-9} \cmidrule(lr){10-17} \cmidrule(lr){18-25}
+ & \multicolumn{4}{c}{TOP rate} & \multicolumn{4}{c}{Latency} & \multicolumn{4}{c}{TOP rate} & \multicolumn{4}{c}{Latency} & \multicolumn{4}{c}{TOP rate} & \multicolumn{4}{c}{Latency} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9} \cmidrule(lr){10-13} \cmidrule(lr){14-17} \cmidrule(lr){18-21} \cmidrule(lr){22-25}
+Predictor & $\beta$ & $SE$ & $z$ & $p$ & $\beta$ & $SE$ & $t$ & $p$ & $\beta$ & $SE$ & $z$ & $p$ & $\beta$ & $SE$ & $t$ & $p$ & $\beta$ & $SE$ & $z$ & $p$ & $\beta$ & $SE$ & $t$ & $p$ \\
+\hline
+\multicolumn{25}{l}{\textit{Meaning-only entropy model}} \\[2pt]
+(Intercept) & -1.72 & 0.15 & -11.15 & \textbf{$<$.001} & 7.53 & 0.05 & 140.87 & \textbf{$<$.001} & -0.77 & 0.10 & -7.82 & \textbf{$<$.001} & 7.17 & 0.03 & 205.96 & \textbf{$<$.001} & -4.54 & 0.10 & -45.24 & \textbf{$<$.001} & 6.54 & 0.03 & 252.80 & \textbf{$<$.001} \\
+Frequency & -0.16 & 0.19 & -0.88 & .380 & 0.02 & 0.04 & 0.43 & .667 & -0.12 & 0.15 & -0.79 & .430 & -0.03 & 0.05 & -0.66 & .512 & -0.65 & 0.12 & -5.31 & \textbf{$<$.001} & -0.07 & 0.02 & -3.09 & \textbf{.002} \\
+Age of acquisition & 0.20 & 0.05 & 4.46 & \textbf{$<$.001} & 0.03 & 0.01 & 2.76 & \textbf{.006} & 0.18 & 0.04 & 4.71 & \textbf{$<$.001} & 0.03 & 0.01 & 2.49 & \textbf{.014} & 0.32 & 0.03 & 10.74 & \textbf{$<$.001} & 0.05 & 0.01 & 9.38 & \textbf{$<$.001} \\
+Context familiarity & -0.57 & 0.18 & -3.11 & \textbf{.002} & -0.19 & 0.04 & -4.32 & \textbf{$<$.001} & -0.42 & 0.16 & -2.71 & \textbf{.007} & -0.21 & 0.05 & -3.81 & \textbf{$<$.001} & -0.99 & 0.15 & -6.80 & \textbf{$<$.001} & -0.34 & 0.03 & -11.76 & \textbf{$<$.001} \\
+Phonetic radical order & 0.45 & 0.17 & 2.61 & \textbf{.009} & 0.02 & 0.04 & 0.58 & .562 & 0.42 & 0.14 & 2.89 & \textbf{.004} & 0.03 & 0.05 & 0.54 & .587 & 0.47 & 0.12 & 3.98 & \textbf{$<$.001} & 0.10 & 0.02 & 4.55 & \textbf{$<$.001} \\
+Spelling regularity & -0.26 & 0.09 & -2.85 & \textbf{.004} & -0.03 & 0.02 & -1.57 & .117 & -0.13 & 0.08 & -1.72 & .085 & -0.07 & 0.03 & -2.61 & \textbf{.010} & -0.19 & 0.06 & -3.34 & \textbf{$<$.001} & -0.02 & 0.01 & -2.13 & \textbf{.033} \\
+No.\ of strokes & 0.10 & 0.02 & 4.55 & \textbf{$<$.001} & 0.01 & 0.01 & 1.61 & .109 & 0.07 & 0.02 & 3.85 & \textbf{$<$.001} & 0.01 & 0.01 & 1.61 & .108 & 0.11 & 0.02 & 7.27 & \textbf{$<$.001} & 0.01 & 0.00 & 4.42 & \textbf{$<$.001} \\
+Entropy & 0.34 & 0.09 & 3.86 & \textbf{$<$.001} & 0.08 & 0.02 & 3.96 & \textbf{$<$.001} & 0.20 & 0.07 & 2.65 & \textbf{.008} & 0.10 & 0.02 & 3.86 & \textbf{$<$.001} & 0.40 & 0.05 & 8.06 & \textbf{$<$.001} & 0.07 & 0.01 & 8.31 & \textbf{$<$.001} \\
+Marginal $R^2$ & \multicolumn{4}{c}{0.098} & \multicolumn{4}{c}{0.033} & \multicolumn{4}{c}{0.056} & \multicolumn{4}{c}{0.049} & \multicolumn{4}{c}{0.388} & \multicolumn{4}{c}{0.142} \\
+\hline
+\multicolumn{25}{l}{\textit{Sound-only entropy model}} \\[2pt]
+(Intercept) & -1.69 & 0.16 & -10.87 & \textbf{$<$.001} & 7.53 & 0.05 & 140.30 & \textbf{$<$.001} & -0.76 & 0.10 & -7.65 & \textbf{$<$.001} & 7.17 & 0.04 & 203.30 & \textbf{$<$.001} & -4.53 & 0.10 & -45.26 & \textbf{$<$.001} & 6.54 & 0.03 & 252.29 & \textbf{$<$.001} \\
+Frequency & -0.53 & 0.16 & -3.25 & \textbf{.001} & -0.07 & 0.04 & -1.89 & .060 & -0.33 & 0.14 & -2.43 & \textbf{.015} & -0.14 & 0.05 & -3.00 & \textbf{.003} & -1.29 & 0.10 & -13.03 & \textbf{$<$.001} & -0.18 & 0.02 & -10.97 & \textbf{$<$.001} \\
+Age of acquisition & 0.22 & 0.05 & 4.66 & \textbf{$<$.001} & 0.03 & 0.01 & 2.99 & \textbf{.003} & 0.19 & 0.04 & 4.83 & \textbf{$<$.001} & 0.04 & 0.01 & 2.74 & \textbf{.007} & 0.35 & 0.03 & 11.27 & \textbf{$<$.001} & 0.06 & 0.01 & 9.98 & \textbf{$<$.001} \\
+Context familiarity & -0.74 & 0.19 & -3.99 & \textbf{$<$.001} & -0.23 & 0.04 & -5.23 & \textbf{$<$.001} & -0.52 & 0.15 & -3.41 & \textbf{$<$.001} & -0.26 & 0.05 & -4.82 & \textbf{$<$.001} & -1.34 & 0.14 & -9.29 & \textbf{$<$.001} & -0.42 & 0.03 & -14.99 & \textbf{$<$.001} \\
+Phonetic radical order & 0.52 & 0.18 & 2.95 & \textbf{.003} & 0.04 & 0.04 & 0.92 & .361 & 0.45 & 0.15 & 3.14 & \textbf{.002} & 0.05 & 0.05 & 0.93 & .354 & 0.46 & 0.12 & 3.74 & \textbf{$<$.001} & 0.09 & 0.02 & 4.06 & \textbf{$<$.001} \\
+Spelling regularity & -0.21 & 0.09 & -2.30 & \textbf{.022} & -0.02 & 0.02 & -1.07 & .284 & -0.11 & 0.08 & -1.40 & .162 & -0.06 & 0.03 & -2.12 & \textbf{.036} & -0.19 & 0.06 & -3.12 & \textbf{.002} & -0.02 & 0.01 & -2.46 & \textbf{.014} \\
+No.\ of strokes & 0.09 & 0.02 & 3.93 & \textbf{$<$.001} & 0.01 & 0.01 & 1.10 & .273 & 0.06 & 0.02 & 3.52 & \textbf{$<$.001} & 0.01 & 0.01 & 1.13 & .262 & 0.11 & 0.02 & 7.16 & \textbf{$<$.001} & 0.01 & 0.00 & 4.76 & \textbf{$<$.001} \\
+Entropy & 0.02 & 0.13 & 0.16 & .873 & 0.01 & 0.03 & 0.37 & .710 & 0.06 & 0.10 & 0.61 & .544 & 0.01 & 0.04 & 0.25 & .804 & 0.21 & 0.09 & 2.31 & \textbf{.021} & 0.10 & 0.01 & 6.72 & \textbf{$<$.001} \\
+Marginal $R^2$ & \multicolumn{4}{c}{0.082} & \multicolumn{4}{c}{0.025} & \multicolumn{4}{c}{0.051} & \multicolumn{4}{c}{0.041} & \multicolumn{4}{c}{0.365} & \multicolumn{4}{c}{0.139} \\
+\hline
+\multicolumn{25}{l}{\textit{Meaning-only vs. Base}} \\[2pt]
+$\Delta R_m^2$ & \multicolumn{4}{c}{0.017} & \multicolumn{4}{c}{0.008} & \multicolumn{4}{c}{0.005} & \multicolumn{4}{c}{0.009} & \multicolumn{4}{c}{0.027} & \multicolumn{4}{c}{0.007} \\
+LRT $\chi^2(1)$ & \multicolumn{4}{c}{14.57} & \multicolumn{4}{c}{15.00} & \multicolumn{4}{c}{6.90} & \multicolumn{4}{c}{14.49} & \multicolumn{4}{c}{65.33} & \multicolumn{4}{c}{67.54} \\
+$p$ & \multicolumn{4}{c}{\textbf{$<$.001}} & \multicolumn{4}{c}{\textbf{$<$.001}} & \multicolumn{4}{c}{\textbf{.009}} & \multicolumn{4}{c}{\textbf{$<$.001}} & \multicolumn{4}{c}{\textbf{$<$.001}} & \multicolumn{4}{c}{\textbf{$<$.001}} \\
+\multicolumn{25}{l}{\textit{Sound-only vs. Base}} \\[2pt]
+$\Delta R_m^2$ & \multicolumn{4}{c}{0.000} & \multicolumn{4}{c}{0.000} & \multicolumn{4}{c}{0.000} & \multicolumn{4}{c}{0.000} & \multicolumn{4}{c}{0.003} & \multicolumn{4}{c}{0.004} \\
+LRT $\chi^2(1)$ & \multicolumn{4}{c}{0.03} & \multicolumn{4}{c}{0.14} & \multicolumn{4}{c}{0.36} & \multicolumn{4}{c}{0.06} & \multicolumn{4}{c}{5.43} & \multicolumn{4}{c}{44.45} \\
+$p$ & \multicolumn{4}{c}{.874} & \multicolumn{4}{c}{.710} & \multicolumn{4}{c}{.547} & \multicolumn{4}{c}{.804} & \multicolumn{4}{c}{\textbf{.020}} & \multicolumn{4}{c}{\textbf{$<$.001}} \\
+\hline
+\end{tabular}

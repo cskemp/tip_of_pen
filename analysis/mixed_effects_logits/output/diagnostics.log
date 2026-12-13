@@ -1,0 +1,49 @@
+Analysis run 20261015T173936.080496
+huang_top_base    
+huang_top_base ok    
+huang_top_target_logit    
+huang_top_target_logit ok    
+huang_top_logit_gap    
+huang_top_logit_gap ok    
+huang top target_logit    
+huang top logit_gap    
+huang_rt_base    
+huang_rt_base ok    
+huang_rt_target_logit    
+huang_rt_target_logit ok    
+huang_rt_logit_gap    
+huang_rt_logit_gap ok    
+huang rt target_logit    
+huang rt logit_gap    
+wang_small_top_base    
+wang_small_top_base ok    
+wang_small_top_target_logit    
+wang_small_top_target_logit ok    
+wang_small_top_logit_gap    
+wang_small_top_logit_gap ok    
+wang_small top target_logit    
+wang_small top logit_gap    
+wang_small_rt_base    
+wang_small_rt_base ok    
+wang_small_rt_target_logit    
+wang_small_rt_target_logit ok    
+wang_small_rt_logit_gap    
+wang_small_rt_logit_gap ok    
+wang_small rt target_logit    
+wang_small rt logit_gap    
+wang_full_top_base    
+wang_full_top_base ok    
+wang_full_top_target_logit    
+wang_full_top_target_logit ok    
+wang_full_top_logit_gap    
+wang_full_top_logit_gap ok    
+wang_full top target_logit    
+wang_full top logit_gap    
+wang_full_rt_base    
+wang_full_rt_base ok    
+wang_full_rt_target_logit    
+wang_full_rt_target_logit ok    
+wang_full_rt_logit_gap    
+wang_full_rt_logit_gap ok    
+wang_full rt target_logit    
+wang_full rt logit_gap    

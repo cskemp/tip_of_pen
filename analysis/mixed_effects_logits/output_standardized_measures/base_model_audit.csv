@@ -1,0 +1,7 @@
+"run_id","dataset","dv","old_base_available","same_sample","same_predictors","same_specification","max_abs_beta_difference","loglik_difference","equivalent_within_tolerance","status"
+"20261018T144933.499758","huang","top",TRUE,TRUE,TRUE,TRUE,0,0,TRUE,"matches"
+"20261018T144933.499758","huang","rt",TRUE,TRUE,TRUE,TRUE,0,0,TRUE,"matches"
+"20261018T144933.499758","wang_small","top",TRUE,TRUE,TRUE,TRUE,0,0,TRUE,"matches"
+"20261018T144933.499758","wang_small","rt",TRUE,TRUE,TRUE,TRUE,0,0,TRUE,"matches"
+"20261018T144933.499758","wang_full","top",TRUE,TRUE,TRUE,TRUE,0,0,TRUE,"matches"
+"20261018T144933.499758","wang_full","rt",TRUE,TRUE,TRUE,TRUE,0,0,TRUE,"matches"

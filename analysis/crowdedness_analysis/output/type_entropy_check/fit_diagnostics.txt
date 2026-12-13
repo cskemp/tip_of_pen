@@ -1,0 +1,19 @@
+Finished: 2026-09-26 22:04:31.593997
+Elapsed seconds: 56.6430668830872
+Warnings:
+Messages:
+List of 8
+ $ optimizer: chr "bobyqa"
+ $ control  :List of 4
+  ..$ maxfun: num 2e+05
+  ..$ rhobeg: num 2e-04
+  ..$ rhoend: num 2e-07
+  ..$ iprint: int 0
+ $ derivs   : NULL
+ $ conv     :List of 2
+  ..$ opt : int 0
+  ..$ lme4: NULL
+ $ feval    : int 936
+ $ message  : chr "Normal exit from bobyqa"
+ $ warnings : list()
+ $ val      : num [1:11] 1.087 0.984 -4.519 -0.313 0.258 ...

@@ -1,0 +1,13 @@
+"dataset","outcome","context","n","ordered_common_data_equal"
+"huang","top","raw",9703,TRUE
+"huang","top","freq",9703,TRUE
+"huang","rt","raw",7622,TRUE
+"huang","rt","freq",7622,TRUE
+"wang_small","top","raw",4273,TRUE
+"wang_small","top","freq",4273,TRUE
+"wang_small","rt","raw",2813,TRUE
+"wang_small","rt","freq",2813,TRUE
+"wang_full","top","raw",37593,TRUE
+"wang_full","top","freq",37593,TRUE
+"wang_full","rt","raw",35214,TRUE
+"wang_full","rt","freq",35214,TRUE
