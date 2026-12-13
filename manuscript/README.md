@@ -19,15 +19,13 @@ manuscript/
 │       ├── fig_crowdedness.pdf / .pptx
 │       └── ...
 │
-├── tables/
-│   ├── tab_mixed_effect_entropy.R        → tab_mixed_effects_entropy.tex
-│   ├── tab_ablation_aic.R               → tab_ablation_aic.tex
-│   ├── tab_error_analysis.R             → tab_error_analysis.tex
-│   ├── tab_error_analysis_compare_rest.R → tab_error_analysis_compare_rest.tex
-│   ├── tab_crowdedness.R                → tab_crowdedness.tex
-│   └── ...
-│
-└── Manuscript_revision_guide_20260601-claude.md   # Internal revision notes (not part of the paper)
+└── tables/
+    ├── tab_mixed_effect_entropy.R        → tab_mixed_effects_entropy.tex
+    ├── tab_ablation_aic.R               → tab_ablation_aic.tex
+    ├── tab_error_analysis.R             → tab_error_analysis.tex
+    ├── tab_error_analysis_compare_rest.R → tab_error_analysis_compare_rest.tex
+    ├── tab_crowdedness.R                → tab_crowdedness.tex
+    └── ...
 ```
 
 ## figures/

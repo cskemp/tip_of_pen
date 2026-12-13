@@ -77,8 +77,7 @@ The initial maximum-logit values are checked for exact agreement (1e-10 toleranc
 The new script does not overwrite the initial outputs.
 
 To regenerate only the saved plots, append `--plot-only`; this avoids rereading
-the large model evaluations. Verified results and interpretation are recorded in
-`candidate_support_results.md`.
+the large model evaluations.
 
 Under `output/candidate_support/`:
 
@@ -138,9 +137,6 @@ Outputs are under `output/evaluation_audit_20261013/`, with `summary.json` writt
 only after all files complete. Rank>=3 target values cannot be independently
 recomputed without the original weights; these receive consistency checks.
 
-The proposed three target/non-target plots and their analysis units are described
-in `target_support_plan.md`.
-
 For faster full-grid checking on Windows, the built-in .NET streaming helper
 avoids repeated parsing of unchanged fields:
 
@@ -167,7 +163,7 @@ repeated positions and seeds. The strongest non-target is Top2 when Top1 Char is
 the target, otherwise Top1. Candidate identity handles ties without interpreting
 rank as a unique winner.
 
-The user selected both explicitly separated units:
+The two aggregation units are stored separately:
 
 - `character_word`: model and human TOP matched to the experimental Character-Word.
 - `character_all_contexts`: model values averaged equally across all CLD context

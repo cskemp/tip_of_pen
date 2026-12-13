@@ -133,9 +133,7 @@ Wang Full TOP models. It checks trial identities, common covariates, input hashe
 CSV agreement, and existing LaTeX formatting. Results are written only to
 `output/top_fit_metrics_audit/`; original outputs are preserved. Model fitting
 entry points are blocked during the audit. Installed packages are used without
-automatic installation or renv activation. See
-[top_fit_metrics_notes.md](top_fit_metrics_notes.md) for verified findings,
-diagnostic limits, and manuscript suggestions awaiting discussion.
+automatic installation or renv activation.
 
 ## Supplemental type-frequency control model
 
